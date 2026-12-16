@@ -45,6 +45,7 @@ there is something to look at. The real data on its last day is all normal, whic
 
 **Another data source** is a change to `watchdog.yaml`: `source` (a CSV, or a DuckDB file with a SQL
 query that returns one row per day and segment), `dimensions`, and `metrics` with their owners.
+DuckDB needs `uv pip install duckdb`; it was checked to give the same page as the CSV.
 
 ## How we know the alerts are right
 

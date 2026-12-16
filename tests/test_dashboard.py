@@ -19,7 +19,7 @@ def test_board_red_means_exactly_what_the_detector_flags():
     today = flagged[flagged.day == day]
     assert list(zip(today.dimension, today.segment, today.metric)) == [("country", "United States", "orders")]
     html = dashboard.page(CFG, sc, flagged, alerts, day, "holdout-03")
-    assert html.count("Outside band</span>") == 1  # the United States row, nowhere else
+    assert html.count("Off 7 days</span>") == 1 and "Outside band</span>" not in html  # US row, 7-day check only
 
 
 def test_chat_message_tags_only_the_owners_of_flagged_metrics():
@@ -37,3 +37,12 @@ def test_quiet_day_digest_says_all_normal():
 
 def test_nothing_is_sent_without_a_webhook():
     assert dashboard.send(CFG, "hello") is False
+
+
+def test_thresholds_from_config_reach_the_flags():
+    (sc, flagged, _), _ = demo()
+    try:
+        detector.Z_DAY = 3.0
+        assert len(detector.flag(sc)) > len(flagged)
+    finally:
+        detector.Z_DAY = CFG["detector"]["z_day"]

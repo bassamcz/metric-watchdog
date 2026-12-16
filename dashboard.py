@@ -45,7 +45,7 @@ def load_source(cfg):
     else:
         raise SystemExit(f"unknown source type {src['type']!r}: use csv or duckdb")
     df = df.rename(columns={src.get("day_column", "day"): "day"})
-    df["day"] = pd.to_datetime(df["day"])
+    df["day"] = pd.to_datetime(df["day"]).astype("datetime64[ns]")  # duckdb gives microseconds
     for m in detector.METRICS:
         df[m] = df[m].astype(float)
     return df
@@ -167,8 +167,8 @@ def spark(s, usual, spread, status):
             f'stroke-linecap="round" stroke-linejoin="round"/><circle cx="200" cy="{y(v[-1]):.1f}" r="2.6" fill="{col}"/></svg>')
 
 
-def chip(status):
-    word = {"ok": "Normal", "watch": "Look at segments", "alert": "Outside band"}[status]
+def chip(status, word=None):
+    word = word or {"ok": "Normal", "watch": "Look at segments", "alert": "Outside band"}[status]
     return f'<span class="stat {status}"><span class="dt"></span>{word}</span>'
 
 
@@ -199,14 +199,16 @@ def breakdowns(cfg, sc, flagged, day):
         rows = []
         part = sc[(sc.day == day) & (sc.dimension == dim)]
         for seg in sorted(part.segment.unique(), key=lambda s: -part[(part.segment == s) & (part.metric == first)].value.sum()):
-            cells, worst = [], "ok"
+            cells, worst, word = [], "ok", None
             for m in cfg["metrics"]:
                 r = part[(part.segment == seg) & (part.metric == m["column"])].iloc[0]
                 hit = ((flagged.day == day) & (flagged.dimension == dim) & (flagged.segment == seg) & (flagged.metric == m["column"])).any()
-                worst = "alert" if hit else worst
+                if hit:
+                    worst = "alert"
+                    word = word if word == "Outside band" else ("Outside band" if move(r)[1] == "yesterday" else "Off 7 days")
                 cells.append(f'<td class="mono">{fmt(r.value, m["unit"])}</td><td class="mono muted">{fmt(r.usual, m["unit"])}</td>'
                              f'<td class="mono {"neg" if r.change_day < 0 else "pos"}">{pct(r.change_day)}</td>')
-            rows.append(f'<tr><td>{esc(seg)}</td>{"".join(cells)}<td>{chip(worst)}</td></tr>')
+            rows.append(f'<tr><td>{esc(seg)}</td>{"".join(cells)}<td>{chip(worst, word)}</td></tr>')
         heads = "".join(f'<th>{esc(m["label"])}</th><th>usual</th><th>change</th>' for m in cfg["metrics"])
         out.append(f'<div class="tile bd"><h3>{esc(label)}</h3><div class="tablewrap"><table><thead><tr><th></th>{heads}<th></th></tr></thead>'
                    f'<tbody>{"".join(rows)}</tbody></table></div></div>')
@@ -219,10 +221,11 @@ def alert_list(alerts):
     out = []
     for a in alerts:
         rule = a["rule"]
+        cause = (a["ai"] or rule)["cause"].replace("_", " ")
         out.append(f'''<div class="tile arow rise" tabindex="0" role="button" data-alert="{a["id"]}" aria-label="Open alert from {a["id"]}">
 <div class="th"><div><div class="tname">{esc(headline(a["rows"]))}</div>
-<div class="tmeta">{a["id"]} &middot; {plural(len(a["rows"]), "number")} outside the band &middot; owners <b>{esc(" ".join(o["handle"] for o in a["owners"]))}</b></div></div>
-<span class="stat alert"><span class="dt"></span>{esc(rule["cause"].replace("_", " "))}?</span></div>
+<div class="tmeta">{a["id"]} &middot; {plural(len(a["rows"]), "number")} flagged &middot; owners <b>{esc(" ".join(o["handle"] for o in a["owners"]))}</b></div></div>
+<span class="stat alert"><span class="dt"></span>{esc(cause)}?</span></div>
 <div class="tfoot"><span class="hchip"><span class="d{' warn' if not a["ai"] else ''}"></span>{"AI summary ready" if a["ai"] else "rules only, no AI summary cached"}</span>
 <span class="open">open<span class="arr"></span></span></div></div>''')
     return "\n".join(out)
@@ -315,13 +318,13 @@ def page(cfg, sc, flagged, alerts, day, demo):
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>{css}</style></head><body><div class="wrap">
 <div class="head"><div><span class="eyebrow">Metric Watchdog</span>{demo_tag}<h1>Morning of {(day + pd.Timedelta(days=1)).date()}</h1>
-<div class="sub">Yesterday ({day.date()}) against each number's normal band. Red means outside the band; the rest stays quiet.</div>
+<div class="sub">Yesterday ({day.date()}) against each number's normal band. Red means outside the band yesterday, or off over the last 7 days; the rest stays quiet.</div>
 <div class="tabs"><a class="pill ghost" href="#">Board</a><a class="pill ghost" href="#digest">Morning digest</a></div></div>
 <div class="asof">source <b>{esc(cfg["source"]["type"])}</b><br>yesterday <b>{day.date()}</b><br>numbers watched <b>{n_total}</b></div></div>
 <div id="board">
 <div class="shell"><div class="summary">
-<div class="counts"><div class="count"><div class="n"><span class="d ok"></span>{n_total - n_flag}</div><div class="l">inside the band</div></div>
-<div class="count"><div class="n"><span class="d alert"></span>{n_flag}</div><div class="l">outside the band</div></div>
+<div class="counts"><div class="count"><div class="n"><span class="d ok"></span>{n_total - n_flag}</div><div class="l">normal</div></div>
+<div class="count"><div class="n"><span class="d alert"></span>{n_flag}</div><div class="l">need a look</div></div>
 <div class="count"><div class="n"><span class="d watch"></span>{len(alerts)}</div><div class="l">alert days, last {LOOKBACK}</div></div></div>
 <div class="segwrap"><div class="segl"><span>{n_total} numbers: totals and every segment</span><span>{n_total - n_flag} of {n_total} normal</span></div>
 <div class="seg"><i class="s-ok" style="width:{ok_w:.1f}%"></i><i class="s-alert" style="width:{100 - ok_w:.1f}%"></i></div></div>
@@ -340,7 +343,7 @@ def page(cfg, sc, flagged, alerts, day, demo):
 Numbers inside their normal band are left out on purpose.</p></div></div></div>
 <footer><b>How this page was made.</b> dashboard.py reads watchdog.yaml, scores every number with the same detector the eval in
 this repo measures (README: how we know the alerts are right), and writes this one file. AI summaries are read from cached
-replies; nothing here calls an AI or sends a message. Display font: Bricolage Grotesque, SIL Open Font License.</footer>
+replies; nothing here calls an AI or sends a message. Display font: Bricolage Grotesque, SIL Open Font License (assets/OFL-Bricolage-Grotesque.txt).</footer>
 </div><script>{JS}</script></body></html>'''
 
 
