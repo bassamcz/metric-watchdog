@@ -36,6 +36,14 @@ report. Set "Demo anomaly" to empty in Setup to watch the real data, which is al
 The app never calls an AI on its own: summaries come from `results/llm_cache.json`. An issue with no
 cached reply shows the rules' guess and the prompt for your own AI.
 
+How fast: it checks every hour, but the detector scores whole days, and that is what the eval measured.
+An issue is pushed on the first check after a day's data is complete, not halfway through the day. A
+half-loaded today is skipped so it cannot look like a crash. Same-hour alerts would need hourly data
+and a detector measured on it.
+
+The server only answers pages on this machine (`127.0.0.1` or `localhost`) and only JSON posts, so another
+website open in your browser cannot change its settings.
+
 Checked: the push was tested against a local webhook receiver standing in for Slack, the schedule was
 seen to run on its own, and DuckDB gives the same board as the CSV. Not tested: a real Slack or Teams
 workspace, Postgres, and the macOS notification.

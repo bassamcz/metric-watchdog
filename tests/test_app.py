@@ -26,3 +26,22 @@ def test_setup_rejects_a_missing_column():
         raise AssertionError("should have failed")
     except ValueError as e:
         assert "order_count" in str(e)
+
+
+def test_only_local_json_requests_get_through():
+    import threading
+    from http.client import HTTPConnection
+    from http.server import ThreadingHTTPServer
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), app.Handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    port = srv.server_address[1]
+
+    def status(method, host, ctype=None):
+        c = HTTPConnection("127.0.0.1", port)
+        c.request(method, "/api/test", body="{}", headers={"Host": host, **({"Content-Type": ctype} if ctype else {})})
+        return c.getresponse().status
+
+    assert status("GET", "evil.example") == 403  # DNS rebinding
+    assert status("POST", "127.0.0.1", "text/plain") == 415  # another site's no-cors form post
+    assert status("POST", "127.0.0.1", "application/json") == 200  # the setup page itself
+    srv.shutdown()

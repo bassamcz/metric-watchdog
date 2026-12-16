@@ -88,6 +88,8 @@ def check():
                 caught = detector.flag(detector.scored(df, inj["start"], pd.Timestamp(inj["end"]) + pd.Timedelta(days=3))).day.min()
                 df = df[df.day <= caught]  # replay the data up to the morning the detector caught it
             day = df.day.max()
+            if not demo:  # a half-loaded today would look like a crash: score complete days only
+                day = min(day, pd.Timestamp(dt.date.today()) - pd.Timedelta(days=1))
             sc, flagged, alerts = dashboard.build(cfg, df, day)
         except Exception as e:
             NOW.update(error=f"{type(e).__name__}: {e}", checked=stamp(), checked_ts=time.time())
@@ -294,7 +296,19 @@ class Handler(BaseHTTPRequestHandler):
     def json(self, obj, code=200):
         self.reply(json.dumps(obj, indent=1, default=str), "application/json", code)
 
+    def refused(self, post=False):
+        """Only this machine's pages: a foreign Host (DNS rebinding) or a non-JSON POST (another site's form) is refused."""
+        if (self.headers.get("Host") or "").rsplit(":", 1)[0] not in ("127.0.0.1", "localhost"):
+            self.reply("forbidden", "text/plain", 403)
+            return True
+        if post and (self.headers.get("Content-Type") or "").split(";")[0] != "application/json":
+            self.reply("send application/json", "text/plain", 415)
+            return True
+        return False
+
     def do_GET(self):
+        if self.refused():
+            return
         path = self.path.split("?")[0]
         if path == "/api/issues":
             return self.json([issue_json(a) for a in NOW.get("alerts", [])])
@@ -307,6 +321,8 @@ class Handler(BaseHTTPRequestHandler):
         return self.reply(pages[path]()) if path in pages else self.reply("not found", "text/plain", 404)
 
     def do_POST(self):
+        if self.refused(post=True):
+            return
         body = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
         if self.path == "/api/check":
             check()
