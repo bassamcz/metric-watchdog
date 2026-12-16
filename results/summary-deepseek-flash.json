@@ -446,6 +446,845 @@
      "llm": null
     }
    ]
+  },
+  {
+   "split": "holdout",
+   "days": 183,
+   "injections": [
+    {
+     "id": "holdout-00",
+     "cause": "drop",
+     "segment": "Search",
+     "found": true,
+     "tp_days": 5,
+     "fp_days": 12,
+     "days_to_detect": 3,
+     "rule_ok": {
+      "segment": true,
+      "cause": false,
+      "both": false,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Search",
+      "cause": "drift",
+      "real_issue": true
+     }
+    },
+    {
+     "id": "holdout-01",
+     "cause": "drop",
+     "segment": "Brasil",
+     "found": true,
+     "tp_days": 8,
+     "fp_days": 13,
+     "days_to_detect": 3,
+     "rule_ok": {
+      "segment": true,
+      "cause": false,
+      "both": false,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "country",
+      "segment": "Brasil",
+      "cause": "drift",
+      "real_issue": true
+     }
+    },
+    {
+     "id": "holdout-02",
+     "cause": "drop",
+     "segment": "Brasil",
+     "found": true,
+     "tp_days": 5,
+     "fp_days": 23,
+     "days_to_detect": 4,
+     "rule_ok": {
+      "segment": true,
+      "cause": false,
+      "both": false,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "country",
+      "segment": "Brasil",
+      "cause": "drift",
+      "real_issue": true
+     }
+    },
+    {
+     "id": "holdout-03",
+     "cause": "drop",
+     "segment": "United States",
+     "found": true,
+     "tp_days": 8,
+     "fp_days": 15,
+     "days_to_detect": 4,
+     "rule_ok": {
+      "segment": true,
+      "cause": false,
+      "both": false,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "country",
+      "segment": "United States",
+      "cause": "drift",
+      "real_issue": true
+     }
+    },
+    {
+     "id": "holdout-04",
+     "cause": "drop",
+     "segment": "China",
+     "found": true,
+     "tp_days": 9,
+     "fp_days": 12,
+     "days_to_detect": 3,
+     "rule_ok": {
+      "segment": true,
+      "cause": false,
+      "both": false,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "country",
+      "segment": "China",
+      "cause": "drift",
+      "real_issue": true
+     }
+    },
+    {
+     "id": "holdout-05",
+     "cause": "drop",
+     "segment": "United States",
+     "found": true,
+     "tp_days": 3,
+     "fp_days": 16,
+     "days_to_detect": 2,
+     "rule_ok": {
+      "segment": true,
+      "cause": false,
+      "both": false,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "country",
+      "segment": "United States",
+      "cause": "drift",
+      "real_issue": true
+     }
+    },
+    {
+     "id": "holdout-06",
+     "cause": "drop",
+     "segment": "Organic",
+     "found": true,
+     "tp_days": 2,
+     "fp_days": 18,
+     "days_to_detect": 7,
+     "rule_ok": {
+      "segment": false,
+      "cause": false,
+      "both": false,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Facebook",
+      "cause": "spike",
+      "real_issue": true
+     }
+    },
+    {
+     "id": "holdout-07",
+     "cause": "drop",
+     "segment": "United States",
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 15
+    },
+    {
+     "id": "holdout-08",
+     "cause": "drop",
+     "segment": "Brasil",
+     "found": true,
+     "tp_days": 6,
+     "fp_days": 14,
+     "days_to_detect": 3,
+     "rule_ok": {
+      "segment": true,
+      "cause": false,
+      "both": false,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "country",
+      "segment": "Brasil",
+      "cause": "drift",
+      "real_issue": true
+     }
+    },
+    {
+     "id": "holdout-09",
+     "cause": "drop",
+     "segment": "Brasil",
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 14
+    },
+    {
+     "id": "holdout-10",
+     "cause": "spike",
+     "segment": "United Kingdom",
+     "found": true,
+     "tp_days": 1,
+     "fp_days": 16,
+     "days_to_detect": 0,
+     "rule_ok": {
+      "segment": false,
+      "cause": false,
+      "both": false,
+      "kept": false
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Facebook",
+      "cause": "noise",
+      "real_issue": false
+     }
+    },
+    {
+     "id": "holdout-11",
+     "cause": "spike",
+     "segment": "France",
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 16
+    },
+    {
+     "id": "holdout-12",
+     "cause": "spike",
+     "segment": "Organic",
+     "found": true,
+     "tp_days": 1,
+     "fp_days": 16,
+     "days_to_detect": 0,
+     "rule_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Organic",
+      "cause": "spike",
+      "real_issue": true
+     }
+    },
+    {
+     "id": "holdout-13",
+     "cause": "spike",
+     "segment": "Organic",
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 17
+    },
+    {
+     "id": "holdout-14",
+     "cause": "spike",
+     "segment": "Brasil",
+     "found": true,
+     "tp_days": 1,
+     "fp_days": 17,
+     "days_to_detect": 0,
+     "rule_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "country",
+      "segment": "Brasil",
+      "cause": "spike",
+      "real_issue": true
+     }
+    },
+    {
+     "id": "holdout-15",
+     "cause": "spike",
+     "segment": "Organic",
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 17
+    },
+    {
+     "id": "holdout-16",
+     "cause": "spike",
+     "segment": "Brasil",
+     "found": true,
+     "tp_days": 2,
+     "fp_days": 16,
+     "days_to_detect": 0,
+     "rule_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "country",
+      "segment": "Brasil",
+      "cause": "spike",
+      "real_issue": true
+     }
+    },
+    {
+     "id": "holdout-17",
+     "cause": "spike",
+     "segment": "South Korea",
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 16
+    },
+    {
+     "id": "holdout-18",
+     "cause": "spike",
+     "segment": "Email",
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 16
+    },
+    {
+     "id": "holdout-19",
+     "cause": "spike",
+     "segment": "Brasil",
+     "found": true,
+     "tp_days": 1,
+     "fp_days": 16,
+     "days_to_detect": 0,
+     "rule_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "country",
+      "segment": "Brasil",
+      "cause": "spike",
+      "real_issue": true
+     }
+    },
+    {
+     "id": "holdout-20",
+     "cause": "drift",
+     "segment": "Organic",
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 13
+    },
+    {
+     "id": "holdout-21",
+     "cause": "drift",
+     "segment": "Search",
+     "found": true,
+     "tp_days": 9,
+     "fp_days": 26,
+     "days_to_detect": 12,
+     "rule_ok": {
+      "segment": false,
+      "cause": false,
+      "both": false,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Facebook",
+      "cause": "spike",
+      "real_issue": true
+     }
+    },
+    {
+     "id": "holdout-22",
+     "cause": "drift",
+     "segment": "Brasil",
+     "found": true,
+     "tp_days": 2,
+     "fp_days": 23,
+     "days_to_detect": 20,
+     "rule_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "country",
+      "segment": "Brasil",
+      "cause": "drift",
+      "real_issue": true
+     }
+    },
+    {
+     "id": "holdout-23",
+     "cause": "drift",
+     "segment": "Search",
+     "found": true,
+     "tp_days": 14,
+     "fp_days": 20,
+     "days_to_detect": 8,
+     "rule_ok": {
+      "segment": true,
+      "cause": false,
+      "both": false,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Search",
+      "cause": "drop",
+      "real_issue": true
+     }
+    },
+    {
+     "id": "holdout-24",
+     "cause": "drift",
+     "segment": "Search",
+     "found": true,
+     "tp_days": 8,
+     "fp_days": 21,
+     "days_to_detect": 10,
+     "rule_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Search",
+      "cause": "drift",
+      "real_issue": true
+     }
+    },
+    {
+     "id": "holdout-25",
+     "cause": "drift",
+     "segment": "Search",
+     "found": true,
+     "tp_days": 10,
+     "fp_days": 34,
+     "days_to_detect": 14,
+     "rule_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Search",
+      "cause": "drift",
+      "real_issue": true
+     }
+    },
+    {
+     "id": "holdout-26",
+     "cause": "drift",
+     "segment": "Search",
+     "found": true,
+     "tp_days": 14,
+     "fp_days": 25,
+     "days_to_detect": 9,
+     "rule_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Search",
+      "cause": "drift",
+      "real_issue": true
+     }
+    },
+    {
+     "id": "holdout-27",
+     "cause": "drift",
+     "segment": "Brasil",
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 16
+    },
+    {
+     "id": "holdout-28",
+     "cause": "drift",
+     "segment": "Search",
+     "found": true,
+     "tp_days": 11,
+     "fp_days": 18,
+     "days_to_detect": 10,
+     "rule_ok": {
+      "segment": false,
+      "cause": false,
+      "both": false,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Facebook",
+      "cause": "spike",
+      "real_issue": true
+     }
+    },
+    {
+     "id": "holdout-29",
+     "cause": "drift",
+     "segment": "Organic",
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 16
+    },
+    {
+     "id": "holdout-30",
+     "cause": "broken_data",
+     "segment": "Search",
+     "found": true,
+     "tp_days": 2,
+     "fp_days": 16,
+     "days_to_detect": 0,
+     "rule_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Search",
+      "cause": "broken_data",
+      "real_issue": true
+     }
+    },
+    {
+     "id": "holdout-31",
+     "cause": "broken_data",
+     "segment": "Organic",
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 15
+    },
+    {
+     "id": "holdout-32",
+     "cause": "broken_data",
+     "segment": "Search",
+     "found": true,
+     "tp_days": 2,
+     "fp_days": 17,
+     "days_to_detect": 0,
+     "rule_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Search",
+      "cause": "broken_data",
+      "real_issue": true
+     }
+    },
+    {
+     "id": "holdout-33",
+     "cause": "broken_data",
+     "segment": "Organic",
+     "found": true,
+     "tp_days": 2,
+     "fp_days": 13,
+     "days_to_detect": 0,
+     "rule_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Organic",
+      "cause": "broken_data",
+      "real_issue": true
+     }
+    },
+    {
+     "id": "holdout-34",
+     "cause": "broken_data",
+     "segment": "Brasil",
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 16
+    },
+    {
+     "id": "holdout-35",
+     "cause": "broken_data",
+     "segment": "Search",
+     "found": true,
+     "tp_days": 1,
+     "fp_days": 15,
+     "days_to_detect": 0,
+     "rule_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Search",
+      "cause": "broken_data",
+      "real_issue": true
+     }
+    },
+    {
+     "id": "holdout-36",
+     "cause": "broken_data",
+     "segment": "Search",
+     "found": true,
+     "tp_days": 3,
+     "fp_days": 14,
+     "days_to_detect": 0,
+     "rule_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Search",
+      "cause": "broken_data",
+      "real_issue": true
+     }
+    },
+    {
+     "id": "holdout-37",
+     "cause": "broken_data",
+     "segment": "China",
+     "found": true,
+     "tp_days": 2,
+     "fp_days": 16,
+     "days_to_detect": 0,
+     "rule_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "country",
+      "segment": "China",
+      "cause": "broken_data",
+      "real_issue": true
+     }
+    },
+    {
+     "id": "holdout-38",
+     "cause": "broken_data",
+     "segment": "Organic",
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 16
+    },
+    {
+     "id": "holdout-39",
+     "cause": "broken_data",
+     "segment": "Organic",
+     "found": true,
+     "tp_days": 1,
+     "fp_days": 18,
+     "days_to_detect": 0,
+     "rule_ok": {
+      "segment": true,
+      "cause": false,
+      "both": false,
+      "kept": false
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Organic",
+      "cause": "noise",
+      "real_issue": false
+     }
+    }
+   ],
+   "clean_false_days": [
+    {
+     "day": "2026-06-14",
+     "rule": {
+      "dimension": "country",
+      "segment": "Brasil",
+      "cause": "spike",
+      "real_issue": true
+     },
+     "llm": null
+    },
+    {
+     "day": "2026-07-18",
+     "rule": {
+      "dimension": "country",
+      "segment": "France",
+      "cause": "spike",
+      "real_issue": true
+     },
+     "llm": null
+    },
+    {
+     "day": "2026-08-07",
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Organic",
+      "cause": "spike",
+      "real_issue": true
+     },
+     "llm": null
+    },
+    {
+     "day": "2026-08-08",
+     "rule": {
+      "dimension": "country",
+      "segment": "United Kingdom",
+      "cause": "noise",
+      "real_issue": false
+     },
+     "llm": null
+    },
+    {
+     "day": "2026-08-12",
+     "rule": {
+      "dimension": "country",
+      "segment": "France",
+      "cause": "noise",
+      "real_issue": false
+     },
+     "llm": null
+    },
+    {
+     "day": "2026-08-15",
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Display",
+      "cause": "noise",
+      "real_issue": false
+     },
+     "llm": null
+    },
+    {
+     "day": "2026-08-18",
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Organic",
+      "cause": "spike",
+      "real_issue": true
+     },
+     "llm": null
+    },
+    {
+     "day": "2026-08-19",
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Organic",
+      "cause": "spike",
+      "real_issue": true
+     },
+     "llm": null
+    },
+    {
+     "day": "2026-08-20",
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Organic",
+      "cause": "spike",
+      "real_issue": true
+     },
+     "llm": null
+    },
+    {
+     "day": "2026-08-29",
+     "rule": {
+      "dimension": "country",
+      "segment": "France",
+      "cause": "noise",
+      "real_issue": false
+     },
+     "llm": null
+    },
+    {
+     "day": "2026-08-30",
+     "rule": {
+      "dimension": "country",
+      "segment": "France",
+      "cause": "noise",
+      "real_issue": false
+     },
+     "llm": null
+    },
+    {
+     "day": "2026-09-05",
+     "rule": {
+      "dimension": "country",
+      "segment": "Other",
+      "cause": "drift",
+      "real_issue": true
+     },
+     "llm": null
+    },
+    {
+     "day": "2026-09-06",
+     "rule": {
+      "dimension": "country",
+      "segment": "Other",
+      "cause": "drift",
+      "real_issue": true
+     },
+     "llm": null
+    },
+    {
+     "day": "2026-09-14",
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Email",
+      "cause": "noise",
+      "real_issue": false
+     },
+     "llm": null
+    },
+    {
+     "day": "2026-10-31",
+     "rule": {
+      "dimension": "country",
+      "segment": "South Korea",
+      "cause": "spike",
+      "real_issue": true
+     },
+     "llm": null
+    },
+    {
+     "day": "2026-11-05",
+     "rule": {
+      "dimension": "country",
+      "segment": "South Korea",
+      "cause": "noise",
+      "real_issue": false
+     },
+     "llm": null
+    }
+   ]
   }
  ]
 }

@@ -61,7 +61,8 @@ def context(body, live=os.environ.get("LIVE") == "1"):
     if key not in cache:
         if not live:
             return None
-        msg = _client().messages.create(model=MODEL, max_tokens=400, messages=[{"role": "user", "content": p}])
+        extra = {} if PROVIDER == "deepseek" else {"output_config": {"effort": "low"}}  # a short classification
+        msg = _client().messages.create(model=MODEL, max_tokens=2000, messages=[{"role": "user", "content": p}], **extra)
         cache = _cache()  # re-read: another process may have written
         cache[key] = {"model": MODEL, "text": "".join(b.text for b in msg.content if b.type == "text"),
                       "usage": [msg.usage.input_tokens, msg.usage.output_tokens]}

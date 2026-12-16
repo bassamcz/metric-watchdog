@@ -23,7 +23,7 @@ CAUSES = ["drop", "spike", "drift", "broken_data"]
 
 
 def load():
-    return pd.read_csv(os.path.join(HERE, "data", "daily.csv"), parse_dates=["day"])
+    return pd.read_csv(os.path.join(HERE, "data", "daily.csv"), parse_dates=["day"], dtype={m: float for m in METRICS})
 
 
 def sample(rng, cause, first, last):
