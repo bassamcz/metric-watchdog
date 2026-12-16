@@ -1,0 +1,36 @@
+# Metric Watchdog settings. To watch another source, change `source` and `metrics`; nothing else.
+
+source:
+  type: csv                      # csv, or duckdb (pip install duckdb) with `path` and `sql` below
+  path: data/daily.csv           # one row per day and segment; the columns are named below
+  # type: duckdb
+  # path: ~/data/thelook.duckdb
+  # sql: SELECT CAST(created_at AS DATE) AS day, ... FROM orders GROUP BY ALL
+  day_column: day
+  description: thelook_ecommerce, daily orders and revenue by traffic source and country (data/daily.csv)
+
+dimensions:                      # breakdowns shown on the board and checked by the detector
+  traffic_source: Traffic source
+  country: Country
+
+metrics:
+  - column: orders
+    label: Orders
+    unit: orders
+    definition: orders of every status, counted on the order date
+    owner: {name: Jana Example, handle: "@jana"}
+  - column: revenue
+    label: Revenue
+    unit: USD
+    definition: sale price of items not Cancelled and not Returned, counted on the item date
+    owner: {name: Tomas Example, handle: "@tomas"}
+
+detector:                        # frozen on the tune split; see METHODOLOGY.md before changing
+  z_day: 6.0
+  z_week: 5.0
+
+ai:
+  model: claude-sonnet-5-5       # summaries come from results/llm_cache.json; the board never calls an API
+
+chat:
+  slack_webhook: ""              # empty: messages are written and shown, never sent

@@ -36,7 +36,8 @@ def scores(s, rate=1.0):
     med7, week_med = ref7.median() * rate ** 18.5, s.rolling(7).median()  # median: one huge order must not move it
     return pd.DataFrame({"z_day": (s - med) / mad, "z_week": (week_med - med7) / (ref7.apply(_mad, raw=True) * 1.2533 / np.sqrt(7)),
                          "change_day": s / med - 1, "change_week": week_med / med7 - 1,
-                         "move_day": s - med, "move_week": week_med - med7})
+                         "move_day": s - med, "move_week": week_med - med7,
+                         "value": s, "usual": med, "spread": mad})  # the dashboard band: usual +- Z_DAY * spread
 
 
 def series(df):
