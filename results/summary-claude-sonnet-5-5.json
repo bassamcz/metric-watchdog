@@ -1,0 +1,1291 @@
+{
+ "model": "claude-sonnet-5-5",
+ "splits": [
+  {
+   "split": "holdout",
+   "days": 183,
+   "injections": [
+    {
+     "id": "holdout-00",
+     "cause": "drop",
+     "segment": "Search",
+     "found": true,
+     "tp_days": 5,
+     "fp_days": 12,
+     "days_to_detect": 3,
+     "rule_ok": {
+      "segment": true,
+      "cause": false,
+      "both": false,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Search",
+      "cause": "drift",
+      "real_issue": true
+     },
+     "llm": {
+      "dimension": "traffic_source",
+      "segment": "Search",
+      "cause": "drop",
+      "real_issue": true,
+      "explanation": "Search orders fell from about 73/day to 42-52/day (usual 75) and revenue roughly halved (about 2,600 vs 4,845 usual), staying low for three days, which is a sharp persistent drop that accounts for the alert."
+     },
+     "llm_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     }
+    },
+    {
+     "id": "holdout-01",
+     "cause": "drop",
+     "segment": "Brasil",
+     "found": true,
+     "tp_days": 8,
+     "fp_days": 13,
+     "days_to_detect": 3,
+     "rule_ok": {
+      "segment": true,
+      "cause": false,
+      "both": false,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "country",
+      "segment": "Brasil",
+      "cause": "drift",
+      "real_issue": true
+     },
+     "llm": {
+      "dimension": "country",
+      "segment": "Brasil",
+      "cause": "drop",
+      "real_issue": true,
+      "explanation": "Brasil orders fell from about 18/day to 4-8/day starting 4 days before the alert, and revenue fell similarly to 197 vs a usual 1061; the values are low but non-zero and stay low, so this is a real sustained drop and not a data problem."
+     },
+     "llm_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     }
+    },
+    {
+     "id": "holdout-02",
+     "cause": "drop",
+     "segment": "Brasil",
+     "found": true,
+     "tp_days": 5,
+     "fp_days": 23,
+     "days_to_detect": 4,
+     "rule_ok": {
+      "segment": true,
+      "cause": false,
+      "both": false,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "country",
+      "segment": "Brasil",
+      "cause": "drift",
+      "real_issue": true
+     },
+     "llm": {
+      "dimension": "country",
+      "segment": "Brasil",
+      "cause": "drop",
+      "real_issue": true,
+      "explanation": "Brasil orders fell from about 20-23 per day to 7-11 starting five days ago and have stayed low since, with revenue down in step (about 480 vs a usual 1323), while no traffic source shows a matching decline."
+     },
+     "llm_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     }
+    },
+    {
+     "id": "holdout-03",
+     "cause": "drop",
+     "segment": "United States",
+     "found": true,
+     "tp_days": 8,
+     "fp_days": 15,
+     "days_to_detect": 4,
+     "rule_ok": {
+      "segment": true,
+      "cause": false,
+      "both": false,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "country",
+      "segment": "United States",
+      "cause": "drift",
+      "real_issue": true
+     },
+     "llm": {
+      "dimension": "country",
+      "segment": "United States",
+      "cause": "drop",
+      "real_issue": true,
+      "explanation": "United States orders fell from about 30 per day to 11-15 starting 5 days ago and have stayed low (revenue fell from about 2000 to 400-800 per day), while no traffic source shows a matching decline and the other countries are within normal range."
+     },
+     "llm_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     }
+    },
+    {
+     "id": "holdout-04",
+     "cause": "drop",
+     "segment": "China",
+     "found": true,
+     "tp_days": 9,
+     "fp_days": 12,
+     "days_to_detect": 3,
+     "rule_ok": {
+      "segment": true,
+      "cause": false,
+      "both": false,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "country",
+      "segment": "China",
+      "cause": "drift",
+      "real_issue": true
+     },
+     "llm": {
+      "dimension": "country",
+      "segment": "China",
+      "cause": "drop",
+      "real_issue": true,
+      "explanation": "China orders fell from about 40-50 per day to 13-24 over the last 4 days (usual 36) and have not recovered, with revenue down similarly, while no traffic source shows a matching sustained fall."
+     },
+     "llm_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     }
+    },
+    {
+     "id": "holdout-05",
+     "cause": "drop",
+     "segment": "United States",
+     "found": true,
+     "tp_days": 3,
+     "fp_days": 16,
+     "days_to_detect": 2,
+     "rule_ok": {
+      "segment": true,
+      "cause": false,
+      "both": false,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "country",
+      "segment": "United States",
+      "cause": "drift",
+      "real_issue": true
+     },
+     "llm": {
+      "dimension": "country",
+      "segment": "United States",
+      "cause": "drift",
+      "real_issue": true,
+      "explanation": "United States orders have slid gradually from about 40 to about 25 per day over the 10 days (usual 34), with revenue falling in step (3021 to 1367 against a usual 2108), which is a sustained decline rather than a one-day spike or a data glitch, and no traffic source shows a matching drop."
+     },
+     "llm_ok": {
+      "segment": true,
+      "cause": false,
+      "both": false,
+      "kept": true
+     }
+    },
+    {
+     "id": "holdout-06",
+     "cause": "drop",
+     "segment": "Organic",
+     "found": true,
+     "tp_days": 2,
+     "fp_days": 18,
+     "days_to_detect": 7,
+     "rule_ok": {
+      "segment": false,
+      "cause": false,
+      "both": false,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Facebook",
+      "cause": "spike",
+      "real_issue": true
+     },
+     "llm": {
+      "dimension": "traffic_source",
+      "segment": "Facebook",
+      "cause": "noise",
+      "real_issue": false,
+      "explanation": "Facebook orders (12 today vs usual 9) are elevated, but the counts are tiny and the 10-day series is irregular, with no clear sustained shift or data fault. This is within normal variation on a small base, and no other segment shows a real anomaly."
+     },
+     "llm_ok": {
+      "segment": false,
+      "cause": false,
+      "both": false,
+      "kept": false
+     }
+    },
+    {
+     "id": "holdout-07",
+     "cause": "drop",
+     "segment": "United States",
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 15
+    },
+    {
+     "id": "holdout-08",
+     "cause": "drop",
+     "segment": "Brasil",
+     "found": true,
+     "tp_days": 6,
+     "fp_days": 14,
+     "days_to_detect": 3,
+     "rule_ok": {
+      "segment": true,
+      "cause": false,
+      "both": false,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "country",
+      "segment": "Brasil",
+      "cause": "drift",
+      "real_issue": true
+     },
+     "llm": {
+      "dimension": "country",
+      "segment": "Brasil",
+      "cause": "drop",
+      "real_issue": true,
+      "explanation": "Brasil orders fell sharply from about 15-27 per day to 5-9 per day over the last four days (usual 16) and have stayed low, with revenue also down to about 500-600 vs a usual 939, while no other country or traffic source shows a similar decline."
+     },
+     "llm_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     }
+    },
+    {
+     "id": "holdout-09",
+     "cause": "drop",
+     "segment": "Brasil",
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 14
+    },
+    {
+     "id": "holdout-10",
+     "cause": "spike",
+     "segment": "United Kingdom",
+     "found": true,
+     "tp_days": 1,
+     "fp_days": 16,
+     "days_to_detect": 0,
+     "rule_ok": {
+      "segment": false,
+      "cause": false,
+      "both": false,
+      "kept": false
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Facebook",
+      "cause": "noise",
+      "real_issue": false
+     },
+     "llm": {
+      "dimension": "none",
+      "segment": "none",
+      "cause": "noise",
+      "real_issue": false,
+      "explanation": "Facebook and UK revenue today are each driven by a single large order on low volume (Facebook 6 orders, UK 9 orders vs usual 5), order counts for all segments stay within their normal ranges, and the Facebook and UK revenue series are volatile throughout, so this is normal variation rather than a real spike, drop, or drift."
+     },
+     "llm_ok": {
+      "segment": false,
+      "cause": false,
+      "both": false,
+      "kept": false
+     }
+    },
+    {
+     "id": "holdout-11",
+     "cause": "spike",
+     "segment": "France",
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 16
+    },
+    {
+     "id": "holdout-12",
+     "cause": "spike",
+     "segment": "Organic",
+     "found": true,
+     "tp_days": 1,
+     "fp_days": 16,
+     "days_to_detect": 0,
+     "rule_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Organic",
+      "cause": "spike",
+      "real_issue": true
+     },
+     "llm": {
+      "dimension": "traffic_source",
+      "segment": "Organic",
+      "cause": "spike",
+      "real_issue": true,
+      "explanation": "Organic orders jumped to 53 (usual 17) and revenue to 4186 (usual 1026) on a single day after a stable prior week, which is a one-day spike rather than a sustained drop or drift, and no country segment shows a matching anomaly."
+     },
+     "llm_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     }
+    },
+    {
+     "id": "holdout-13",
+     "cause": "spike",
+     "segment": "Organic",
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 17
+    },
+    {
+     "id": "holdout-14",
+     "cause": "spike",
+     "segment": "Brasil",
+     "found": true,
+     "tp_days": 1,
+     "fp_days": 17,
+     "days_to_detect": 0,
+     "rule_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "country",
+      "segment": "Brasil",
+      "cause": "spike",
+      "real_issue": true
+     },
+     "llm": {
+      "dimension": "country",
+      "segment": "Brasil",
+      "cause": "spike",
+      "real_issue": true,
+      "explanation": "Brasil orders jumped to 61 from a usual ~16 and revenue to 4689 from ~1021 in a single day, after a stable week, while no other segment shows a comparable change, which indicates a one-day spike."
+     },
+     "llm_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     }
+    },
+    {
+     "id": "holdout-15",
+     "cause": "spike",
+     "segment": "Organic",
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 17
+    },
+    {
+     "id": "holdout-16",
+     "cause": "spike",
+     "segment": "Brasil",
+     "found": true,
+     "tp_days": 2,
+     "fp_days": 16,
+     "days_to_detect": 0,
+     "rule_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "country",
+      "segment": "Brasil",
+      "cause": "spike",
+      "real_issue": true
+     },
+     "llm": {
+      "dimension": "country",
+      "segment": "Brasil",
+      "cause": "spike",
+      "real_issue": true,
+      "explanation": "Brasil orders jumped to 90 today from a usual ~22 (and 13-30 over the prior 9 days), with revenue up about 4x to 5574 vs ~1347 usual, a one-day spike that accounts for the roughly +47% rise in total orders; Search's rise (164 vs ~106) is likely the channel carrying that Brasil traffic, and Facebook's jump is small in absolute terms."
+     },
+     "llm_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     }
+    },
+    {
+     "id": "holdout-17",
+     "cause": "spike",
+     "segment": "South Korea",
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 16
+    },
+    {
+     "id": "holdout-18",
+     "cause": "spike",
+     "segment": "Email",
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 16
+    },
+    {
+     "id": "holdout-19",
+     "cause": "spike",
+     "segment": "Brasil",
+     "found": true,
+     "tp_days": 1,
+     "fp_days": 16,
+     "days_to_detect": 0,
+     "rule_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "country",
+      "segment": "Brasil",
+      "cause": "spike",
+      "real_issue": true
+     },
+     "llm": {
+      "dimension": "country",
+      "segment": "Brasil",
+      "cause": "spike",
+      "real_issue": true,
+      "explanation": "Brasil orders jumped to 50 today from a usual 19 (and revenue to 2736 from about 1052) after a flat prior week, a one-day spike that stands out well beyond Brasil's normal day-to-day variation."
+     },
+     "llm_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     }
+    },
+    {
+     "id": "holdout-20",
+     "cause": "drift",
+     "segment": "Organic",
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 13
+    },
+    {
+     "id": "holdout-21",
+     "cause": "drift",
+     "segment": "Search",
+     "found": true,
+     "tp_days": 9,
+     "fp_days": 26,
+     "days_to_detect": 12,
+     "rule_ok": {
+      "segment": false,
+      "cause": false,
+      "both": false,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Facebook",
+      "cause": "spike",
+      "real_issue": true
+     },
+     "llm": {
+      "dimension": "traffic_source",
+      "segment": "Facebook",
+      "cause": "noise",
+      "real_issue": false,
+      "explanation": "Facebook orders (12 today vs usual 9) are a small-volume fluctuation, with no sustained rise (earlier days were 8-10) and revenue is in line with its usual range, so this looks like normal variation rather than a real issue."
+     },
+     "llm_ok": {
+      "segment": false,
+      "cause": false,
+      "both": false,
+      "kept": false
+     }
+    },
+    {
+     "id": "holdout-22",
+     "cause": "drift",
+     "segment": "Brasil",
+     "found": true,
+     "tp_days": 2,
+     "fp_days": 23,
+     "days_to_detect": 20,
+     "rule_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "country",
+      "segment": "Brasil",
+      "cause": "drift",
+      "real_issue": true
+     },
+     "llm": {
+      "dimension": "country",
+      "segment": "Brasil",
+      "cause": "drift",
+      "real_issue": true,
+      "explanation": "Brasil orders have slid from about 15 per day to 5 (usual 17) over the last 10 days, with no abrupt one-day break and no zero values, so this is a gradual decline in real orders, and revenue is down in step (532 vs a usual 992)."
+     },
+     "llm_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     }
+    },
+    {
+     "id": "holdout-23",
+     "cause": "drift",
+     "segment": "Search",
+     "found": true,
+     "tp_days": 14,
+     "fp_days": 20,
+     "days_to_detect": 8,
+     "rule_ok": {
+      "segment": true,
+      "cause": false,
+      "both": false,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Search",
+      "cause": "drop",
+      "real_issue": true
+     },
+     "llm": {
+      "dimension": "traffic_source",
+      "segment": "Search",
+      "cause": "drop",
+      "real_issue": true,
+      "explanation": "Search orders fell to 67 today from a usual ~106 (about -37%) and revenue fell to 4216 from a usual ~6717 (about -37%), a sharp one-day decline that accounts for the alert. The earlier 7-day dip is mostly this one day plus slightly lower days (92-94) before it. Other segments show only normal variation. This is a single-day drop, so it needs confirming tomorrow."
+     },
+     "llm_ok": {
+      "segment": true,
+      "cause": false,
+      "both": false,
+      "kept": true
+     }
+    },
+    {
+     "id": "holdout-24",
+     "cause": "drift",
+     "segment": "Search",
+     "found": true,
+     "tp_days": 8,
+     "fp_days": 21,
+     "days_to_detect": 10,
+     "rule_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Search",
+      "cause": "drift",
+      "real_issue": true
+     },
+     "llm": {
+      "dimension": "traffic_source",
+      "segment": "Search",
+      "cause": "drift",
+      "real_issue": true,
+      "explanation": "Search orders have slid steadily from about 82 per day to 48 over the last 10 days, well below the usual 78, which is a gradual decline rather than a sudden one-day drop, a data glitch or noise."
+     },
+     "llm_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     }
+    },
+    {
+     "id": "holdout-25",
+     "cause": "drift",
+     "segment": "Search",
+     "found": true,
+     "tp_days": 10,
+     "fp_days": 34,
+     "days_to_detect": 14,
+     "rule_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Search",
+      "cause": "drift",
+      "real_issue": true
+     },
+     "llm": {
+      "dimension": "traffic_source",
+      "segment": "Search",
+      "cause": "drift",
+      "real_issue": true,
+      "explanation": "Search orders slid from about 98 to 64 per day over the 10 days (usual 94) and revenue fell from about 5,700 to 3,800 (usual 5,552), a gradual decline that accounts for most of the drop in total orders, while Facebook's rise is small in absolute terms and does not offset it."
+     },
+     "llm_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     }
+    },
+    {
+     "id": "holdout-26",
+     "cause": "drift",
+     "segment": "Search",
+     "found": true,
+     "tp_days": 14,
+     "fp_days": 25,
+     "days_to_detect": 9,
+     "rule_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Search",
+      "cause": "drift",
+      "real_issue": true
+     },
+     "llm": {
+      "dimension": "traffic_source",
+      "segment": "Search",
+      "cause": "drift",
+      "real_issue": true,
+      "explanation": "Search orders have slid steadily from about 125 and 99 at the start of the window to 71-75 in the last days, against a usual level of 101, and revenue shows the same decline (7154 down to 4677 vs usual 6523). This is a gradual week-long decline rather than a one-day spike or a data break."
+     },
+     "llm_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     }
+    },
+    {
+     "id": "holdout-27",
+     "cause": "drift",
+     "segment": "Brasil",
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 16
+    },
+    {
+     "id": "holdout-28",
+     "cause": "drift",
+     "segment": "Search",
+     "found": true,
+     "tp_days": 11,
+     "fp_days": 18,
+     "days_to_detect": 10,
+     "rule_ok": {
+      "segment": false,
+      "cause": false,
+      "both": false,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Facebook",
+      "cause": "spike",
+      "real_issue": true
+     },
+     "llm": {
+      "dimension": "traffic_source",
+      "segment": "Facebook",
+      "cause": "noise",
+      "real_issue": false,
+      "explanation": "Facebook's orders are up (12 today vs a usual 9, with a 7-day average of about 11), but the counts are tiny and the daily values bounce around (8 to 15) without a sustained step change or clear trend, and its revenue (945 vs 511 usual) swings just as much, so this looks like normal small-number variation rather than a real issue."
+     },
+     "llm_ok": {
+      "segment": false,
+      "cause": false,
+      "both": false,
+      "kept": false
+     }
+    },
+    {
+     "id": "holdout-29",
+     "cause": "drift",
+     "segment": "Organic",
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 16
+    },
+    {
+     "id": "holdout-30",
+     "cause": "broken_data",
+     "segment": "Search",
+     "found": true,
+     "tp_days": 2,
+     "fp_days": 16,
+     "days_to_detect": 0,
+     "rule_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Search",
+      "cause": "broken_data",
+      "real_issue": true
+     },
+     "llm": {
+      "dimension": "traffic_source",
+      "segment": "Search",
+      "cause": "broken_data",
+      "real_issue": false,
+      "explanation": "Search orders and revenue are exactly zero today after a steady ~100-130 orders/day, while every country still shows partial orders and no country is the cause, so this looks like a tracking or attribution failure rather than a real collapse in demand."
+     },
+     "llm_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": false
+     }
+    },
+    {
+     "id": "holdout-31",
+     "cause": "broken_data",
+     "segment": "Organic",
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 15
+    },
+    {
+     "id": "holdout-32",
+     "cause": "broken_data",
+     "segment": "Search",
+     "found": true,
+     "tp_days": 2,
+     "fp_days": 17,
+     "days_to_detect": 0,
+     "rule_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Search",
+      "cause": "broken_data",
+      "real_issue": true
+     },
+     "llm": {
+      "dimension": "traffic_source",
+      "segment": "Search",
+      "cause": "broken_data",
+      "real_issue": true,
+      "explanation": "Search orders and revenue are both exactly 0 today after a steady ~100 orders/day, which points to a tracking or pipeline failure rather than real behaviour. The drops in China and other countries are just the same missing Search traffic spread across countries, so the data problem still needs fixing."
+     },
+     "llm_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     }
+    },
+    {
+     "id": "holdout-33",
+     "cause": "broken_data",
+     "segment": "Organic",
+     "found": true,
+     "tp_days": 2,
+     "fp_days": 13,
+     "days_to_detect": 0,
+     "rule_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Organic",
+      "cause": "broken_data",
+      "real_issue": true
+     },
+     "llm": {
+      "dimension": "traffic_source",
+      "segment": "Organic",
+      "cause": "broken_data",
+      "real_issue": true,
+      "explanation": "Organic orders and revenue both fell to exactly zero today after a stable week around their usual level (18 orders, ~1179 revenue), while no country segment shows a matching drop, which points to a tracking or data problem rather than real behaviour."
+     },
+     "llm_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     }
+    },
+    {
+     "id": "holdout-34",
+     "cause": "broken_data",
+     "segment": "Brasil",
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 16
+    },
+    {
+     "id": "holdout-35",
+     "cause": "broken_data",
+     "segment": "Search",
+     "found": true,
+     "tp_days": 1,
+     "fp_days": 15,
+     "days_to_detect": 0,
+     "rule_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Search",
+      "cause": "broken_data",
+      "real_issue": true
+     },
+     "llm": {
+      "dimension": "traffic_source",
+      "segment": "Search",
+      "cause": "broken_data",
+      "real_issue": true,
+      "explanation": "Search orders and revenue are both exactly 0 today after a stable ~66-84 orders/day, which looks like a tracking or data-pipeline failure rather than real behavior (the dips in every country are consistent with Search, the largest source, vanishing from the data), so the tracking should be checked."
+     },
+     "llm_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     }
+    },
+    {
+     "id": "holdout-36",
+     "cause": "broken_data",
+     "segment": "Search",
+     "found": true,
+     "tp_days": 3,
+     "fp_days": 14,
+     "days_to_detect": 0,
+     "rule_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Search",
+      "cause": "broken_data",
+      "real_issue": true
+     },
+     "llm": {
+      "dimension": "traffic_source",
+      "segment": "Search",
+      "cause": "broken_data",
+      "real_issue": false,
+      "explanation": "Search orders and revenue are both exactly 0 today after a stable ~76-100 orders/day, while every country dropped proportionally (consistent with Search's missing orders) and other sources are normal, which points to a tracking or data pipeline failure rather than a real collapse in demand."
+     },
+     "llm_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": false
+     }
+    },
+    {
+     "id": "holdout-37",
+     "cause": "broken_data",
+     "segment": "China",
+     "found": true,
+     "tp_days": 2,
+     "fp_days": 16,
+     "days_to_detect": 0,
+     "rule_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "country",
+      "segment": "China",
+      "cause": "broken_data",
+      "real_issue": true
+     },
+     "llm": {
+      "dimension": "country",
+      "segment": "China",
+      "cause": "broken_data",
+      "real_issue": false,
+      "explanation": "China orders and revenue both fell to exactly 0 today after a normal, stable level (about 43-61 orders/day) for the previous 9 days, while no traffic source shows a matching collapse, so this looks like a tracking or data pipeline failure rather than real behaviour."
+     },
+     "llm_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": false
+     }
+    },
+    {
+     "id": "holdout-38",
+     "cause": "broken_data",
+     "segment": "Organic",
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 16
+    },
+    {
+     "id": "holdout-39",
+     "cause": "broken_data",
+     "segment": "Organic",
+     "found": true,
+     "tp_days": 1,
+     "fp_days": 18,
+     "days_to_detect": 0,
+     "rule_ok": {
+      "segment": true,
+      "cause": false,
+      "both": false,
+      "kept": false
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Organic",
+      "cause": "noise",
+      "real_issue": false
+     },
+     "llm": {
+      "dimension": "traffic_source",
+      "segment": "Organic",
+      "cause": "broken_data",
+      "real_issue": false,
+      "explanation": "Organic shows exactly 0 orders and 0 revenue today after a normal level (about 21 orders and 1,400 revenue per day) with no gradual decline, while no country segment drops to zero, which points to a tracking or data problem rather than real behavior."
+     },
+     "llm_ok": {
+      "segment": true,
+      "cause": true,
+      "both": true,
+      "kept": false
+     }
+    }
+   ],
+   "clean_false_days": [
+    {
+     "day": "2026-06-14",
+     "rule": {
+      "dimension": "country",
+      "segment": "Brasil",
+      "cause": "spike",
+      "real_issue": true
+     },
+     "llm": {
+      "dimension": "country",
+      "segment": "none",
+      "cause": "noise",
+      "real_issue": false,
+      "explanation": "Brasil orders swing widely day to day (10 to 25 against a usual 15), so today's 11 is within that normal range, and the +39% weekly figure comes from a few high days rather than a sustained shift, with no other segment showing a drop, spike, drift, or zero-value data problem."
+     }
+    },
+    {
+     "day": "2026-07-18",
+     "rule": {
+      "dimension": "country",
+      "segment": "France",
+      "cause": "spike",
+      "real_issue": true
+     },
+     "llm": {
+      "dimension": "country",
+      "segment": "France",
+      "cause": "noise",
+      "real_issue": false,
+      "explanation": "France orders rose from a usual 6 to 12 today, but the base is tiny, revenue is in its normal range (395 vs usual 340), the prior 7 days were flat (-3%), and no other segment shows a matching move, so this is ordinary small-count variation rather than a real spike."
+     }
+    },
+    {
+     "day": "2026-08-07",
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Organic",
+      "cause": "spike",
+      "real_issue": true
+     },
+     "llm": {
+      "dimension": "traffic_source",
+      "segment": "Organic",
+      "cause": "noise",
+      "real_issue": false,
+      "explanation": "Organic orders (25 today vs usual 18) are within its normal day-to-day range, having hit 22, 24, 27 in the past 10 days without any sustained shift or data fault, so the +36% flag is ordinary variation."
+     }
+    },
+    {
+     "day": "2026-08-08",
+     "rule": {
+      "dimension": "country",
+      "segment": "United Kingdom",
+      "cause": "noise",
+      "real_issue": false
+     },
+     "llm": {
+      "dimension": "country",
+      "segment": "United Kingdom",
+      "cause": "noise",
+      "real_issue": false,
+      "explanation": "UK revenue of 1311 today is high against a low usual of 293, but the base is small and daily revenue swings widely (135 to 1047 in the past 10 days) while orders are normal at 9 vs usual 6, so this looks like a few large orders rather than a real issue."
+     }
+    },
+    {
+     "day": "2026-08-12",
+     "rule": {
+      "dimension": "country",
+      "segment": "France",
+      "cause": "noise",
+      "real_issue": false
+     },
+     "llm": {
+      "dimension": "country",
+      "segment": "France",
+      "cause": "spike",
+      "real_issue": false,
+      "explanation": "France revenue jumped to 1314 today (about 4x its usual 299) on only 9 orders, so a few large orders on a tiny base explain it; the prior 7 days were flat to slightly down and order counts stayed within normal variation, so this is a one-day spike and not a lasting problem."
+     }
+    },
+    {
+     "day": "2026-08-15",
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Display",
+      "cause": "noise",
+      "real_issue": false
+     },
+     "llm": {
+      "dimension": "traffic_source",
+      "segment": "Display",
+      "cause": "noise",
+      "real_issue": false,
+      "explanation": "Display is a tiny segment (about 3-9 orders/day) whose revenue is very volatile, so today's 1326 (+390%) came from a few large orders on normal order counts (6 vs usual 5) and is not a sustained spike, drop, or data problem."
+     }
+    },
+    {
+     "day": "2026-08-18",
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Organic",
+      "cause": "spike",
+      "real_issue": true
+     },
+     "llm": {
+      "dimension": "none",
+      "segment": "none",
+      "cause": "noise",
+      "real_issue": false,
+      "explanation": "Organic orders (23 vs usual 19) are up modestly but the last 10 days fluctuate between 14 and 24 with no sharp jump, sustained drop, steady slide or zero-value data problem, so this looks like normal variation, and no other segment shows a clear anomaly."
+     }
+    },
+    {
+     "day": "2026-08-19",
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Organic",
+      "cause": "spike",
+      "real_issue": true
+     },
+     "llm": {
+      "dimension": "traffic_source",
+      "segment": "Organic",
+      "cause": "drift",
+      "real_issue": false,
+      "explanation": "Organic orders have climbed gradually from about 15 to about 25 per day over the last 10 days, now roughly 24% above the usual 19, which is a sustained upward slide rather than a one-day spike, and since it is an increase and not a loss it does not point to a problem."
+     }
+    },
+    {
+     "day": "2026-08-20",
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Organic",
+      "cause": "spike",
+      "real_issue": true
+     },
+     "llm": {
+      "dimension": "traffic_source",
+      "segment": "Organic",
+      "cause": "noise",
+      "real_issue": false,
+      "explanation": "Organic orders today (17) are down from a recent run of 19-25 but sit within the segment's normal day-to-day range, with the last 7 days still above the usual 19 and no sustained fall, zero values or gradual slide, so this is ordinary variation."
+     }
+    },
+    {
+     "day": "2026-08-29",
+     "rule": {
+      "dimension": "country",
+      "segment": "France",
+      "cause": "noise",
+      "real_issue": false
+     },
+     "llm": {
+      "dimension": "country",
+      "segment": "France",
+      "cause": "noise",
+      "real_issue": false,
+      "explanation": "France revenue is high (1092 vs usual 349) but orders are normal (7 vs usual 6) and the daily numbers are tiny and volatile, so the jump reflects a few larger orders rather than a real change in behavior."
+     }
+    },
+    {
+     "day": "2026-08-30",
+     "rule": {
+      "dimension": "country",
+      "segment": "France",
+      "cause": "noise",
+      "real_issue": false
+     },
+     "llm": {
+      "dimension": "country",
+      "segment": "France",
+      "cause": "noise",
+      "real_issue": false,
+      "explanation": "France's usual level is tiny (about 6 orders and 363 revenue per day), so a few extra orders and a couple of large baskets push revenue up 54% today and 117% over 7 days, but its order counts (3-10 per day) stay within normal variation and show no sustained jump or slide."
+     }
+    },
+    {
+     "day": "2026-09-05",
+     "rule": {
+      "dimension": "country",
+      "segment": "Other",
+      "cause": "drift",
+      "real_issue": true
+     },
+     "llm": {
+      "dimension": "country",
+      "segment": "Other",
+      "cause": "noise",
+      "real_issue": false,
+      "explanation": "Other's daily orders (11-25 around a usual 20) fluctuate erratically with no sustained slide and its revenue is above usual today, so the dip is normal variation (note: France revenue has separately fallen to about a third of usual over the last 4 days and may merit its own look)."
+     }
+    },
+    {
+     "day": "2026-09-06",
+     "rule": {
+      "dimension": "country",
+      "segment": "Other",
+      "cause": "drift",
+      "real_issue": true
+     },
+     "llm": {
+      "dimension": "country",
+      "segment": "Other",
+      "cause": "noise",
+      "real_issue": false,
+      "explanation": "Country=Other orders fluctuate between 11 and 25 around a usual 19, today's 19 is on the usual level, and there is no sustained drop, zero values, or steady slide."
+     }
+    },
+    {
+     "day": "2026-09-14",
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Email",
+      "cause": "noise",
+      "real_issue": false
+     },
+     "llm": {
+      "dimension": "none",
+      "segment": "none",
+      "cause": "noise",
+      "real_issue": false,
+      "explanation": "Email revenue is volatile day to day (107 to 1437) on small order counts (3 to 16), and its orders today (16) sit within normal variation; no other segment shows a sustained drop, drift, or data fault, so the +139% looks like random swings in a small segment rather than a real issue."
+     }
+    },
+    {
+     "day": "2026-10-31",
+     "rule": {
+      "dimension": "country",
+      "segment": "South Korea",
+      "cause": "spike",
+      "real_issue": true
+     },
+     "llm": {
+      "dimension": "country",
+      "segment": "South Korea",
+      "cause": "noise",
+      "real_issue": false,
+      "explanation": "South Korea's 20 orders today is a +169% jump on a tiny base (usual 7, so only ~13 extra orders), with no sustained shift in the prior 9 days (6-13 orders) and revenue within its normal range, so it looks like normal small-count variation rather than a real spike or drop."
+     }
+    },
+    {
+     "day": "2026-11-05",
+     "rule": {
+      "dimension": "country",
+      "segment": "South Korea",
+      "cause": "noise",
+      "real_issue": false
+     },
+     "llm": {
+      "dimension": "country",
+      "segment": "South Korea",
+      "cause": "noise",
+      "real_issue": false,
+      "explanation": "South Korea is a small segment (about 8 orders and roughly $509 revenue per day), and its daily revenue swings widely (352 to 1050 over the last 10 days) with orders staying near the usual 5-12, so the +92% reflects a few large orders on a tiny base rather than a sustained shift or data problem."
+     }
+    }
+   ]
+  }
+ ]
+}

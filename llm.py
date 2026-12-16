@@ -13,6 +13,9 @@ CACHE = os.path.join(HERE, "results", "llm_cache.json")
 PROVIDER = os.environ.get("PROVIDER", "deepseek")
 MODEL = os.environ.get("MODEL") or {"deepseek": "deepseek-flash"}.get(PROVIDER, "claude-sonnet-5-5")
 CAUSES = ["drop", "spike", "drift", "broken_data", "noise"]
+# $ per million tokens (input, output), for the spend guard. DeepSeek is an upper bound, not its list price.
+PRICES = {"claude-sonnet-5-5": (2.0, 10.0), "deepseek-flash": (1.0, 4.0)}
+BUDGET = float(os.environ.get("BUDGET_USD", "0.45"))  # per model; a live run stops before spending more
 
 PROMPT = """You triage a daily business-metrics alert for an online shop. Below: the metrics that
 crossed the alert threshold today, then each segment's last 10 days with its usual level
@@ -50,6 +53,13 @@ def _client():
     return anthropic.Anthropic(api_key=key)
 
 
+def spent(model=None):
+    """Dollars used by cached replies of one model, at PRICES."""
+    model = model or MODEL
+    pin, pout = PRICES[model]
+    return sum(v["usage"][0] * pin + v["usage"][1] * pout for v in _cache().values() if v["model"] == model) / 1e6
+
+
 def prompt(body):
     return PROMPT.format(causes=CAUSES, body=body)
 
@@ -61,8 +71,12 @@ def context(body, live=os.environ.get("LIVE") == "1"):
     if key not in cache:
         if not live:
             return None
-        extra = {} if PROVIDER == "deepseek" else {"output_config": {"effort": "low"}}  # a short classification
-        msg = _client().messages.create(model=MODEL, max_tokens=2000, messages=[{"role": "user", "content": p}], **extra)
+        if spent() > BUDGET:
+            raise SystemExit(f"spend guard: {MODEL} has used ${spent():.3f}, budget ${BUDGET}")
+        # a short classification: DeepSeek runs without thinking (with it, replies ran past 8000 tokens of
+        # thinking and no answer); Sonnet thinks adaptively at low effort
+        extra = {"thinking": {"type": "disabled"}} if PROVIDER == "deepseek" else {"output_config": {"effort": "low"}}
+        msg = _client().messages.create(model=MODEL, max_tokens=8000, messages=[{"role": "user", "content": p}], **extra)
         cache = _cache()  # re-read: another process may have written
         cache[key] = {"model": MODEL, "text": "".join(b.text for b in msg.content if b.type == "text"),
                       "usage": [msg.usage.input_tokens, msg.usage.output_tokens]}

@@ -14,7 +14,13 @@
 <text x="20" y="222" fill="#1f2733">broken data</text>
 <rect x="120" y="206" width="200" height="24" fill="#e3e0d6"/><rect x="120" y="206" width="140" height="24" fill="#1f3a5f"/>
 <text x="266" y="223" fill="#1f2733">70%</text>
-<text x="380" y="66" fill="#1f2733">rules</text>
+<text x="380" y="66" fill="#1f2733">rules (no LLM)</text>
 <rect x="380" y="72" width="300" height="24" fill="#e3e0d6"/><rect x="380" y="72" width="156" height="24" fill="#7d8797"/>
 <text x="542" y="89" fill="#1f2733">52%</text>
-<text x="20" y="285" fill="#6b7585">40 injected anomalies, 27 detected; context scored on the detected ones by exact match.</text></svg>
+<text x="380" y="118" fill="#1f2733">LLM, claude-sonnet-5-5</text>
+<rect x="380" y="124" width="300" height="24" fill="#e3e0d6"/><rect x="380" y="124" width="233" height="24" fill="#d4a017"/>
+<text x="619" y="141" fill="#1f2733">78%</text>
+<text x="380" y="170" fill="#1f2733">LLM, deepseek-flash</text>
+<rect x="380" y="176" width="300" height="24" fill="#e3e0d6"/><rect x="380" y="176" width="211" height="24" fill="#d4a017"/>
+<text x="597" y="193" fill="#1f2733">70%</text>
+<text x="20" y="290" fill="#6b7585">40 injected anomalies, 27 detected; context scored on the detected ones by exact match.</text></svg>

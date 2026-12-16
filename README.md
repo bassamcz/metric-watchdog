@@ -16,12 +16,15 @@ explanation names the right segment and cause.
 | Anomalies caught | 27 of 40 (68%) |
 | Median days to catch | spike 0, broken data 0, drop 3, slow drift 10 |
 | False alarm days on clean data | 2.6 per 30 days |
-| Context right (segment and cause), rules | 14 of 27 |
-| Context right (segment and cause), LLM | pending |
+| Context right (segment and cause), rules | 14 of 27 (52%) |
+| Context right, LLM: DeepSeek V4 Flash | 19 of 27 (70%) |
+| Context right, LLM: Claude Sonnet 5.5 | 21 of 27 (78%) |
 
 What the numbers say:
 - Sudden changes are caught on day one. A slow drift takes about ten days, because no single day looks wrong.
-- The rules almost always find the right segment (23 of 27) but often call a drop a drift: both look like "lower than usual for a week" by the time the alarm fires. Reading the shape of the series is the job the LLM is tested on.
+- Finding the segment is solved by plain rules: rules and both LLMs name the right one 23 of 27 times. The LLM gain is all in the cause. Rules get it right 14 times, DeepSeek 22, Sonnet 21, mostly by telling a sudden drop from a slow drift.
+- Do not let the LLM silence alerts. Asked "is this a real issue?", Sonnet dismissed all 16 false alarms, but also 8 of 27 real incidents (DeepSeek: 11 of 16 and 6 of 27). The LLM explains alerts well; it should not filter them.
+- Cost: 64 LLM calls per model, $0.25 on Sonnet 5.5 (about 0.4 cents an alert) and under $0.09 on DeepSeek.
 - 13 of 40 were missed, all in segments with 5 to 30 orders a day. There even a day at zero (3 missed missing loads) stays under the day threshold. That is the price of keeping false alarms to about one a fortnight; the tune grid in `results/tune-grid.txt` shows the other end of the trade.
 
 ## How it works

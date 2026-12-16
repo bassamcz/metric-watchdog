@@ -11,6 +11,7 @@ import detector
 import inject
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+MODELS = ["deepseek-flash", "claude-sonnet-5-5"]
 CSS = """:root{--bg:#f6f4ee;--card:#fff;--ink:#1f2733;--muted:#6b7585;--line:#e3e0d6;--navy:#1f3a5f;--gold:#d4a017;--bad:#b3412f;--ok:#2e7d32}
 @media (prefers-color-scheme:dark){:root{--bg:#12161d;--card:#1a2029;--ink:#e8ebf0;--muted:#97a1b0;--line:#2a313c;--navy:#8fb0d8;--gold:#e0b43a;--bad:#e0705c;--ok:#6cbf70}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,system-ui,sans-serif}
@@ -37,6 +38,7 @@ def mark(ok):
 def card(df, day, rule, llm_ctx, truth=None, ok=None):
     seg_dim, seg = (llm_ctx or rule)["dimension"], (llm_ctx or rule)["segment"]
     col = df[df[seg_dim] == seg] if seg_dim in ("traffic_source", "country") else df
+    col = col if len(col) else df  # the LLM named no segment (noise): show the total
     s = col.groupby("day")["orders"].sum().loc[:day].iloc[-28:]
     rows = [f'<p class="ctx"><b>Rules:</b> {rule["dimension"]} = {html.escape(str(rule["segment"]))}, {rule["cause"]}'
             + (f' ({mark(ok["rule"])})' if ok else "") + "</p>"]
@@ -49,15 +51,17 @@ def card(df, day, rule, llm_ctx, truth=None, ok=None):
             f'{"".join(rows)}</div>{spark(s)}</div>')
 
 
-def results_svg(summary):
+def results_svg(summaries):
+    summary = summaries[0]
     s = next(x for x in summary["splits"] if x["split"] == "holdout")
     rows = s["injections"]
     found = [r for r in rows if r["found"]]
     bars = [(c, sum(r["found"] for r in rows if r["cause"] == c) / sum(r["cause"] == c for r in rows)) for c in inject.CAUSES]
-    ctx = [("rules", sum(r["rule_ok"]["both"] for r in found) / len(found))]
-    with_llm = [r for r in found if "llm" in r]
-    if with_llm:
-        ctx.append((f"LLM ({summary['model']})", sum(r["llm_ok"]["both"] for r in with_llm) / len(with_llm)))
+    ctx = [("rules (no LLM)", sum(r["rule_ok"]["both"] for r in found) / len(found))]
+    for other in summaries:
+        o = [r for r in next(x for x in other["splits"] if x["split"] == "holdout")["injections"] if "llm" in r]
+        if o:
+            ctx.append((f"LLM, {other['model']}", sum(r["llm_ok"]["both"] for r in o) / len(o)))
     out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="-apple-system,system-ui,sans-serif" font-size="13">',
            '<rect width="720" height="300" fill="#f6f4ee"/>',
            '<text x="20" y="28" font-size="15" font-weight="600" fill="#1f2733">Detected, by kind of anomaly (holdout)</text>',
@@ -72,12 +76,14 @@ def results_svg(summary):
         out += [f'<text x="380" y="{y + 16}" fill="#1f2733">{html.escape(name)}</text>',
                 f'<rect x="380" y="{y + 22}" width="300" height="24" fill="#e3e0d6"/><rect x="380" y="{y + 22}" width="{300 * v:.0f}" height="24" fill="{"#d4a017" if i else "#7d8797"}"/>',
                 f'<text x="{386 + 300 * v:.0f}" y="{y + 39}" fill="#1f2733">{100 * v:.0f}%</text>']
-    out.append(f'<text x="20" y="285" fill="#6b7585">{len(rows)} injected anomalies, {len(found)} detected; context scored on the detected ones by exact match.</text></svg>')
+    out.append(f'<text x="20" y="290" fill="#6b7585">{len(rows)} injected anomalies, {len(found)} detected; context scored on the detected ones by exact match.</text></svg>')
     open(os.path.join(HERE, "docs", "results.svg"), "w").write("\n".join(out))
 
 
 def main(model):
     summary = json.load(open(os.path.join(HERE, "results", f"summary-{model}.json")))
+    others = [json.load(open(os.path.join(HERE, "results", f"summary-{m}.json"))) for m in MODELS if m != model
+              and os.path.exists(os.path.join(HERE, "results", f"summary-{m}.json"))]
     df, sp = inject.load(), inject.splits()["holdout"]
     s = next(x for x in summary["splits"] if x["split"] == "holdout")
     injs = {i["id"]: i for i in sp["injections"]}
@@ -92,14 +98,14 @@ def main(model):
     false = [card(df, pd.Timestamp(f["day"]), f["rule"], f["llm"]) for f in s["clean_false_days"]]
     page = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>Metric Watchdog triage</title><style>{CSS}</style></head><body><main><h1>Morning triage, holdout split</h1>'
-            f'<p class="sub">Each card is the first day the detector caught an injected anomaly, with the rule and LLM context scored '
+            f'<p class="sub">LLM: {summary["model"]}. Each card is the first day the detector caught an injected anomaly, with the rule and LLM context scored '
             f'against what was injected. Line: the named segment\'s orders, last 28 days.</p>'
             f'<h2>Caught incidents ({len(cards)})</h2>{"".join(cards)}<h2>False alarms on clean data ({len(false)})</h2>{"".join(false)}'
             f'</main></body></html>')
     open(os.path.join(HERE, "docs", "triage.html"), "w").write(page)
-    results_svg(summary)
+    results_svg([summary] + others)
     print("wrote docs/triage.html and docs/results.svg")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else os.environ.get("MODEL", "deepseek-flash"))
+    main(sys.argv[1] if len(sys.argv) > 1 else "claude-sonnet-5-5")

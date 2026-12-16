@@ -58,6 +58,26 @@ The rule context was also tuned on tune only: rank flagged segments by absolute 
 tiny segment at zero cannot outrank a large one), then zero means broken data, up means spike, only
 the week check firing means drift, otherwise drop. Revenue moving without orders means noise.
 
+## LLM context
+
+`llm.py` sends one prompt per alert day: the flagged series, then every segment's last 10 days of orders
+and revenue with its usual level. No labels, no dates of injections. The model returns JSON:
+dimension, segment, cause (drop, spike, drift, broken_data or noise), real_issue, one-sentence explanation.
+The prompt was written once and not changed after seeing results.
+
+- DeepSeek V4 Flash runs with thinking off: with thinking on, two test calls spent 2,000 and 8,000 tokens thinking and returned no answer.
+- Claude Sonnet 5.5 runs with adaptive thinking at low effort.
+- Every reply is cached in `results/llm_cache.json` (keyed by model and prompt) with its token usage, so the eval re-runs offline and anyone can read every answer.
+
+| Holdout, 27 caught anomalies | Segment right | Cause right | Both right | Real incidents kept | False alarm days dismissed (of 16) |
+|---|---|---|---|---|---|
+| Rules | 23 | 14 | 14 | 25 | 7 |
+| DeepSeek V4 Flash | 23 | 22 | 19 | 21 | 11 |
+| Claude Sonnet 5.5 | 23 | 21 | 21 | 19 | 16 |
+
+On tune (12 caught), both LLMs got 9 right against 6 for the rules. Sonnet's wrong causes are mostly
+"noise" for a real incident (4 of 6); DeepSeek's mostly swap drop and drift (4 of 5).
+
 ## Limits of the method
 
 - Precision per alert day is reported but depends on the incident rate: here one incident per period, so clean-data alarms dominate it. False alarm days per 30 is the number to read.

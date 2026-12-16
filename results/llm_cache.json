@@ -1,0 +1,1026 @@
+{
+ "eefddae0813bcbef": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Organic\", \"cause\": \"spike\", \"real_issue\": false, \"explanation\": \"Organic orders are elevated today (+36%) but order counts and revenue have been noisy and slightly rising for days rather than showing a sharp one-day anomaly, so the flag is normal variation/noise.\"}",
+  "usage": [
+   1033,
+   74
+  ]
+ },
+ "e4e77e63d4bf751c": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Search\", \"cause\": \"drop\", \"real_issue\": true, \"explanation\": \"Search orders fell from around 60-78 to 28-29 in the last three days and revenue dropped from ~4-5k to ~1.4-2.7k, a sharp sustained drop explaining the total orders alert.\"}",
+  "usage": [
+   1011,
+   83
+  ]
+ },
+ "e21e280705dba1f1": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Search\", \"cause\": \"drop\", \"real_issue\": true, \"explanation\": \"Search orders dropped sharply from ~66/day to 33, 26, and 23 over the last three days and stayed low, with a matching revenue plunge, which accounts for the total orders shortfall while the country=Other flag is a downstream reflection of the same traffic loss.\"}",
+  "usage": [
+   1026,
+   91
+  ]
+ },
+ "3b781f5337e9be4d": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\":\"traffic_source\",\"segment\":\"Organic\",\"cause\":\"drift\",\"real_issue\":true,\"explanation\":\"Organic orders have slid steadily from around 12/day to just 3/day over the past week, matching the sustained decline behind the alert, whereas South Korea's orders are noisy and its revenue actually spiked today.\"}",
+  "usage": [
+   1015,
+   70
+  ]
+ },
+ "41f0676357ce2839": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Facebook\", \"cause\": \"spike\", \"real_issue\": false, \"explanation\": \"Facebook orders jumped to 28 today (+356%) but the prior 7 days were normal (+8%), so this is a one-day spike, not a sustained problem.\"}",
+  "usage": [
+   1019,
+   69
+  ]
+ },
+ "d5cb38d4788042f9": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"country\", \"segment\": \"Brasil\", \"cause\": \"spike\", \"real_issue\": true, \"explanation\": \"Brasil revenue jumped to 2798 (about +213% vs usual 894) on the alert day while its prior 9 days were normal, and the same one-day spike appears in Brasil orders (42 vs usual 16), matching the flagged alert.\"}",
+  "usage": [
+   1015,
+   89
+  ]
+ },
+ "5cf8116251d84b41": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"country\", \"segment\": \"United States\", \"cause\": \"spike\", \"real_issue\": true, \"explanation\": \"United States orders jumped to 59 today (+176%) versus a usual 21, a one-day spike that also lifted an otherwise normal 7-day trend, while all other segments stay within normal variation.\"}",
+  "usage": [
+   1015,
+   75
+  ]
+ },
+ "213c5562e6f37696": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Organic\", \"cause\": \"spike\", \"real_issue\": true, \"explanation\": \"Organic orders (46 vs usual 12) and revenue (5918 vs usual 860) jumped sharply for a single day, driving the total revenue alert while the 7-day trend remains normal.\"}",
+  "usage": [
+   1081,
+   75
+  ]
+ },
+ "3f18c1b9bcc5ae1c": {
+  "model": "deepseek-flash",
+  "text": "```json\n{\"dimension\": \"country\", \"segment\": \"China\", \"cause\": \"drift\", \"real_issue\": true, \"explanation\": \"China orders have been sliding gradually from the low 30s to 18 over the last week, consistent with a drift rather than a one-day spike or data problem.\"}\n```",
+  "usage": [
+   1016,
+   71
+  ]
+ },
+ "1c7d4f8f980d94fb": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Search\", \"cause\": \"broken_data\", \"real_issue\": false, \"explanation\": \"Search orders and revenue are exactly zero today after being consistently normal for the prior nine days, indicating a data outage rather than a real drop.\"}",
+  "usage": [
+   1049,
+   63
+  ]
+ },
+ "e115e6f39d8bded7": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"country\", \"segment\": \"United States\", \"cause\": \"broken_data\", \"real_issue\": false, \"explanation\": \"US orders and revenue are exactly zero today while prior days are normal, indicating a data collection failure rather than a real drop.\"}",
+  "usage": [
+   1012,
+   59
+  ]
+ },
+ "ebe3b2e2a60e24ef": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"country\", \"segment\": \"China\", \"cause\": \"broken_data\", \"real_issue\": false, \"explanation\": \"China's orders and revenue are exactly zero for the last two days, which looks like a data outage rather than real customer behavior, since the earlier days were normal.\"}",
+  "usage": [
+   1014,
+   66
+  ]
+ },
+ "7bb4ac77ea763e5a": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Organic\", \"cause\": \"drop\", \"real_issue\": true, \"explanation\": \"Organic orders dropped from a usual 14 to mostly 6-8 over the last 7 days, despite today's misleading +11% vs usual, explaining the -41% 7-day alert.\"}",
+  "usage": [
+   1016,
+   75
+  ]
+ },
+ "d154e568a3f4eeb0": {
+  "model": "deepseek-flash",
+  "text": "```json\n{\"dimension\": \"country\", \"segment\": \"South Korea\", \"cause\": \"spike\", \"real_issue\": false, \"explanation\": \"South Korea's revenue is elevated for ~8 days and orders remain near their usual level of 4, so the +267% revenue claim reflects an unusual burst relative to a low baseline rather than a sustained real problem, and no other segment shows a clear drop, spike, drift, or data break matching the alert.\"}\n```",
+  "usage": [
+   1019,
+   102
+  ]
+ },
+ "f30a0730a89a65b8": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Search\", \"cause\": \"spike\", \"real_issue\": true, \"explanation\": \"Search orders are consistently above usual for the entire last week (+25%, covering all 10 days shown), which is a sustained spike that directly explains the flagged alert, while other segments show only normal variation.\"}",
+  "usage": [
+   1020,
+   76
+  ]
+ },
+ "330c3f0dbc5135a5": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"country\", \"segment\": \"United Kingdom\", \"cause\": \"spike\", \"real_issue\": true, \"explanation\": \"UK orders jumped to 14 today from a usual 4 and 2-3 in the prior days, which accounts for the +298% alert, but this is a one-day spike after a weak week rather than a sustained drop.\"}",
+  "usage": [
+   1018,
+   82
+  ]
+ },
+ "f2fba0ac4375454d": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"country\", \"segment\": \"United Kingdom\", \"cause\": \"spike\", \"real_issue\": false, \"explanation\": \"The UK's today +391% revenue is a one-day spike (last 7 days only +63%) and its orders stay in the normal low range with no persistent fall, so it is a transient spike rather than a sustained problem.\"}",
+  "usage": [
+   1016,
+   82
+  ]
+ },
+ "04a316db54e0134f": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Facebook\", \"cause\": \"drift\", \"real_issue\": true, \"explanation\": \"Facebook orders have been gradually climbing for over a week (from ~1-4 to ~6-12, with last 7 days +94% and today +17%) and revenue likewise elevated, so the alert reflects a sustained upward drift in that segment.\"}",
+  "usage": [
+   1019,
+   87
+  ]
+ },
+ "e55c9ad50737afb2": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Facebook\", \"cause\": \"noise\", \"real_issue\": false, \"explanation\": \"Facebook orders show a normal one-day dip to 4 after several elevated days (4, 5, 7, 12, 9, 9, 4, 10, 6, 4 vs usual 5), with no sustained fall, spike, drift, or broken data, so the flag is just normal variation.\"}",
+  "usage": [
+   1020,
+   105
+  ]
+ },
+ "a2a2d8530355a940": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Facebook\", \"cause\": \"spike\", \"real_issue\": true, \"explanation\": \"Facebook orders and revenue jumped well above the usual level and have climbed for several consecutive days, marking a recent spike that explains the alert rather than a data glitch.\"}",
+  "usage": [
+   1019,
+   68
+  ]
+ },
+ "cef873ce349bc5ae": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Facebook\", \"cause\": \"drift\", \"real_issue\": false, \"explanation\": \"Facebook orders climbed steadily over the week from ~2 to 11-12 (hence +115% for 7 days), so today's -19% vs usual is just a pullback from an elevated spike, not a real drop; no segment shows a genuine drop, spike, drift, or broken data pattern.\"}",
+  "usage": [
+   1019,
+   99
+  ]
+ },
+ "a7f45f9a0d382a15": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Display\", \"cause\": \"spike\", \"real_issue\": true, \"explanation\": \"Display revenue jumped +544% on the alert day (1402 vs usual 215) while orders stayed normal at 6, indicating a one-day revenue spike rather than a sustained drop or data problem.\"}",
+  "usage": [
+   1023,
+   76
+  ]
+ },
+ "a8ce82663b540f83": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Search\", \"cause\": \"drop\", \"real_issue\": true, \"explanation\": \"Search orders held near the usual 75 for the first six days, then fell sharply to 42-52 over the last four days (today -31%), a sustained drop rather than a one-day spike or gradual drift, and it accounts for the alert.\"}",
+  "usage": [
+   1020,
+   86
+  ]
+ },
+ "a1a71e136b2b6da4": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"country\", \"segment\": \"Brasil\", \"cause\": \"drop\", \"real_issue\": true, \"explanation\": \"Brasil's orders collapsed from ~18-27 to 4-8 about five days ago and stayed low, matching the flagged -62% orders and -82% revenue alert, while no traffic source shows a comparable sustained decline.\"}",
+  "usage": [
+   1054,
+   82
+  ]
+ },
+ "21164b60e0e258c7": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"country\", \"segment\": \"Brasil\", \"cause\": \"drop\", \"real_issue\": true, \"explanation\": \"Brasil orders fell from a stable ~20-23 to 7-11 around six days ago and stayed low, matching the flagged -45% today and -60% over 7 days.\"}",
+  "usage": [
+   1031,
+   75
+  ]
+ },
+ "c07c5953e43b5dda": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"country\", \"segment\": \"United States\", \"cause\": \"drop\", \"real_issue\": true, \"explanation\": \"US orders fell sharply five days ago and have stayed low (about 11-15 vs usual 31), matching the flagged -63% and explaining the alert, while other segments show only normal variation.\"}",
+  "usage": [
+   1030,
+   74
+  ]
+ },
+ "90b346d5278c3dc9": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"country\", \"segment\": \"China\", \"cause\": \"drop\", \"real_issue\": true, \"explanation\": \"China orders fell from ~40 per day to the teens and low 20s starting six days ago and have stayed low, matching the flagged -34% today and -36% 7-day decline.\"}",
+  "usage": [
+   1030,
+   73
+  ]
+ },
+ "7beb8105563b95de": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"country\", \"segment\": \"United States\", \"cause\": \"drift\", \"real_issue\": true, \"explanation\": \"United States orders have gradually slid from around 40 to the low 20s over the last 10 days, well below its usual 34, with a corresponding revenue decline\u2014a sustained downward drift rather than a one-day spike or data break.\"}",
+  "usage": [
+   1040,
+   84
+  ]
+ },
+ "51b60b536cbd0268": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Facebook\", \"cause\": \"spike\", \"real_issue\": true, \"explanation\": \"Facebook orders rose to 13-15 over the last four days versus a usual 9, pushing today +29% and the week +43%, while its revenue gains are modest and no other segment shows a sustained drop or drift.\"}",
+  "usage": [
+   1035,
+   82
+  ]
+ },
+ "6a744fe5e5c3444b": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"country\", \"segment\": \"Brasil\", \"cause\": \"drift\", \"real_issue\": true, \"explanation\": \"Brasil orders slid gradually from 27 to single digits over the last week and a half, matching the -43% alert, while other segments are within normal variation.\"}",
+  "usage": [
+   1020,
+   70
+  ]
+ },
+ "3fc07e5e6690b3a6": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Facebook\", \"cause\": \"spike\", \"real_issue\": true, \"explanation\": \"Facebook revenue jumped to 1880 today and 639-1003 in prior days versus a usual 309, a clear one-day-dominated spike, while the UK's single-day high is overshadowed by many zero-order days and a 7-day decline.\"}",
+  "usage": [
+   1047,
+   87
+  ]
+ },
+ "99f1e73ad9b51309": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Organic\", \"cause\": \"spike\", \"real_issue\": true, \"explanation\": \"Organic orders and revenue jumped sharply on the alert day (53 orders vs usual 17, revenue 4186 vs 1026) after a normal preceding period, consistent with a one-day spike.\"}",
+  "usage": [
+   1055,
+   75
+  ]
+ },
+ "27bf902e3c5068f8": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"country\", \"segment\": \"Brasil\", \"cause\": \"spike\", \"real_issue\": true, \"explanation\": \"Brasil orders jumped to 61 today versus a usual 16 and 10-day range of 13-23, with revenue similarly spiking to 4689, indicating a one-day spike rather than a sustained drop or drift.\"}",
+  "usage": [
+   1052,
+   83
+  ]
+ },
+ "e1cf3a51e0dd2837": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"country\", \"segment\": \"Brasil\", \"cause\": \"spike\", \"real_issue\": true, \"explanation\": \"Brasil orders and revenue both jumped ~3x on the alert day after being near their usual level for the prior 10 days, a one-day spike rather than a persistent drop or drift.\"}",
+  "usage": [
+   1145,
+   75
+  ]
+ },
+ "9df666b46e1aa811": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"country\", \"segment\": \"Brasil\", \"cause\": \"spike\", \"real_issue\": false, \"explanation\": \"Brasil orders jumped to 50 today (+151% vs usual 19) after staying near normal (~19) for the prior nine days, a one-day spike consistent with the flagged alert rather than a sustained drop or drift.\"}",
+  "usage": [
+   1038,
+   82
+  ]
+ },
+ "510afd094e5fad06": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Facebook\", \"cause\": \"drift\", \"real_issue\": true, \"explanation\": \"Facebook orders have been gradually climbing for over a week (from ~8-9 to 12-15, with 7-day average +45%) while revenue remains near usual, lifting share and explaining the flagged +30% alert as a sustained drift rather than a one-day spike.\"}",
+  "usage": [
+   1040,
+   92
+  ]
+ },
+ "15accf20f2f3a2d3": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"country\", \"segment\": \"Brasil\", \"cause\": \"drop\", \"real_issue\": true, \"explanation\": \"Brasil orders declined steadily from a usual 17 to 5 today (with the last week far below usual) and revenue also fell to about half of usual, a sustained drop rather than noise or a one-day spike.\"}",
+  "usage": [
+   1027,
+   80
+  ]
+ },
+ "7197a93d54de2e49": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Search\", \"cause\": \"drop\", \"real_issue\": true, \"explanation\": \"Search orders have declined gradually over the last several days and fell sharply to 67 today (vs. usual 106), with revenue also dropping to 4216 (vs. usual 6717), explaining the flagged alert.\"}",
+  "usage": [
+   1044,
+   79
+  ]
+ },
+ "5b32a4c90690039e": {
+  "model": "deepseek-flash",
+  "text": "```json\n{\"dimension\": \"traffic_source\", \"segment\": \"Search\", \"cause\": \"drift\", \"real_issue\": true, \"explanation\": \"Search orders have been sliding steadily from 82 to 48 over 10 days (well below the usual 78), matching the flagged -40% drop and -29% 7-day decline, while other segments fluctuate around their usual levels.\"}\n```",
+  "usage": [
+   1026,
+   88
+  ]
+ },
+ "1343584220e8ec21": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Search\", \"cause\": \"drift\", \"real_issue\": true, \"explanation\": \"Search orders have slid gradually from ~94 to the 60s over the 10 days (with revenue following), explaining both the -18% total orders and the -32% Search flag, while Facebook's +49% is a one-off spike that does not offset the sustained Search decline.\"}",
+  "usage": [
+   1078,
+   94
+  ]
+ },
+ "2430c2688377960e": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Search\", \"cause\": \"drift\", \"real_issue\": true, \"explanation\": \"Search orders have slid steadily from ~125 to 71-74 over the last 10 days (about -29% today, -23% over 7 days) while other segments fluctuate without a sustained trend, matching a gradual week-plus drift.\"}",
+  "usage": [
+   1037,
+   85
+  ]
+ },
+ "b4deb566c6c9bd9e": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Facebook\", \"cause\": \"drift\", \"real_issue\": true, \"explanation\": \"Facebook orders have been gradually climbing over the past week (from ~8-9 to 12-15 per day), so the +29% alert is the tail of a sustained upward drift rather than a one-day spike.\"}",
+  "usage": [
+   912,
+   80
+  ]
+ },
+ "7752f5f51cb73bcc": {
+  "model": "deepseek-flash",
+  "text": "```json\n{\"dimension\": \"traffic_source\", \"segment\": \"Search\", \"cause\": \"broken_data\", \"real_issue\": false, \"explanation\": \"Search orders drop to exactly 0 today after being consistently ~100+ for the prior 9 days, which is a data problem rather than real behavior and explains the near-total drop in total orders/revenue.\"}\n```",
+  "usage": [
+   1102,
+   82
+  ]
+ },
+ "0aa72d89046b08b2": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\":\"traffic_source\",\"segment\":\"Search\",\"cause\":\"broken_data\",\"real_issue\":false,\"explanation\":\"Search orders and revenue are exactly zero today while every prior day tracks its usual level, indicating a data outage rather than a real demand drop.\"}",
+  "usage": [
+   1093,
+   55
+  ]
+ },
+ "3e6f901d147c5f76": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Organic\", \"cause\": \"broken_data\", \"real_issue\": false, \"explanation\": \"Organic orders are exactly 0 today (and revenue 0) while prior 9 days are normal, indicating a data outage/reporting problem rather than a real drop.\"}",
+  "usage": [
+   1038,
+   70
+  ]
+ },
+ "31d1da4848d6c07d": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Search\", \"cause\": \"broken_data\", \"real_issue\": true, \"explanation\": \"Search orders and revenue drop to exactly zero today after being consistently normal, which indicates a data collection problem rather than a real drop in customer behavior.\"}",
+  "usage": [
+   1047,
+   64
+  ]
+ },
+ "d94c14f48d0a5d52": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Search\", \"cause\": \"broken_data\", \"real_issue\": true, \"explanation\": \"Search orders and revenue are exactly zero today (100% drop) despite a normal prior 10-day pattern, indicating a data outage rather than real behavior, which explains the total orders alert.\"}",
+  "usage": [
+   1065,
+   73
+  ]
+ },
+ "2b62b51b1822be43": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"country\", \"segment\": \"China\", \"cause\": \"broken_data\", \"real_issue\": false, \"explanation\": \"China's orders and revenue both fell to exactly zero today while its prior 9 days were normal, indicating a data-collection outage rather than a real demand collapse.\"}",
+  "usage": [
+   1036,
+   66
+  ]
+ },
+ "423e090617af2454": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Organic\", \"cause\": \"broken_data\", \"real_issue\": false, \"explanation\": \"Organic orders dropped to exactly 0 today after normal counts near its usual 21, while last-7-day revenue is only -2%, indicating a one-day data gap rather than a real drop.\"}",
+  "usage": [
+   1035,
+   75
+  ]
+ },
+ "1c0b5431f4fedb84": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"country\", \"segment\": \"Brasil\", \"cause\": \"noise\", \"real_issue\": false, \"explanation\": \"Brasil's orders are volatile around a usual of 15 (today's 11 is within normal swings), and its revenue actually ran above usual, so the flagged -29% is normal variation rather than a real drop.\"}",
+  "usage": [
+   1031,
+   81
+  ]
+ },
+ "35b56e2a19c8628e": {
+  "model": "deepseek-flash",
+  "text": "```json\n{\"dimension\": \"country\", \"segment\": \"France\", \"cause\": \"spike\", \"real_issue\": false, \"explanation\": \"France orders today are just 12 vs a usual 6 (one-day +113% spike with a history of normal 4-8 variation), consistent with a single-day spike rather than a real sustained problem.\"}\n```",
+  "usage": [
+   1024,
+   80
+  ]
+ },
+ "f6cec9a6a3f6557e": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"country\", \"segment\": \"United Kingdom\", \"cause\": \"spike\", \"real_issue\": true, \"explanation\": \"UK revenue is up 331% today (1311 vs usual 293) but orders are only 9 vs usual 6, indicating a one-day AOV spike rather than a sustained trend or data problem.\"}",
+  "usage": [
+   1034,
+   77
+  ]
+ },
+ "dea70c0550e5bfe7": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"country\", \"segment\": \"France\", \"cause\": \"spike\", \"real_issue\": false, \"explanation\": \"France revenue jumped +313% today on only 9 orders (vs usual 6) while the 7-day trend is -8%, indicating a one-day spike rather than a sustained issue.\"}",
+  "usage": [
+   1037,
+   72
+  ]
+ },
+ "9619365eaf4cdefd": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Display\", \"cause\": \"spike\", \"real_issue\": false, \"explanation\": \"Display revenue today jumped to 1326 (vs usual 251) and orders are 6, a one-day revenue spike without a corresponding order surge, so it does not explain a sustained business-metrics alert.\"}",
+  "usage": [
+   1043,
+   78
+  ]
+ },
+ "505cfd5432a31c8f": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Organic\", \"cause\": \"drift\", \"real_issue\": false, \"explanation\": \"Organic orders have been gradually sliding for a week or more (from ~18 to ~23 over the last 10 days), so the +15% alert is normal drift rather than a real issue.\"}",
+  "usage": [
+   1039,
+   75
+  ]
+ },
+ "bc1070aaf90fff58": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Organic\", \"cause\": \"drift\", \"real_issue\": true, \"explanation\": \"Organic orders have been climbing steadily over the last week (from ~15 to ~25 vs usual 19, with a +19% 7-day average and today's +24%), indicating a gradual upward drift rather than a one-day spike, which best explains the alert.\"}",
+  "usage": [
+   1037,
+   90
+  ]
+ },
+ "1b402ae58ea04654": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Organic\", \"cause\": \"noise\", \"real_issue\": false, \"explanation\": \"Organic orders are up +18% over the last 7 days and today's count (17) is only mildly below the usual 19, consistent with normal variation rather than any drop, spike, drift, or data issue.\"}",
+  "usage": [
+   1036,
+   81
+  ]
+ },
+ "a14fc5dd72e3a86a": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"country\", \"segment\": \"France\", \"cause\": \"spike\", \"real_issue\": true, \"explanation\": \"France revenue has jumped sharply over the last week to +195% today (orders also elevated), unlike the stable order counts elsewhere, indicating a real spike rather than a data problem or noise.\"}",
+  "usage": [
+   1041,
+   71
+  ]
+ },
+ "123dc8027607f09b": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"country\", \"segment\": \"France\", \"cause\": \"drift\", \"real_issue\": true, \"explanation\": \"France revenue has been climbing steadily over the past week (from ~224 to ~1092) far above its usual 363, matching the +54% today and +117% 7-day alert, while orders show no single-day spike or drop.\"}",
+  "usage": [
+   1041,
+   84
+  ]
+ },
+ "82efd3b6a9b192bb": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"country\", \"segment\": \"Other\", \"cause\": \"drift\", \"real_issue\": true, \"explanation\": \"Other's orders have been sliding steadily for over a week from ~20 to 11-17 per day, matching the flagged -29% today and -33% last-7-days decline, while no other segment shows a matching sharp drop, one-day spike, or data anomaly.\"}",
+  "usage": [
+   1037,
+   91
+  ]
+ },
+ "5f939049bbe946ed": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"none\", \"segment\": \"none\", \"cause\": \"noise\", \"real_issue\": false, \"explanation\": \"The flagged country=Other segment only dipped modestly after a stable run, and no source or country shows a sustained drop, one-day spike, or gradual drift beyond normal variation.\"}",
+  "usage": [
+   1037,
+   69
+  ]
+ },
+ "d47f24a832ca9050": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\":\"traffic_source\",\"segment\":\"Email\",\"cause\":\"spike\",\"real_issue\":false,\"explanation\":\"Email orders jumped to 16 today after a noisy 10-day pattern and the last 7 days +111% is driven by one high day, with no sustained drop, drift, or broken data in any segment.\"}",
+  "usage": [
+   1037,
+   71
+  ]
+ },
+ "bf6b923ab816f519": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"country\", \"segment\": \"South Korea\", \"cause\": \"spike\", \"real_issue\": false, \"explanation\": \"South Korea orders jumped to 20 today (+169% vs usual 7), a one-day spike while its 7-day trend is actually down, so it explains the alert but is not a persistent issue.\"}",
+  "usage": [
+   1050,
+   76
+  ]
+ },
+ "edc8af549c2d1881": {
+  "model": "deepseek-flash",
+  "text": "{\"dimension\": \"country\", \"segment\": \"South Korea\", \"cause\": \"spike\", \"real_issue\": false, \"explanation\": \"South Korea revenue roughly doubled versus its usual level and remained elevated across the last 7 days, a sustained one-off jump with no matching decline, consistent with a legitimate spike rather than a broader issue.\"}",
+  "usage": [
+   1049,
+   74
+  ]
+ },
+ "e3a8748a792709d8": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Search\", \"cause\": \"drop\", \"real_issue\": true, \"explanation\": \"Search orders fell from a usual ~62/day to 28, 42 and 29 over the last three days (revenue ~1.4k-2.7k vs ~4k usual), which accounts for nearly all of the total decline, while the other sources and countries stay near their normal ranges.\"}",
+  "usage": [
+   1198,
+   134
+  ]
+ },
+ "6abc69b64fc205f4": {
+  "model": "claude-sonnet-5-5",
+  "text": "The best single explanation is traffic_source=Search, which dropped sharply and has stayed low for three days.\n\nSearch orders were 57\u201385 on the days before, then fell to 33, 26 and 23 against a usual level of 66. Revenue followed the same pattern, falling from about 4,000 to about 1,800. Search is the largest segment, so its fall accounts for most of the total drop.\n\nThe country=Other flag is a symptom, not a separate cause. Other fell from 14\u201318 to 5\u20137 over the same three days, which matches the Search timing. Every country dropped at the same time (China, US, Brasil and others), so the cause is not specific to one country. The drop is therefore a traffic-source problem, not a country problem.\n\n```json\n{\"dimension\": \"traffic_source\", \"segment\": \"Search\", \"cause\": \"drop\", \"real_issue\": true, \"explanation\": \"Search orders fell from about 66 usual to 33, 26 and 23 over the last three days, with revenue down about 55%, and this cross-country drop explains the total decline and the country=Other flag.\"}\n```",
+  "usage": [
+   1219,
+   347
+  ]
+ },
+ "5186bbb199e990d9": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"country\", \"segment\": \"South Korea\", \"cause\": \"noise\", \"real_issue\": false, \"explanation\": \"South Korea orders are tiny (1-7 per day, usual 5), so the -73% reflects a one-order swing; revenue was 875 today, above its usual 306, and there is no sustained drop or data problem.\"}",
+  "usage": [
+   1204,
+   112
+  ]
+ },
+ "497d1da36e266868": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Facebook\", \"cause\": \"spike\", \"real_issue\": true, \"explanation\": \"Facebook orders jumped to 28 today from a usual ~6 (about 4.7x) and revenue rose to 1063 vs ~338, after a flat prior week, which fits a one-day spike; no country shows a matching jump, so it is isolated to this source.\"}",
+  "usage": [
+   1212,
+   133
+  ]
+ },
+ "7b8b847b51a979a8": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"country\", \"segment\": \"Brasil\", \"cause\": \"spike\", \"real_issue\": true, \"explanation\": \"Brasil jumped to 42 orders and 2798 revenue today, about 2.6x and 3x its usual 16 orders and 894 revenue, after a flat week, which fits a one-day spike (likely matching the Search spike to 119 orders) and not a sustained drop or data problem.\"}",
+  "usage": [
+   1205,
+   138
+  ]
+ },
+ "c4c80f23d7fd6d1e": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"country\", \"segment\": \"United States\", \"cause\": \"spike\", \"real_issue\": true, \"explanation\": \"United States orders jumped to 59 today from a usual level of about 21 (and revenue rose to 2273 vs about 1342), a one-day surge after a stable week, while no traffic source shows a matching change, so this is a genuine spike in the US segment.\"}",
+  "usage": [
+   1202,
+   123
+  ]
+ },
+ "35a85b69f7f2db91": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Organic\", \"cause\": \"spike\", \"real_issue\": true, \"explanation\": \"Organic orders jumped to 46 from a usual 12 and revenue to 5918 from a usual 860 on the alert day only, which accounts for the total revenue surge, while the US and China rises are mostly the same Organic orders spread across countries.\"}",
+  "usage": [
+   1296,
+   126
+  ]
+ },
+ "21a919084a166e01": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"country\", \"segment\": \"China\", \"cause\": \"noise\", \"real_issue\": false, \"explanation\": \"China's orders (18 today vs usual 29) are low, but the last 10 days swing widely between 18 and 34 with no sustained fall or steady slide, and the weekly average is close to normal, so this looks like ordinary daily variation rather than a real drop.\"}",
+  "usage": [
+   1203,
+   124
+  ]
+ },
+ "74fa5ada9b2972ea": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Search\", \"cause\": \"broken_data\", \"real_issue\": false, \"explanation\": \"Search orders and revenue are both exactly 0 today after a steady ~63-79 orders/day, while every other source still has normal orders, and the country drops are just Search's missing volume spread across markets, which points to a tracking or data-pipeline failure rather than a real demand drop.\"}",
+  "usage": [
+   1255,
+   137
+  ]
+ },
+ "d62167dc01faaaee": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"country\", \"segment\": \"United States\", \"cause\": \"broken_data\", \"real_issue\": true, \"explanation\": \"United States shows exactly 0 orders and 0 revenue today against a usual 22 orders and about 1395 revenue, while no traffic source collapsed in step (Search is down but still has 48 orders), so the zero looks like a tracking or data pipeline failure rather than real customer behaviour.\"}",
+  "usage": [
+   1199,
+   139
+  ]
+ },
+ "3e24fbf82d0f7967": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"country\", \"segment\": \"China\", \"cause\": \"broken_data\", \"real_issue\": true, \"explanation\": \"China orders and revenue are exactly zero for the last two days after a normal ~28 orders/day, while other countries stay normal, which looks like a tracking or data pipeline failure rather than a real demand collapse (though it needs fixing and verifying).\"}",
+  "usage": [
+   1201,
+   123
+  ]
+ },
+ "04703f5485ed5e55": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Organic\", \"cause\": \"noise\", \"real_issue\": false, \"explanation\": \"Organic orders swing widely day to day (6 to 17) around a usual 14, with no sustained one-way slide or sharp, lasting drop; today's 15 is slightly above usual, and the -41% weekly figure reflects normal variation in a small, volatile segment.\"}",
+  "usage": [
+   1208,
+   134
+  ]
+ },
+ "99e9065349ce01d4": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"country\", \"segment\": \"South Korea\", \"cause\": \"noise\", \"real_issue\": false, \"explanation\": \"South Korea revenue is volatile on small order counts (3-9 per day, usual 4). Today's 299 is +37% over usual, and the 7-day +267% comes from a few high days (771, 773, 810) followed by a dip to 99. There is no sustained shift, so this is normal variation rather than a real drop, spike, or drift.\"}",
+  "usage": [
+   1209,
+   153
+  ]
+ },
+ "287fbba75b3b95e6": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Search\", \"cause\": \"noise\", \"real_issue\": false, \"explanation\": \"Search orders sit above the usual 63 but fluctuate within a 60-79 range with no sustained trend or step change, and its revenue (3,723-5,768 vs usual 3,922) is roughly in line, so the flag reflects normal variation rather than a real issue.\"}",
+  "usage": [
+   1211,
+   133
+  ]
+ },
+ "7564f25cb9f3d6c8": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"country\", \"segment\": \"United Kingdom\", \"cause\": \"spike\", \"real_issue\": false, \"explanation\": \"UK orders jumped to 14 today from a usual level of about 4, which is a one-day spike off a low base (a few extra orders), and the prior week's dip to 2-3 orders per day is small-number variation rather than a sustained drop or drift, so it does not look like a real problem.\"}",
+  "usage": [
+   1209,
+   136
+  ]
+ },
+ "8f5d8d7b3a750f4b": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"country\", \"segment\": \"United Kingdom\", \"cause\": \"noise\", \"real_issue\": false, \"explanation\": \"UK has a tiny base (usual ~4 orders and ~153 revenue per day), so a few extra orders today (10 orders, 768 revenue) produce a huge percentage jump, and it has swung between 33 and 768 in recent days with no sustained shift, so this is normal small-sample variation rather than a real issue.\"}",
+  "usage": [
+   1208,
+   150
+  ]
+ },
+ "611c853b2a58d1a2": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"none\", \"segment\": \"none\", \"cause\": \"noise\", \"real_issue\": false, \"explanation\": \"Facebook orders are small in absolute terms (6 today vs a usual 5, and 1-12 per day over the last 10 days), so the +17% today and +94% weekly are ordinary variation on a low base, with no sustained drop, drift, or data problem in any segment.\"}",
+  "usage": [
+   1212,
+   128
+  ]
+ },
+ "3f1f76af89766b3c": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"none\", \"segment\": \"none\", \"cause\": \"noise\", \"real_issue\": false, \"explanation\": \"Facebook's orders today (4 vs usual 5) are within its normal day-to-day range of 4-12, and the +74% weekly figure comes from a small base with no sustained drop, spike or drift, while no other segment shows zeros or a sharp sustained change.\"}",
+  "usage": [
+   1213,
+   126
+  ]
+ },
+ "06816091f8d70bfb": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Facebook\", \"cause\": \"drift\", \"real_issue\": true, \"explanation\": \"Facebook orders have climbed gradually from about 3 to 12 per day over the 10 days (usual 6), with revenue rising to about 1209 against a usual 329. This is a sustained upward drift rather than a one-day spike, and no other segment shows a comparable change.\"}",
+  "usage": [
+   1212,
+   136
+  ]
+ },
+ "e2f0e4e4dc21cc56": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Facebook\", \"cause\": \"noise\", \"real_issue\": false, \"explanation\": \"Facebook orders rose from a low base (usual 6) to 10-12 per day for the past week, and today's 5 is only a small dip below that usual level; counts this small swing widely, and nothing shows a sustained drop, drift or data fault.\"}",
+  "usage": [
+   1212,
+   126
+  ]
+ },
+ "d682b58e39e280be": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Display\", \"cause\": \"spike\", \"real_issue\": true, \"explanation\": \"Display revenue jumped to 1402 today against a usual 215 (and a prior 10-day range of 72-370) while its orders stayed normal at 6 (usual 4), so a one-day revenue spike, likely a few unusually large orders, explains the alert and no other segment moves comparably.\"}",
+  "usage": [
+   1215,
+   140
+  ]
+ },
+ "c0584a3d37ce5853": {
+  "model": "claude-sonnet-5-5",
+  "text": "Search is the segment that explains the alert. Its orders were normal (59\u201384, usual 75) until day 7. They then fell to 42, 49 and 52 and have stayed low for three days. Revenue followed the same pattern: it was 4,156\u20135,686 early on, then 2,601, 2,957 and 2,544 against a usual 4,845. That is a sharp step down that persists, so it is a drop rather than a gradual drift or a one-day spike.\n\nNo other traffic source moves enough to matter. Display, Email, Facebook and Organic fluctuate within their normal ranges. The country dips (United States, China) are small and reflect Search's weakness, since Search is the largest source.\n\n```json\n{\"dimension\":\"traffic_source\",\"segment\":\"Search\",\"cause\":\"drop\",\"real_issue\":true,\"explanation\":\"Search orders fell from about 73/day to 42-52/day (usual 75) and revenue roughly halved (about 2,600 vs 4,845 usual), staying low for three days, which is a sharp persistent drop that accounts for the alert.\"}\n```",
+  "usage": [
+   1211,
+   348
+  ]
+ },
+ "f28546caba6e98da": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"country\", \"segment\": \"Brasil\", \"cause\": \"drop\", \"real_issue\": true, \"explanation\": \"Brasil orders fell from about 18/day to 4-8/day starting 4 days before the alert, and revenue fell similarly to 197 vs a usual 1061; the values are low but non-zero and stay low, so this is a real sustained drop and not a data problem.\"}",
+  "usage": [
+   1251,
+   129
+  ]
+ },
+ "d67e02935505ed6e": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"country\", \"segment\": \"Brasil\", \"cause\": \"drop\", \"real_issue\": true, \"explanation\": \"Brasil orders fell from about 20-23 per day to 7-11 starting five days ago and have stayed low since, with revenue down in step (about 480 vs a usual 1323), while no traffic source shows a matching decline.\"}",
+  "usage": [
+   1220,
+   116
+  ]
+ },
+ "58f58ebba01f1b22": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"country\", \"segment\": \"United States\", \"cause\": \"drop\", \"real_issue\": true, \"explanation\": \"United States orders fell from about 30 per day to 11-15 starting 5 days ago and have stayed low (revenue fell from about 2000 to 400-800 per day), while no traffic source shows a matching decline and the other countries are within normal range.\"}",
+  "usage": [
+   1217,
+   120
+  ]
+ },
+ "ec27943c2f36bab7": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"country\", \"segment\": \"China\", \"cause\": \"drop\", \"real_issue\": true, \"explanation\": \"China orders fell from about 40-50 per day to 13-24 over the last 4 days (usual 36) and have not recovered, with revenue down similarly, while no traffic source shows a matching sustained fall.\"}",
+  "usage": [
+   1217,
+   107
+  ]
+ },
+ "46e66c57bcdbc973": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"country\", \"segment\": \"United States\", \"cause\": \"drift\", \"real_issue\": true, \"explanation\": \"United States orders have slid gradually from about 40 to about 25 per day over the 10 days (usual 34), with revenue falling in step (3021 to 1367 against a usual 2108), which is a sustained decline rather than a one-day spike or a data glitch, and no traffic source shows a matching drop.\"}",
+  "usage": [
+   1227,
+   139
+  ]
+ },
+ "f01b579694390164": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Facebook\", \"cause\": \"noise\", \"real_issue\": false, \"explanation\": \"Facebook orders (12 today vs usual 9) are elevated, but the counts are tiny and the 10-day series is irregular, with no clear sustained shift or data fault. This is within normal variation on a small base, and no other segment shows a real anomaly.\"}",
+  "usage": [
+   1228,
+   130
+  ]
+ },
+ "75d9ddcb6affcf1f": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"country\", \"segment\": \"Brasil\", \"cause\": \"drop\", \"real_issue\": true, \"explanation\": \"Brasil orders fell sharply from about 15-27 per day to 5-9 per day over the last four days (usual 16) and have stayed low, with revenue also down to about 500-600 vs a usual 939, while no other country or traffic source shows a similar decline.\"}",
+  "usage": [
+   1209,
+   128
+  ]
+ },
+ "11cf22e16639f52b": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"none\", \"segment\": \"none\", \"cause\": \"noise\", \"real_issue\": false, \"explanation\": \"Facebook and UK revenue today are each driven by a single large order on low volume (Facebook 6 orders, UK 9 orders vs usual 5), order counts for all segments stay within their normal ranges, and the Facebook and UK revenue series are volatile throughout, so this is normal variation rather than a real spike, drop, or drift.\"}",
+  "usage": [
+   1251,
+   150
+  ]
+ },
+ "e6ad7ce71ba666d9": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Organic\", \"cause\": \"spike\", \"real_issue\": true, \"explanation\": \"Organic orders jumped to 53 (usual 17) and revenue to 4186 (usual 1026) on a single day after a stable prior week, which is a one-day spike rather than a sustained drop or drift, and no country segment shows a matching anomaly.\"}",
+  "usage": [
+   1258,
+   129
+  ]
+ },
+ "925f002c1330fa5a": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"country\", \"segment\": \"Brasil\", \"cause\": \"spike\", \"real_issue\": true, \"explanation\": \"Brasil orders jumped to 61 from a usual ~16 and revenue to 4689 from ~1021 in a single day, after a stable week, while no other segment shows a comparable change, which indicates a one-day spike.\"}",
+  "usage": [
+   1249,
+   115
+  ]
+ },
+ "7014705c86fa4d2e": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"country\", \"segment\": \"Brasil\", \"cause\": \"spike\", \"real_issue\": true, \"explanation\": \"Brasil orders jumped to 90 today from a usual ~22 (and 13-30 over the prior 9 days), with revenue up about 4x to 5574 vs ~1347 usual, a one-day spike that accounts for the roughly +47% rise in total orders; Search's rise (164 vs ~106) is likely the channel carrying that Brasil traffic, and Facebook's jump is small in absolute terms.\"}",
+  "usage": [
+   1379,
+   180
+  ]
+ },
+ "b5722760042a8bcc": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"country\", \"segment\": \"Brasil\", \"cause\": \"spike\", \"real_issue\": true, \"explanation\": \"Brasil orders jumped to 50 today from a usual 19 (and revenue to 2736 from about 1052) after a flat prior week, a one-day spike that stands out well beyond Brasil's normal day-to-day variation.\"}",
+  "usage": [
+   1227,
+   118
+  ]
+ },
+ "a36368709854e9c2": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Facebook\", \"cause\": \"noise\", \"real_issue\": false, \"explanation\": \"Facebook orders (12 today vs usual 9) are a small-volume fluctuation, with no sustained rise (earlier days were 8-10) and revenue is in line with its usual range, so this looks like normal variation rather than a real issue.\"}",
+  "usage": [
+   1233,
+   125
+  ]
+ },
+ "c12ad1f0c681fb9c": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"country\", \"segment\": \"Brasil\", \"cause\": \"drift\", \"real_issue\": true, \"explanation\": \"Brasil orders have slid from about 15 per day to 5 (usual 17) over the last 10 days, with no abrupt one-day break and no zero values, so this is a gradual decline in real orders, and revenue is down in step (532 vs a usual 992).\"}",
+  "usage": [
+   1216,
+   128
+  ]
+ },
+ "2fed0f9f679d8318": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Search\", \"cause\": \"drop\", \"real_issue\": true, \"explanation\": \"Search orders fell to 67 today from a usual ~106 (about -37%) and revenue fell to 4216 from a usual ~6717 (about -37%), a sharp one-day decline that accounts for the alert. The earlier 7-day dip is mostly this one day plus slightly lower days (92-94) before it. Other segments show only normal variation. This is a single-day drop, so it needs confirming tomorrow.\"}",
+  "usage": [
+   1235,
+   181
+  ]
+ },
+ "3393dedc62315a3a": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Search\", \"cause\": \"drift\", \"real_issue\": true, \"explanation\": \"Search orders have slid steadily from about 82 per day to 48 over the last 10 days, well below the usual 78, which is a gradual decline rather than a sudden one-day drop, a data glitch or noise.\"}",
+  "usage": [
+   1217,
+   113
+  ]
+ },
+ "beebd3aa065a6f42": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Search\", \"cause\": \"drift\", \"real_issue\": true, \"explanation\": \"Search orders slid from about 98 to 64 per day over the 10 days (usual 94) and revenue fell from about 5,700 to 3,800 (usual 5,552), a gradual decline that accounts for most of the drop in total orders, while Facebook's rise is small in absolute terms and does not offset it.\"}",
+  "usage": [
+   1285,
+   146
+  ]
+ },
+ "25e89146cb13db3a": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Search\", \"cause\": \"drift\", \"real_issue\": true, \"explanation\": \"Search orders have slid steadily from about 125 and 99 at the start of the window to 71-75 in the last days, against a usual level of 101, and revenue shows the same decline (7154 down to 4677 vs usual 6523). This is a gradual week-long decline rather than a one-day spike or a data break.\"}",
+  "usage": [
+   1228,
+   144
+  ]
+ },
+ "3f9d2b3776538c2b": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Facebook\", \"cause\": \"noise\", \"real_issue\": false, \"explanation\": \"Facebook's orders are up (12 today vs a usual 9, with a 7-day average of about 11), but the counts are tiny and the daily values bounce around (8 to 15) without a sustained step change or clear trend, and its revenue (945 vs 511 usual) swings just as much, so this looks like normal small-number variation rather than a real issue.\"}",
+  "usage": [
+   1233,
+   160
+  ]
+ },
+ "cf5d7ede49e8a9ce": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Search\", \"cause\": \"broken_data\", \"real_issue\": false, \"explanation\": \"Search orders and revenue are exactly zero today after a steady ~100-130 orders/day, while every country still shows partial orders and no country is the cause, so this looks like a tracking or attribution failure rather than a real collapse in demand.\"}",
+  "usage": [
+   1314,
+   123
+  ]
+ },
+ "e4e939040ee5f861": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Search\", \"cause\": \"broken_data\", \"real_issue\": true, \"explanation\": \"Search orders and revenue are both exactly 0 today after a steady ~100 orders/day, which points to a tracking or pipeline failure rather than real behaviour. The drops in China and other countries are just the same missing Search traffic spread across countries, so the data problem still needs fixing.\"}",
+  "usage": [
+   1304,
+   139
+  ]
+ },
+ "bfa61340e6a441b0": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Organic\", \"cause\": \"broken_data\", \"real_issue\": true, \"explanation\": \"Organic orders and revenue both fell to exactly zero today after a stable week around their usual level (18 orders, ~1179 revenue), while no country segment shows a matching drop, which points to a tracking or data problem rather than real behaviour.\"}",
+  "usage": [
+   1230,
+   126
+  ]
+ },
+ "5488818e29cb35a0": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Search\", \"cause\": \"broken_data\", \"real_issue\": true, \"explanation\": \"Search orders and revenue are both exactly 0 today after a stable ~66-84 orders/day, which looks like a tracking or data-pipeline failure rather than real behavior (the dips in every country are consistent with Search, the largest source, vanishing from the data), so the tracking should be checked.\"}",
+  "usage": [
+   1248,
+   142
+  ]
+ },
+ "d958cad6b44aa9ae": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Search\", \"cause\": \"broken_data\", \"real_issue\": false, \"explanation\": \"Search orders and revenue are both exactly 0 today after a stable ~76-100 orders/day, while every country dropped proportionally (consistent with Search's missing orders) and other sources are normal, which points to a tracking or data pipeline failure rather than a real collapse in demand.\"}",
+  "usage": [
+   1271,
+   138
+  ]
+ },
+ "a43c2d8ebdc95f2f": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"country\", \"segment\": \"China\", \"cause\": \"broken_data\", \"real_issue\": false, \"explanation\": \"China orders and revenue both fell to exactly 0 today after a normal, stable level (about 43-61 orders/day) for the previous 9 days, while no traffic source shows a matching collapse, so this looks like a tracking or data pipeline failure rather than real behaviour.\"}",
+  "usage": [
+   1223,
+   131
+  ]
+ },
+ "0ad00e8ae963f460": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Organic\", \"cause\": \"broken_data\", \"real_issue\": false, \"explanation\": \"Organic shows exactly 0 orders and 0 revenue today after a normal level (about 21 orders and 1,400 revenue per day) with no gradual decline, while no country segment drops to zero, which points to a tracking or data problem rather than real behavior.\"}",
+  "usage": [
+   1228,
+   132
+  ]
+ },
+ "ac73f16e66ce359a": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"country\", \"segment\": \"none\", \"cause\": \"noise\", \"real_issue\": false, \"explanation\": \"Brasil orders swing widely day to day (10 to 25 against a usual 15), so today's 11 is within that normal range, and the +39% weekly figure comes from a few high days rather than a sustained shift, with no other segment showing a drop, spike, drift, or zero-value data problem.\"}",
+  "usage": [
+   1220,
+   134
+  ]
+ },
+ "d8f9d61295633492": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"country\", \"segment\": \"France\", \"cause\": \"noise\", \"real_issue\": false, \"explanation\": \"France orders rose from a usual 6 to 12 today, but the base is tiny, revenue is in its normal range (395 vs usual 340), the prior 7 days were flat (-3%), and no other segment shows a matching move, so this is ordinary small-count variation rather than a real spike.\"}",
+  "usage": [
+   1211,
+   133
+  ]
+ },
+ "7741e108289b5b72": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Organic\", \"cause\": \"noise\", \"real_issue\": false, \"explanation\": \"Organic orders (25 today vs usual 18) are within its normal day-to-day range, having hit 22, 24, 27 in the past 10 days without any sustained shift or data fault, so the +36% flag is ordinary variation.\"}",
+  "usage": [
+   1225,
+   121
+  ]
+ },
+ "244e1b1f610716d0": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"country\", \"segment\": \"United Kingdom\", \"cause\": \"noise\", \"real_issue\": false, \"explanation\": \"UK revenue of 1311 today is high against a low usual of 293, but the base is small and daily revenue swings widely (135 to 1047 in the past 10 days) while orders are normal at 9 vs usual 6, so this looks like a few large orders rather than a real issue.\"}",
+  "usage": [
+   1226,
+   134
+  ]
+ },
+ "f570c457e4c363e9": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"country\", \"segment\": \"France\", \"cause\": \"spike\", \"real_issue\": false, \"explanation\": \"France revenue jumped to 1314 today (about 4x its usual 299) on only 9 orders, so a few large orders on a tiny base explain it; the prior 7 days were flat to slightly down and order counts stayed within normal variation, so this is a one-day spike and not a lasting problem.\"}",
+  "usage": [
+   1225,
+   135
+  ]
+ },
+ "7c23b55126a013a7": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Display\", \"cause\": \"noise\", \"real_issue\": false, \"explanation\": \"Display is a tiny segment (about 3-9 orders/day) whose revenue is very volatile, so today's 1326 (+390%) came from a few large orders on normal order counts (6 vs usual 5) and is not a sustained spike, drop, or data problem.\"}",
+  "usage": [
+   1235,
+   131
+  ]
+ },
+ "4ac2af2ca026f013": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"none\", \"segment\": \"none\", \"cause\": \"noise\", \"real_issue\": false, \"explanation\": \"Organic orders (23 vs usual 19) are up modestly but the last 10 days fluctuate between 14 and 24 with no sharp jump, sustained drop, steady slide or zero-value data problem, so this looks like normal variation, and no other segment shows a clear anomaly.\"}",
+  "usage": [
+   1231,
+   133
+  ]
+ },
+ "82456568f74f37b9": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Organic\", \"cause\": \"drift\", \"real_issue\": false, \"explanation\": \"Organic orders have climbed gradually from about 15 to about 25 per day over the last 10 days, now roughly 24% above the usual 19, which is a sustained upward slide rather than a one-day spike, and since it is an increase and not a loss it does not point to a problem.\"}",
+  "usage": [
+   1229,
+   134
+  ]
+ },
+ "32a0deea18b10adb": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"traffic_source\", \"segment\": \"Organic\", \"cause\": \"noise\", \"real_issue\": false, \"explanation\": \"Organic orders today (17) are down from a recent run of 19-25 but sit within the segment's normal day-to-day range, with the last 7 days still above the usual 19 and no sustained fall, zero values or gradual slide, so this is ordinary variation.\"}",
+  "usage": [
+   1228,
+   129
+  ]
+ },
+ "87a8816dab765132": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"country\", \"segment\": \"France\", \"cause\": \"noise\", \"real_issue\": false, \"explanation\": \"France revenue is high (1092 vs usual 349) but orders are normal (7 vs usual 6) and the daily numbers are tiny and volatile, so the jump reflects a few larger orders rather than a real change in behavior.\"}",
+  "usage": [
+   1229,
+   114
+  ]
+ },
+ "aa9dbd37684c4e82": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"country\", \"segment\": \"France\", \"cause\": \"noise\", \"real_issue\": false, \"explanation\": \"France's usual level is tiny (about 6 orders and 363 revenue per day), so a few extra orders and a couple of large baskets push revenue up 54% today and 117% over 7 days, but its order counts (3-10 per day) stay within normal variation and show no sustained jump or slide.\"}",
+  "usage": [
+   1229,
+   134
+  ]
+ },
+ "6795ea9fdee91f46": {
+  "model": "claude-sonnet-5-5",
+  "text": "Country=Other is the flagged segment, but its numbers look like normal variation. Its orders over the last 10 days are 22 17 21 21 11 25 15 17 14 15 against a usual level of 20. Today's 15 is -25% (the alert says -29%), and the daily values swing widely, with one day at 11 and another at 25. The 7-day average is about 16.9 versus 20, which is roughly -15% by my count, not the -33% the alert reports. Either way it is a modest dip within the range of its own variation.\n\nRevenue for Other is 1516 today against a usual 1187, which is above normal. Orders are slightly down, but revenue is not, so there is no real business impact.\n\nOther segments:\n- France revenue has dropped sharply, from about 384 usual to roughly 110-124 for the last 4 days. Orders are only mildly low (7 usual, now 2-7), so this looks like a real revenue drop, but it was not what was flagged.\n- The flagged metric is Other orders, so the question is whether Other explains the alert. It looks like noise: the dip is small, erratic, and not sustained in a consistent downward trend, and revenue is fine.\n\nI pick Other as the segment, with noise as the cause.\n\n```json\n{\"dimension\": \"country\", \"segment\": \"Other\", \"cause\": \"noise\", \"real_issue\": false, \"explanation\": \"Other's daily orders (11-25 around a usual 20) fluctuate erratically with no sustained slide and its revenue is above usual today, so the dip is normal variation (note: France revenue has separately fallen to about a third of usual over the last 4 days and may merit its own look).\"}\n```",
+  "usage": [
+   1225,
+   535
+  ]
+ },
+ "5fa84684523450da": {
+  "model": "claude-sonnet-5-5",
+  "text": "The flagged metric is country=Other orders. Its last 10 days are 17 21 21 11 25 15 17 14 15 19, against a usual level of 19. Today's 19 is on the usual level, which fits the \"-5%\" figure. The last 7 days (11 25 15 17 14 15 19, average about 16.6) sit about 13% below usual. The reported -33% looks like it comes from a different comparison, such as a single low day. The series is noisy and has no sustained sharp drop, no zeros, and no steady slide.\n\nI checked the other segments for a real issue:\n- France revenue fell from 831 to about 100-250 against a usual 384, but orders are only slightly low. That is a small-number effect on a metric that was not flagged.\n- China orders slipped to 38 against a usual 46, a mild decline that may be early drift but is not what was flagged.\n\nCountry=Other is just normal variation.\n\n{\"dimension\": \"country\", \"segment\": \"Other\", \"cause\": \"noise\", \"real_issue\": false, \"explanation\": \"Country=Other orders fluctuate between 11 and 25 around a usual 19, today's 19 is on the usual level, and there is no sustained drop, zero values, or steady slide.\"}",
+  "usage": [
+   1225,
+   394
+  ]
+ },
+ "f27efa736c8dd360": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"none\", \"segment\": \"none\", \"cause\": \"noise\", \"real_issue\": false, \"explanation\": \"Email revenue is volatile day to day (107 to 1437) on small order counts (3 to 16), and its orders today (16) sit within normal variation; no other segment shows a sustained drop, drift, or data fault, so the +139% looks like random swings in a small segment rather than a real issue.\"}",
+  "usage": [
+   1229,
+   134
+  ]
+ },
+ "f3bd4019514c8fa4": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"country\", \"segment\": \"South Korea\", \"cause\": \"noise\", \"real_issue\": false, \"explanation\": \"South Korea's 20 orders today is a +169% jump on a tiny base (usual 7, so only ~13 extra orders), with no sustained shift in the prior 9 days (6-13 orders) and revenue within its normal range, so it looks like normal small-count variation rather than a real spike or drop.\"}",
+  "usage": [
+   1239,
+   141
+  ]
+ },
+ "39b5b12ac40786a2": {
+  "model": "claude-sonnet-5-5",
+  "text": "{\"dimension\": \"country\", \"segment\": \"South Korea\", \"cause\": \"noise\", \"real_issue\": false, \"explanation\": \"South Korea is a small segment (about 8 orders and roughly $509 revenue per day), and its daily revenue swings widely (352 to 1050 over the last 10 days) with orders staying near the usual 5-12, so the +92% reflects a few large orders on a tiny base rather than a sustained shift or data problem.\"}",
+  "usage": [
+   1239,
+   147
+  ]
+ }
+}

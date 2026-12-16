@@ -8,5 +8,6 @@ export PYTHONWARNINGS=ignore::DeprecationWarning
 [ -d .venv ] || uv venv -q -p 3.12 .venv
 uv pip install -q -p .venv/bin/python -r requirements.txt
 .venv/bin/python -m pytest -q tests
-.venv/bin/python eval.py tune holdout
+.venv/bin/python eval.py tune holdout                                  # LLM: DeepSeek V4 Flash
+PROVIDER=anthropic MODEL=claude-sonnet-5-5 .venv/bin/python eval.py holdout  # LLM: Claude Sonnet 5.5
 .venv/bin/python report.py
