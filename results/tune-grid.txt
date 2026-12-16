@@ -1,0 +1,32 @@
+z_day 4 z_week 3: recall 20/24 {'drop': 6, 'spike': 4, 'drift': 5, 'broken_data': 5}  false alarm days per 30: 15.8
+z_day 4 z_week 4: recall 19/24 {'drop': 6, 'spike': 4, 'drift': 4, 'broken_data': 5}  false alarm days per 30: 11.6
+z_day 4 z_week 5: recall 13/24 {'drop': 3, 'spike': 4, 'drift': 1, 'broken_data': 5}  false alarm days per 30: 7.2
+z_day 4 z_week 6: recall 12/24 {'drop': 2, 'spike': 4, 'drift': 1, 'broken_data': 5}  false alarm days per 30: 6.4
+z_day 4 z_week 7: recall 12/24 {'drop': 2, 'spike': 4, 'drift': 1, 'broken_data': 5}  false alarm days per 30: 6.4
+z_day 4 z_week 8: recall 12/24 {'drop': 2, 'spike': 4, 'drift': 1, 'broken_data': 5}  false alarm days per 30: 6.4
+z_day 5 z_week 3: recall 19/24 {'drop': 6, 'spike': 4, 'drift': 5, 'broken_data': 4}  false alarm days per 30: 13.8
+z_day 5 z_week 4: recall 18/24 {'drop': 6, 'spike': 4, 'drift': 4, 'broken_data': 4}  false alarm days per 30: 8.8
+z_day 5 z_week 5: recall 12/24 {'drop': 3, 'spike': 4, 'drift': 1, 'broken_data': 4}  false alarm days per 30: 3.7
+z_day 5 z_week 6: recall 10/24 {'drop': 2, 'spike': 4, 'drift': 1, 'broken_data': 3}  false alarm days per 30: 2.8
+z_day 5 z_week 7: recall 10/24 {'drop': 2, 'spike': 4, 'drift': 1, 'broken_data': 3}  false alarm days per 30: 2.6
+z_day 5 z_week 8: recall 10/24 {'drop': 2, 'spike': 4, 'drift': 1, 'broken_data': 3}  false alarm days per 30: 2.6
+z_day 6 z_week 3: recall 19/24 {'drop': 6, 'spike': 4, 'drift': 5, 'broken_data': 4}  false alarm days per 30: 12.9
+z_day 6 z_week 4: recall 18/24 {'drop': 6, 'spike': 4, 'drift': 4, 'broken_data': 4}  false alarm days per 30: 7.2
+z_day 6 z_week 5: recall 12/24 {'drop': 3, 'spike': 4, 'drift': 1, 'broken_data': 4}  false alarm days per 30: 2.0
+z_day 6 z_week 6: recall 11/24 {'drop': 3, 'spike': 4, 'drift': 1, 'broken_data': 3}  false alarm days per 30: 1.1
+z_day 6 z_week 7: recall 11/24 {'drop': 3, 'spike': 4, 'drift': 1, 'broken_data': 3}  false alarm days per 30: 0.9
+z_day 6 z_week 8: recall 11/24 {'drop': 3, 'spike': 4, 'drift': 1, 'broken_data': 3}  false alarm days per 30: 0.9
+z_day 7 z_week 3: recall 18/24 {'drop': 6, 'spike': 3, 'drift': 5, 'broken_data': 4}  false alarm days per 30: 12.7
+z_day 7 z_week 4: recall 16/24 {'drop': 6, 'spike': 3, 'drift': 4, 'broken_data': 3}  false alarm days per 30: 7.0
+z_day 7 z_week 5: recall 10/24 {'drop': 3, 'spike': 3, 'drift': 1, 'broken_data': 3}  false alarm days per 30: 1.8
+z_day 7 z_week 6: recall 7/24 {'drop': 2, 'spike': 3, 'drift': 1, 'broken_data': 1}  false alarm days per 30: 0.9
+z_day 7 z_week 7: recall 6/24 {'drop': 2, 'spike': 3, 'drift': 0, 'broken_data': 1}  false alarm days per 30: 0.7
+z_day 7 z_week 8: recall 6/24 {'drop': 2, 'spike': 3, 'drift': 0, 'broken_data': 1}  false alarm days per 30: 0.7
+z_day 8 z_week 3: recall 17/24 {'drop': 6, 'spike': 2, 'drift': 5, 'broken_data': 4}  false alarm days per 30: 12.5
+z_day 8 z_week 4: recall 15/24 {'drop': 6, 'spike': 2, 'drift': 4, 'broken_data': 3}  false alarm days per 30: 6.8
+z_day 8 z_week 5: recall 9/24 {'drop': 3, 'spike': 2, 'drift': 1, 'broken_data': 3}  false alarm days per 30: 1.5
+z_day 8 z_week 6: recall 6/24 {'drop': 2, 'spike': 2, 'drift': 1, 'broken_data': 1}  false alarm days per 30: 0.7
+z_day 8 z_week 7: recall 5/24 {'drop': 2, 'spike': 2, 'drift': 0, 'broken_data': 1}  false alarm days per 30: 0.4
+z_day 8 z_week 8: recall 5/24 {'drop': 2, 'spike': 2, 'drift': 0, 'broken_data': 1}  false alarm days per 30: 0.4
+
+pick: Z_DAY = 6, Z_WEEK = 5 (recall 12/24, 2.0 false alarm days per 30)
