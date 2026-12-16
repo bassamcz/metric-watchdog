@@ -228,7 +228,7 @@ Breakdowns available: traffic_source, country.
 Help me find the cause and the fix. Tell me: which segment is driving this, whether it looks like a real change or a data problem (missing or duplicated load, tracking change), the first three queries or checks I should run to confirm it, and what to fix if your guess is right.</pre>
 <button class="pill" type="button" data-copy="prompt-2026-09-25">Copy for your AI</button>
 <div class="sec-h"><span class="t">Message for the team chat</span><span class="ln"></span></div>
-<pre class="box chat" id="chat-2026-09-25">@jana we have an issue here: Orders for country United States -54% over the last 7 days (2026-09-25), outside the normal band.
+<pre class="box chat" id="chat-2026-09-25">@jana we have an issue here: Orders for country United States -54% over the last 7 days (2026-09-25).
 - orders for country United States: 11 vs usual 31 (-63%)
 What it looks like: United States orders fell from about 30 per day to 11-15 starting 5 days ago and have stayed low (revenue fell from about 2000 to 400-800 per day), while no traffic source shows a matching decline and the other countries are within normal range.
 Details and a ready prompt for your AI are on the Metric Watchdog board.</pre>
@@ -285,7 +285,7 @@ Breakdowns available: traffic_source, country.
 Help me find the cause and the fix. Tell me: which segment is driving this, whether it looks like a real change or a data problem (missing or duplicated load, tracking change), the first three queries or checks I should run to confirm it, and what to fix if your guess is right.</pre>
 <button class="pill" type="button" data-copy="prompt-2026-09-14">Copy for your AI</button>
 <div class="sec-h"><span class="t">Message for the team chat</span><span class="ln"></span></div>
-<pre class="box chat" id="chat-2026-09-14">@tomas we have an issue here: Revenue for traffic source Email +111% over the last 7 days (2026-09-14), outside the normal band.
+<pre class="box chat" id="chat-2026-09-14">@tomas we have an issue here: Revenue for traffic source Email +111% over the last 7 days (2026-09-14).
 - revenue for traffic source Email: 982 vs usual 412 (+139%)
 What it looks like: Email revenue is volatile day to day (107 to 1437) on small order counts (3 to 16), and its orders today (16) sit within normal variation; no other segment shows a sustained drop, drift, or data fault, so the +139% looks like random swings in a small segment rather than a real issue.
 Details and a ready prompt for your AI are on the Metric Watchdog board.</pre>
@@ -304,7 +304,7 @@ replies; nothing here calls an AI or sends a message. Display font: Bricolage Gr
 </div><script>
 const ARR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 6l6 6-6 6"/></svg>';
 document.querySelectorAll('.arr').forEach(a=>a.innerHTML=ARR);
-function show(){const h=location.hash.slice(1);const p=h.startsWith('alert=')?document.getElementById('alert-'+h.slice(6)):null;
+function show(){if(!document.getElementById('board'))return;const h=location.hash.slice(1);const p=h.startsWith('alert=')?document.getElementById('alert-'+h.slice(6)):null;
   document.getElementById('board').hidden=!!p||h==='digest';document.getElementById('digest').hidden=h!=='digest';
   document.querySelectorAll('.panel').forEach(x=>x.hidden=x!==p);window.scrollTo(0,0);}
 window.addEventListener('hashchange',show);show();
