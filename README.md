@@ -1,0 +1,71 @@
+# Metric Watchdog
+
+**Morning triage for business metrics, measured against anomalies we planted ourselves.**
+
+A watchdog reads daily orders and revenue, flags unusual moves, and says which segment moved and why.
+Most demos of this stop at a screenshot. This one plants 64 known anomalies in a real public dataset
+and scores every step against them: what was caught, how fast, how many false alarms, and whether the
+explanation names the right segment and cause.
+
+<p align="center"><img src="docs/results.svg" alt="Detection rate by kind of anomaly, and context accuracy for rules and LLM, on the holdout split" width="100%"></p>
+
+## Results (holdout: 40 anomalies, 183 days)
+
+| | |
+|---|---|
+| Anomalies caught | 27 of 40 (68%) |
+| Median days to catch | spike 0, broken data 0, drop 3, slow drift 10 |
+| False alarm days on clean data | 2.6 per 30 days |
+| Context right (segment and cause), rules | 14 of 27 |
+| Context right (segment and cause), LLM | pending |
+
+What the numbers say:
+- Sudden changes are caught on day one. A slow drift takes about ten days, because no single day looks wrong.
+- The rules almost always find the right segment (23 of 27) but often call a drop a drift: both look like "lower than usual for a week" by the time the alarm fires. Reading the shape of the series is the job the LLM is tested on.
+- 13 of 40 were missed, all in segments with 5 to 30 orders a day. There even a day at zero (3 missed missing loads) stays under the day threshold. That is the price of keeping false alarms to about one a fortnight; the tune grid in `results/tune-grid.txt` shows the other end of the trade.
+
+## How it works
+
+```mermaid
+flowchart LR
+    D[("thelook daily series<br/>orders, revenue<br/>by traffic source and country")] --> I["inject one known anomaly"]
+    I --> W["watchdog<br/>day check + week check<br/>on totals and segments"]
+    W --> A["alert day"]
+    A --> R["rule context"]
+    A --> L["LLM context<br/>strict JSON"]
+    R --> S{"score against<br/>what was injected"}
+    L --> S
+    classDef gold fill:#f3e7c4,stroke:#a8862f,color:#3b2f1a
+    classDef plain fill:#eef1f5,stroke:#7d8797,color:#1f2733
+    class I,S gold
+    class D,W,A,R,L plain
+```
+
+Each alert day becomes one card on the triage screen (`docs/triage.html`): the date, the segment named
+by the rules and by the LLM, and in eval mode what was actually injected.
+
+## Run it
+
+```bash
+./run.sh
+```
+
+Needs [uv](https://docs.astral.sh/uv/). Builds the environment, runs the tests, prints every number above
+and writes the triage page. No API key and no BigQuery: the daily series is committed in `data/daily.csv`
+and LLM replies are cached in `results/llm_cache.json`. `LIVE=1 ./run.sh` calls the API for replies not in
+the cache (`PROVIDER=deepseek` or `PROVIDER=anthropic MODEL=claude-sonnet-5-5`).
+
+## Why you can trust the numbers
+
+- The 64 anomalies were written down and committed before any detector code existed (`git log`).
+- Thresholds were picked on a separate tune split by a rule written down first, and committed before the holdout split was run once.
+- A catch only counts if that day has a flag the clean data does not. A random alarm landing in the window is not a catch.
+- Context is scored by exact match on segment and cause. No LLM grades another LLM.
+
+How it was built and what was tried: [METHODOLOGY.md](METHODOLOGY.md).
+
+## Limitations
+
+- One synthetic shop (Google's `thelook_ecommerce`), one year, two metrics, two dimensions.
+- Anomalies are planted, so they are cleaner than real incidents: one cause, one segment, both metrics move together.
+- The tune split covers January to May, when the shop had about 90 orders a day; the holdout covers June to November at 150 to 300. Detection is easier later in the year.
