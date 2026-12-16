@@ -1,0 +1,458 @@
+tune:
+  score_window:
+  - '2026-01-15'
+  - '2026-05-31'
+  injections:
+  - id: tune-00
+    cause: drop
+    dimension: traffic_source
+    segment: Search
+    start: '2026-02-21'
+    end: '2026-02-25'
+    factor: 0.5
+  - id: tune-01
+    cause: drop
+    dimension: traffic_source
+    segment: Organic
+    start: '2026-01-23'
+    end: '2026-01-30'
+    factor: 0.47
+  - id: tune-02
+    cause: drop
+    dimension: country
+    segment: Brasil
+    start: '2026-05-02'
+    end: '2026-05-07'
+    factor: 0.54
+  - id: tune-03
+    cause: drop
+    dimension: traffic_source
+    segment: Search
+    start: '2026-03-09'
+    end: '2026-03-18'
+    factor: 0.39
+  - id: tune-04
+    cause: drop
+    dimension: country
+    segment: United States
+    start: '2026-03-31'
+    end: '2026-04-05'
+    factor: 0.44
+  - id: tune-05
+    cause: drop
+    dimension: traffic_source
+    segment: Organic
+    start: '2026-04-01'
+    end: '2026-04-10'
+    factor: 0.34
+  - id: tune-06
+    cause: spike
+    dimension: traffic_source
+    segment: Facebook
+    start: '2026-04-22'
+    end: '2026-04-22'
+    factor: 3.93
+  - id: tune-07
+    cause: spike
+    dimension: country
+    segment: Brasil
+    start: '2026-04-05'
+    end: '2026-04-05'
+    factor: 3.01
+  - id: tune-08
+    cause: spike
+    dimension: country
+    segment: United States
+    start: '2026-04-25'
+    end: '2026-04-25'
+    factor: 2.35
+  - id: tune-09
+    cause: spike
+    dimension: traffic_source
+    segment: Email
+    start: '2026-04-14'
+    end: '2026-04-14'
+    factor: 2.33
+  - id: tune-10
+    cause: spike
+    dimension: country
+    segment: United Kingdom
+    start: '2026-01-23'
+    end: '2026-01-23'
+    factor: 3.41
+  - id: tune-11
+    cause: spike
+    dimension: traffic_source
+    segment: Organic
+    start: '2026-03-25'
+    end: '2026-03-25'
+    factor: 3.54
+  - id: tune-12
+    cause: drift
+    dimension: country
+    segment: Brasil
+    start: '2026-03-05'
+    end: '2026-03-25'
+    factor: 0.5
+  - id: tune-13
+    cause: drift
+    dimension: country
+    segment: Brasil
+    start: '2026-03-26'
+    end: '2026-04-15'
+    factor: 0.43
+  - id: tune-14
+    cause: drift
+    dimension: country
+    segment: United States
+    start: '2026-04-02'
+    end: '2026-04-22'
+    factor: 0.45
+  - id: tune-15
+    cause: drift
+    dimension: country
+    segment: United States
+    start: '2026-01-20'
+    end: '2026-02-09'
+    factor: 0.4
+  - id: tune-16
+    cause: drift
+    dimension: traffic_source
+    segment: Search
+    start: '2026-03-31'
+    end: '2026-04-20'
+    factor: 0.47
+  - id: tune-17
+    cause: drift
+    dimension: traffic_source
+    segment: Search
+    start: '2026-01-30'
+    end: '2026-02-19'
+    factor: 0.38
+  - id: tune-18
+    cause: broken_data
+    dimension: traffic_source
+    segment: Search
+    start: '2026-03-05'
+    end: '2026-03-05'
+    factor: 0.0
+  - id: tune-19
+    cause: broken_data
+    dimension: country
+    segment: Brasil
+    start: '2026-04-21'
+    end: '2026-04-21'
+    factor: 0.0
+  - id: tune-20
+    cause: broken_data
+    dimension: country
+    segment: United States
+    start: '2026-03-04'
+    end: '2026-03-04'
+    factor: 0.0
+  - id: tune-21
+    cause: broken_data
+    dimension: country
+    segment: China
+    start: '2026-02-17'
+    end: '2026-02-18'
+    factor: 0.0
+  - id: tune-22
+    cause: broken_data
+    dimension: country
+    segment: Brasil
+    start: '2026-02-17'
+    end: '2026-02-17'
+    factor: 0.0
+  - id: tune-23
+    cause: broken_data
+    dimension: country
+    segment: Brasil
+    start: '2026-04-03'
+    end: '2026-04-03'
+    factor: 0.0
+holdout:
+  score_window:
+  - '2026-06-01'
+  - '2026-11-30'
+  injections:
+  - id: holdout-00
+    cause: drop
+    dimension: traffic_source
+    segment: Search
+    start: '2026-06-26'
+    end: '2026-07-02'
+    factor: 0.63
+  - id: holdout-01
+    cause: drop
+    dimension: country
+    segment: Brasil
+    start: '2026-07-29'
+    end: '2026-08-06'
+    factor: 0.31
+  - id: holdout-02
+    cause: drop
+    dimension: country
+    segment: Brasil
+    start: '2026-09-26'
+    end: '2026-10-04'
+    factor: 0.41
+  - id: holdout-03
+    cause: drop
+    dimension: country
+    segment: United States
+    start: '2026-09-21'
+    end: '2026-09-29'
+    factor: 0.37
+  - id: holdout-04
+    cause: drop
+    dimension: country
+    segment: China
+    start: '2026-07-09'
+    end: '2026-07-17'
+    factor: 0.5
+  - id: holdout-05
+    cause: drop
+    dimension: country
+    segment: United States
+    start: '2026-10-17'
+    end: '2026-10-23'
+    factor: 0.62
+  - id: holdout-06
+    cause: drop
+    dimension: traffic_source
+    segment: Organic
+    start: '2026-10-01'
+    end: '2026-10-10'
+    factor: 0.51
+  - id: holdout-07
+    cause: drop
+    dimension: country
+    segment: United States
+    start: '2026-09-02'
+    end: '2026-09-10'
+    factor: 0.59
+  - id: holdout-08
+    cause: drop
+    dimension: country
+    segment: Brasil
+    start: '2026-07-17'
+    end: '2026-07-25'
+    factor: 0.41
+  - id: holdout-09
+    cause: drop
+    dimension: country
+    segment: Brasil
+    start: '2026-07-28'
+    end: '2026-08-04'
+    factor: 0.5
+  - id: holdout-10
+    cause: spike
+    dimension: country
+    segment: United Kingdom
+    start: '2026-06-07'
+    end: '2026-06-07'
+    factor: 2.21
+  - id: holdout-11
+    cause: spike
+    dimension: country
+    segment: France
+    start: '2026-08-02'
+    end: '2026-08-02'
+    factor: 2.21
+  - id: holdout-12
+    cause: spike
+    dimension: traffic_source
+    segment: Organic
+    start: '2026-06-20'
+    end: '2026-06-20'
+    factor: 3.52
+  - id: holdout-13
+    cause: spike
+    dimension: traffic_source
+    segment: Organic
+    start: '2026-06-11'
+    end: '2026-06-11'
+    factor: 2.13
+  - id: holdout-14
+    cause: spike
+    dimension: country
+    segment: Brasil
+    start: '2026-07-07'
+    end: '2026-07-07'
+    factor: 3.05
+  - id: holdout-15
+    cause: spike
+    dimension: traffic_source
+    segment: Organic
+    start: '2026-06-14'
+    end: '2026-06-14'
+    factor: 3.23
+  - id: holdout-16
+    cause: spike
+    dimension: country
+    segment: Brasil
+    start: '2026-10-08'
+    end: '2026-10-08'
+    factor: 3.1
+  - id: holdout-17
+    cause: spike
+    dimension: country
+    segment: South Korea
+    start: '2026-07-14'
+    end: '2026-07-14'
+    factor: 2.19
+  - id: holdout-18
+    cause: spike
+    dimension: traffic_source
+    segment: Email
+    start: '2026-07-07'
+    end: '2026-07-07'
+    factor: 2.79
+  - id: holdout-19
+    cause: spike
+    dimension: country
+    segment: Brasil
+    start: '2026-08-11'
+    end: '2026-08-11'
+    factor: 3.31
+  - id: holdout-20
+    cause: drift
+    dimension: traffic_source
+    segment: Organic
+    start: '2026-06-13'
+    end: '2026-07-03'
+    factor: 0.49
+  - id: holdout-21
+    cause: drift
+    dimension: traffic_source
+    segment: Search
+    start: '2026-09-26'
+    end: '2026-10-16'
+    factor: 0.49
+  - id: holdout-22
+    cause: drift
+    dimension: country
+    segment: Brasil
+    start: '2026-09-21'
+    end: '2026-10-11'
+    factor: 0.31
+  - id: holdout-23
+    cause: drift
+    dimension: traffic_source
+    segment: Search
+    start: '2026-10-14'
+    end: '2026-11-03'
+    factor: 0.31
+  - id: holdout-24
+    cause: drift
+    dimension: traffic_source
+    segment: Search
+    start: '2026-06-11'
+    end: '2026-07-01'
+    factor: 0.46
+  - id: holdout-25
+    cause: drift
+    dimension: traffic_source
+    segment: Search
+    start: '2026-09-24'
+    end: '2026-10-14'
+    factor: 0.32
+  - id: holdout-26
+    cause: drift
+    dimension: traffic_source
+    segment: Search
+    start: '2026-10-05'
+    end: '2026-10-25'
+    factor: 0.34
+  - id: holdout-27
+    cause: drift
+    dimension: country
+    segment: Brasil
+    start: '2026-09-08'
+    end: '2026-09-28'
+    factor: 0.33
+  - id: holdout-28
+    cause: drift
+    dimension: traffic_source
+    segment: Search
+    start: '2026-09-28'
+    end: '2026-10-18'
+    factor: 0.36
+  - id: holdout-29
+    cause: drift
+    dimension: traffic_source
+    segment: Organic
+    start: '2026-06-11'
+    end: '2026-07-01'
+    factor: 0.37
+  - id: holdout-30
+    cause: broken_data
+    dimension: traffic_source
+    segment: Search
+    start: '2026-10-29'
+    end: '2026-10-30'
+    factor: 0.0
+  - id: holdout-31
+    cause: broken_data
+    dimension: traffic_source
+    segment: Organic
+    start: '2026-07-06'
+    end: '2026-07-06'
+    factor: 0.0
+  - id: holdout-32
+    cause: broken_data
+    dimension: traffic_source
+    segment: Search
+    start: '2026-10-03'
+    end: '2026-10-04'
+    factor: 0.0
+  - id: holdout-33
+    cause: broken_data
+    dimension: traffic_source
+    segment: Organic
+    start: '2026-08-12'
+    end: '2026-08-13'
+    factor: 0.0
+  - id: holdout-34
+    cause: broken_data
+    dimension: country
+    segment: Brasil
+    start: '2026-08-19'
+    end: '2026-08-20'
+    factor: 0.0
+  - id: holdout-35
+    cause: broken_data
+    dimension: traffic_source
+    segment: Search
+    start: '2026-06-23'
+    end: '2026-06-23'
+    factor: 0.0
+  - id: holdout-36
+    cause: broken_data
+    dimension: traffic_source
+    segment: Search
+    start: '2026-07-07'
+    end: '2026-07-08'
+    factor: 0.0
+  - id: holdout-37
+    cause: broken_data
+    dimension: country
+    segment: China
+    start: '2026-10-17'
+    end: '2026-10-18'
+    factor: 0.0
+  - id: holdout-38
+    cause: broken_data
+    dimension: traffic_source
+    segment: Organic
+    start: '2026-10-15'
+    end: '2026-10-16'
+    factor: 0.0
+  - id: holdout-39
+    cause: broken_data
+    dimension: traffic_source
+    segment: Organic
+    start: '2026-09-04'
+    end: '2026-09-05'
+    factor: 0.0
