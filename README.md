@@ -1,51 +1,47 @@
 # Metric Watchdog
 
-**A morning dashboard for business metrics: what moved yesterday, who owns it, and a ready prompt to find the fix.**
+**Connect your data once. It watches your metrics on its own and tells you the moment something breaks.**
 
-Point it at a data source, name the metrics and their owners in one file, and every morning it shows
-each number against its normal band. Anything outside the band becomes an alert with an AI-written
-summary, a prompt you can paste into your own AI, and a team-chat message that tags the owner.
+A small local app. You point it at a data source, name the metrics and who owns each one, and say
+where to reach you. From then on it checks on a schedule (hourly by default). When a number leaves
+its normal band it pushes a message to Slack or Teams tagging the owner, with an AI-written summary,
+and hands the issue to your own AI agent over a plain JSON endpoint. A morning summary goes out once a day.
 Everything inside the band stays quiet.
 
-<p align="center"><img src="docs/board.png" alt="The board: summary counts, metric tiles with yesterday against the normal band, the alerts list and breakdowns by traffic source and country" width="100%"></p>
-
-| Open an alert | Morning digest |
+| 1. Connect once | 2. The board |
 |---|---|
-| <img src="docs/alert.png" alt="An opened alert: the AI summary, the numbers, the copy-for-your-AI prompt and the team-chat message tagging the owner" width="100%"> | <img src="docs/digest.png" alt="The morning digest: one line per number that needs a look, everything else left out" width="100%"> |
-
-## What each part does
-
-- **Tiles**: each metric yesterday, against its usual level and normal band, with the last four weeks drawn behind it.
-- **Breakdowns**: the same numbers split by traffic source and by country, so you see where a move comes from.
-- **Alerts**: every day in the last two weeks with a number outside its band. Click one for the AI summary, the numbers, a **Copy for your AI** prompt (the issue, the data, where to look) and the message for the team chat.
-- **Team chat**: each metric has an owner in `watchdog.yaml`. The message tags them. Sending is off until you put a Slack webhook in `chat.slack_webhook` and run with `--send`.
-- **Morning digest**: "all normal", or one line per number that needs a look. `python dashboard.py digest` prints it, for a daily job such as `0 7 * * * cd /path/to/metric-watchdog && .venv/bin/python dashboard.py digest`.
-
-The board never calls an AI on its own: summaries come from `results/llm_cache.json`. An alert with no
-cached reply shows the rules' guess and the prompt to use with your own AI.
+| <img src="docs/app/1-setup.png" alt="Setup: data source, metrics and owners, and where to reach you" width="100%"> | <img src="docs/app/2-board.png" alt="The board: metric tiles against the normal band, alerts and breakdowns" width="100%"> |
+| **3. It reaches out first** | **4. Your AI picks it up** |
+| <img src="docs/app/3-alert-pushed.png" alt="Reach-outs: the alert pushed to the chat webhook, tagging the owner, and the morning digest" width="100%"> | <img src="docs/app/4-your-ai.png" alt="Agent hand-off: the JSON endpoint, an instruction for your agent and the live answer" width="100%"> |
 
 ## Run it
 
 ```bash
-./run.sh
+./run.sh                    # once: environment, tests, the eval below
+.venv/bin/python app.py     # then open http://127.0.0.1:8765
 ```
 
-Needs [uv](https://docs.astral.sh/uv/). Builds the environment, runs the tests and the eval below, and
-writes `docs/dashboard.html`: open that file in a browser. No API key and no BigQuery.
+Needs [uv](https://docs.astral.sh/uv/). No API key and no BigQuery. It ships in demo mode: the thelook
+data with one planted drop in United States orders from the frozen test set, so there is something to
+report. Set "Demo anomaly" to empty in Setup to watch the real data, which is all normal on its last day.
 
-```bash
-.venv/bin/python dashboard.py                        # board for the last day in the data
-.venv/bin/python dashboard.py --date 2026-09-25      # board as of a given morning
-.venv/bin/python dashboard.py --demo holdout-03      # plant one test anomaly and show the day it was caught
-.venv/bin/python dashboard.py digest                 # print the morning digest
-```
+## What each part does
 
-The shipped page is the demo: one planted drop in United States orders from the frozen test set, so
-there is something to look at. The real data on its last day is all normal, which is the point.
+- **Setup**: a CSV, a DuckDB file, or Postgres (a connection string plus SQL), tested before it is saved. Metrics with owner name and chat handle. How often to check. Saved to `watchdog.local.yaml`, which git ignores.
+- **Board**: each metric yesterday against its usual level and normal band, breakdowns by traffic source and country, and every alert of the last two weeks. Open an alert for the AI summary, the numbers, a **Copy for your AI** prompt and the chat message.
+- **Reach-outs**: every message it pushed, or would have pushed, and to which channel. Slack and Teams incoming webhooks and a macOS notification are all off until you turn them on. An issue is pushed once, not on every check.
+- **Your AI**: `GET /api/issues` returns the open issues with the numbers behind them, the owners and a ready prompt. `GET /api/digest` returns the morning summary, `POST /api/check` checks now. Any agent that can make a web request can use it, so no SDK or MCP server is needed. An MCP wrapper over the same endpoint is a later step.
+- **Morning digest**: "all normal", or one line per number that needs a look, pushed once a day after the hour you set.
 
-**Another data source** is a change to `watchdog.yaml`: `source` (a CSV, or a DuckDB file with a SQL
-query that returns one row per day and segment), `dimensions`, and `metrics` with their owners.
-DuckDB needs `uv pip install duckdb`; it was checked to give the same page as the CSV.
+The app never calls an AI on its own: summaries come from `results/llm_cache.json`. An issue with no
+cached reply shows the rules' guess and the prompt for your own AI.
+
+Checked: the push was tested against a local webhook receiver standing in for Slack, the schedule was
+seen to run on its own, and DuckDB gives the same board as the CSV. Not tested: a real Slack or Teams
+workspace, Postgres, and the macOS notification.
+
+Without the app, `dashboard.py` writes the same board as one static file (`docs/dashboard.html`) and
+`dashboard.py digest` prints the summary, for a cron job.
 
 ## How we know the alerts are right
 
@@ -116,3 +112,4 @@ How it was built and what was tried: [METHODOLOGY.md](METHODOLOGY.md).
 ## Later
 
 - Let the AI propose the fix itself (run the checks, open the ticket). Not built: today it explains and a person decides.
+- An MCP server over `/api/issues`, email as a channel, a hosted version.

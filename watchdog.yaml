@@ -34,3 +34,10 @@ ai:
 
 chat:
   slack_webhook: ""              # empty: messages are written and shown, never sent
+  teams_webhook: ""
+  desktop: false                 # app only: also show a macOS notification
+
+app:
+  check_every_minutes: 60        # the app checks on its own this often
+  digest_hour: 7                 # morning summary after this hour, once a day
+  demo_anomaly: holdout-03       # plant one test anomaly so the demo has something to report; set "" for real data

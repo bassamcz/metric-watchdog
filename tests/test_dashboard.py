@@ -4,7 +4,7 @@ import dashboard
 import detector
 import inject
 
-CFG = dashboard.load_config()
+CFG = dashboard.load_config(local=False)  # the committed config, not the app's local one
 DF = dashboard.load_source(CFG)
 
 

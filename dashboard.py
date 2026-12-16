@@ -26,8 +26,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LOOKBACK = 14  # days of alerts in the list
 
 
-def load_config(path=os.path.join(HERE, "watchdog.yaml")):
+LOCAL = os.path.join(HERE, "watchdog.local.yaml")  # written by the app's setup screen; git-ignored, may hold webhooks
+
+
+def load_config(path=os.path.join(HERE, "watchdog.yaml"), local=True):
     cfg = yaml.safe_load(open(path))
+    if local and os.path.exists(LOCAL):
+        cfg.update(yaml.safe_load(open(LOCAL)) or {})  # top-level sections in the local file win
     detector.METRICS = [m["column"] for m in cfg["metrics"]]
     detector.DIMS = list(cfg["dimensions"])
     detector.Z_DAY, detector.Z_WEEK = cfg["detector"]["z_day"], cfg["detector"]["z_week"]
@@ -42,9 +47,18 @@ def load_source(cfg):
     elif src["type"] == "duckdb":
         import duckdb
         df = duckdb.connect(os.path.expanduser(src["path"]), read_only=True).execute(src["sql"]).df()
+    elif src["type"] == "postgres":  # shortcut: untested, no Postgres here; reads through DuckDB's postgres extension
+        import duckdb
+        con = duckdb.connect()
+        con.execute("INSTALL postgres; LOAD postgres")
+        con.execute(f"ATTACH '{src['path']}' AS pg (TYPE postgres, READ_ONLY)")
+        df = con.execute(src["sql"]).df()
     else:
-        raise SystemExit(f"unknown source type {src['type']!r}: use csv or duckdb")
+        raise ValueError(f"unknown source type {src['type']!r}: use csv, duckdb or postgres")
     df = df.rename(columns={src.get("day_column", "day"): "day"})
+    missing = [c for c in ["day"] + list(cfg["dimensions"]) + detector.METRICS if c not in df.columns]
+    if missing:
+        raise ValueError(f"Connected, but these columns are missing: {', '.join(missing)}. Found: {', '.join(df.columns)}.")
     df["day"] = pd.to_datetime(df["day"]).astype("datetime64[ns]")  # duckdb gives microseconds
     for m in detector.METRICS:
         df[m] = df[m].astype(float)
@@ -106,7 +120,7 @@ def headline(rows):
 
 def chat_message(cfg, day, rows, rule, ai, owners):
     tags = " ".join(o["handle"] for o in owners)
-    lines = [f"{tags} we have an issue here: {headline(rows)} ({pd.Timestamp(day).date()}), outside the normal band."]
+    lines = [f"{tags} we have an issue here: {headline(rows)} ({pd.Timestamp(day).date()})."]
     for r in rows.itertuples():
         lines.append(f"- {r.metric} {where(r)}: {fmt(r.value, '')} vs usual {fmt(r.usual, '')} ({pct(r.change_day)})")
     summary = ai["explanation"] if ai else f"Rules point at {rule['dimension']} {rule['segment']}, looks like a {rule['cause'].replace('_', ' ')}."
@@ -142,12 +156,12 @@ def digest(cfg, sc, day):
 
 
 def send(cfg, text):
-    url = cfg["chat"].get("slack_webhook") or ""
-    if not url:
-        return False
-    req = urllib.request.Request(url, json.dumps({"text": text}).encode(), {"Content-Type": "application/json"})
-    urllib.request.urlopen(req, timeout=10)
-    return True
+    """Post to every chat webhook that is set (Slack and Teams incoming webhooks both take {"text": ...})."""
+    urls = [cfg["chat"].get(k) or "" for k in ("slack_webhook", "teams_webhook")]
+    for url in filter(None, urls):
+        req = urllib.request.Request(url, json.dumps({"text": text}).encode(), {"Content-Type": "application/json"})
+        urllib.request.urlopen(req, timeout=10)
+    return any(urls)
 
 
 # ---------- the page ----------
@@ -286,7 +300,7 @@ footer{margin-top:44px;color:var(--soft2);font-size:12.5px;max-width:80ch}
 JS = """
 const ARR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 6l6 6-6 6"/></svg>';
 document.querySelectorAll('.arr').forEach(a=>a.innerHTML=ARR);
-function show(){const h=location.hash.slice(1);const p=h.startsWith('alert=')?document.getElementById('alert-'+h.slice(6)):null;
+function show(){if(!document.getElementById('board'))return;const h=location.hash.slice(1);const p=h.startsWith('alert=')?document.getElementById('alert-'+h.slice(6)):null;
   document.getElementById('board').hidden=!!p||h==='digest';document.getElementById('digest').hidden=h!=='digest';
   document.querySelectorAll('.panel').forEach(x=>x.hidden=x!==p);window.scrollTo(0,0);}
 window.addEventListener('hashchange',show);show();
@@ -302,24 +316,30 @@ document.querySelectorAll('.rise').forEach(el=>io.observe(el));
 """
 
 
-def page(cfg, sc, flagged, alerts, day, demo):
-    today = flagged[flagged.day == day]
-    n_total = len(sc[sc.day == day])
-    by_status = {"alert": sum((today.dimension == "total") & (today.metric == m["column"])).__bool__() for m in cfg["metrics"]}
-    n_flag = len(today)
-    worst = headline(today) if n_flag else "Nothing outside its band"
+def head_html():
     css = open(os.path.join(HERE, "assets", "bricolage.css")).read() + open(os.path.join(HERE, "assets", "board.css")).read() + EXTRA_CSS
-    demo_tag = f'<span class="demo">Demo: planted anomaly {esc(demo)} from the test set</span>' if demo else ""
-    dg = digest(cfg, sc, day)
-    ok_w = 100 * (n_total - n_flag) / n_total
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Metric Watchdog</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>{css}</style></head><body><div class="wrap">
+<style>{css}</style></head><body><div class="wrap">'''
+
+
+TABS = '<a class="pill ghost" href="#">Board</a><a class="pill ghost" href="#digest">Morning digest</a>'
+
+
+def page(cfg, sc, flagged, alerts, day, demo, tabs=TABS):
+    today = flagged[flagged.day == day]
+    n_total = len(sc[sc.day == day])
+    n_flag = len(today)
+    worst = headline(today) if n_flag else "Nothing outside its band"
+    demo_tag = f'<span class="demo">Demo: planted anomaly {esc(demo)} from the test set</span>' if demo else ""
+    dg = digest(cfg, sc, day)
+    ok_w = 100 * (n_total - n_flag) / n_total
+    return f'''{head_html()}
 <div class="head"><div><span class="eyebrow">Metric Watchdog</span>{demo_tag}<h1>Morning of {(day + pd.Timedelta(days=1)).date()}</h1>
 <div class="sub">Yesterday ({day.date()}) against each number's normal band. Red means outside the band yesterday, or off over the last 7 days; the rest stays quiet.</div>
-<div class="tabs"><a class="pill ghost" href="#">Board</a><a class="pill ghost" href="#digest">Morning digest</a></div></div>
+<div class="tabs">{tabs}</div></div>
 <div class="asof">source <b>{esc(cfg["source"]["type"])}</b><br>yesterday <b>{day.date()}</b><br>numbers watched <b>{n_total}</b></div></div>
 <div id="board">
 <div class="shell"><div class="summary">
