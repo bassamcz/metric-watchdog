@@ -21,11 +21,13 @@ explanation names the right segment and cause.
 | Context right, LLM: Claude Sonnet 5.5 | 21 of 27 (78%) |
 
 What the numbers say:
-- Sudden changes are caught on day one. A slow drift takes about ten days, because no single day looks wrong.
-- Finding the segment is solved by plain rules: rules and both LLMs name the right one 23 of 27 times. The LLM gain is all in the cause. Rules get it right 14 times, DeepSeek 22, Sonnet 21, mostly by telling a sudden drop from a slow drift.
+- When a sudden change is caught, it is caught on day one. A slow drift takes about ten days, because no single day looks wrong.
+- On holdout, plain rules find the segment as well as the LLMs (23 of 27 for all three). The LLM gain is in the cause: rules 14, DeepSeek 22, Sonnet 21. Eight of the rules' 13 wrong causes swap a drop and a drift.
+- Paired, incident by incident: Sonnet is right where the rules are wrong 7 times and never the reverse; DeepSeek 6 times, and once the reverse. The tune split, scored separately, points the same way (both LLMs 9 of 12, rules 6).
+- Sonnet vs DeepSeek (21 vs 19) is one run each, within noise. This does not rank the two models.
 - Do not let the LLM silence alerts. Asked "is this a real issue?", Sonnet dismissed all 16 false alarms, but also 8 of 27 real incidents (DeepSeek: 11 of 16 and 6 of 27). The LLM explains alerts well; it should not filter them.
-- Cost: 64 LLM calls per model, $0.25 on Sonnet 5.5 (about 0.4 cents an alert) and under $0.09 on DeepSeek.
-- 13 of 40 were missed, all in segments with 5 to 30 orders a day. There even a day at zero (3 missed missing loads) stays under the day threshold. That is the price of keeping false alarms to about one a fortnight; the tune grid in `results/tune-grid.txt` shows the other end of the trade.
+- Cost: 64 LLM calls per model. $0.25 on Sonnet 5.5 (about 0.4 cents an alert, at list price). DeepSeek at most $0.09, figured at an assumed upper-bound price, not its checked list price.
+- 13 of 40 were missed, all in segments with 5 to 30 orders a day. There even a day at zero (3 missed missing loads) stays under the day threshold. That is the price of keeping false alarms to two or three a month; the tune grid in `results/tune-grid.txt` shows the other end of the trade.
 
 ## How it works
 
@@ -46,6 +48,8 @@ flowchart LR
 
 Each alert day becomes one card on the triage screen (`docs/triage.html`): the date, the segment named
 by the rules and by the LLM, and in eval mode what was actually injected.
+
+<p align="center"><img src="docs/triage.png" alt="Triage screen: alert cards with the segment and cause named by the rules and by Claude Sonnet 5.5, marked right or wrong against the injected anomaly" width="100%"></p>
 
 ## Run it
 
@@ -71,4 +75,5 @@ How it was built and what was tried: [METHODOLOGY.md](METHODOLOGY.md).
 
 - One synthetic shop (Google's `thelook_ecommerce`), one year, two metrics, two dimensions.
 - Anomalies are planted, so they are cleaner than real incidents: one cause, one segment, both metrics move together.
+- The LLM prompt lists the same causes the anomalies were planted with, so it is told what to look for. A real incident can fit none of them.
 - The tune split covers January to May, when the shop had about 90 orders a day; the holdout covers June to November at 150 to 300. Detection is easier later in the year.

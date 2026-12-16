@@ -30,7 +30,9 @@ Every series (each metric in total and per segment) is compared with the 28 days
 - week check: the median of the last 7 days against the 28 days before them (catches drift)
 
 The baseline is moved forward by the total's own growth rate, measured from past days only.
-An alert day is any day where some series crosses a threshold.
+An alert day is any day where some series crosses a threshold. The growth correction was checked by
+the median z on the clean series over all months, holdout months included (no anomalies in it):
+before, totals sat at +0.9 week z (+2 by November); after, about 0.
 
 ## Scoring
 
@@ -67,6 +69,7 @@ The prompt was written once and not changed after seeing results.
 
 - DeepSeek V4 Flash runs with thinking off: with thinking on, two test calls spent 2,000 and 8,000 tokens thinking and returned no answer.
 - Claude Sonnet 5.5 runs with adaptive thinking at low effort.
+- Spend, 2026-12-16: Sonnet $0.25 at list price. DeepSeek at most $0.13 at an assumed upper-bound price, counting two discarded test calls with thinking on. Total under $0.40.
 - Every reply is cached in `results/llm_cache.json` (keyed by model and prompt) with its token usage, so the eval re-runs offline and anyone can read every answer.
 
 | Holdout, 27 caught anomalies | Segment right | Cause right | Both right | Real incidents kept | False alarm days dismissed (of 16) |
@@ -83,3 +86,4 @@ On tune (12 caught), both LLMs got 9 right against 6 for the rules. Sonnet's wro
 - Precision per alert day is reported but depends on the incident rate: here one incident per period, so clean-data alarms dominate it. False alarm days per 30 is the number to read.
 - 40 holdout anomalies is small: one anomaly is 2.5 points of recall.
 - The dataset is synthetic and grows fast, about 2.5 times in a year.
+- The prompt's cause list mirrors the four planted shapes, the same "written with the answers in view" weakness as golden-mayor's metrics. Real incidents will not all fit.

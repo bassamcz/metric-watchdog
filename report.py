@@ -31,6 +31,10 @@ def spark(values):
             f'<circle cx="{last[0]}" cy="{last[1]}" r="4" fill="var(--bad)"/></svg>')
 
 
+def esc(x):
+    return html.escape(str(x)).replace("\u2014", ",").replace("\u2013", "-")  # model text: no em or en dashes on a public page
+
+
 def mark(ok):
     return '<span class="ok">right</span>' if ok else '<span class="no">wrong</span>'
 
@@ -40,12 +44,12 @@ def card(df, day, rule, llm_ctx, truth=None, ok=None):
     col = df[df[seg_dim] == seg] if seg_dim in ("traffic_source", "country") else df
     col = col if len(col) else df  # the LLM named no segment (noise): show the total
     s = col.groupby("day")["orders"].sum().loc[:day].iloc[-28:]
-    rows = [f'<p class="ctx"><b>Rules:</b> {rule["dimension"]} = {html.escape(str(rule["segment"]))}, {rule["cause"]}'
+    rows = [f'<p class="ctx"><b>Rules:</b> {rule["dimension"]} = {esc((rule["segment"]))}, {rule["cause"]}'
             + (f' ({mark(ok["rule"])})' if ok else "") + "</p>"]
     if llm_ctx:
-        rows.append(f'<p class="ctx"><b>LLM:</b> {html.escape(str(llm_ctx.get("dimension")))} = {html.escape(str(llm_ctx.get("segment")))}, '
-                    f'{html.escape(str(llm_ctx.get("cause")))}' + (f' ({mark(ok["llm"])})' if ok else "") + "</p>"
-                    f'<p class="why">{html.escape(str(llm_ctx.get("explanation", "")))}</p>')
+        rows.append(f'<p class="ctx"><b>LLM:</b> {esc((llm_ctx.get("dimension")))} = {esc((llm_ctx.get("segment")))}, '
+                    f'{esc((llm_ctx.get("cause")))}' + (f' ({mark(ok["llm"])})' if ok else "") + "</p>"
+                    f'<p class="why">{esc((llm_ctx.get("explanation", "")))}</p>')
     truth_txt = f"Injected: {truth}" if truth else "Nothing injected: a false alarm"
     return (f'<div class="alert"><div><div class="top"><span class="day">{day.date()}</span><span class="tag">{truth_txt}</span></div>'
             f'{"".join(rows)}</div>{spark(s)}</div>')
