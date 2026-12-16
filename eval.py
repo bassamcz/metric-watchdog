@@ -19,20 +19,22 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 def run_split(df, name, sp):
     start, end = sp["score_window"]
     days = (inject.pd.Timestamp(end) - inject.pd.Timestamp(start)).days + 1
-    clean = detector.flag(detector.scored(df, start, end))
+    clean_sc = detector.scored(df, start, end)
+    clean = detector.flag(clean_sc)
     rows = []
     for inj in sp["injections"]:
         dfi = inject.apply(df, inj)
-        al = detector.flag(detector.scored(dfi, start, end))
+        sc = detector.scored(dfi, start, end)
+        al = detector.flag(sc)
         hit, first = scoring.judge(al, inj, clean)
         r = {"id": inj["id"], "cause": inj["cause"], "segment": inj["segment"], "found": first is not None,
              "tp_days": int(hit.sum()), "fp_days": int((~hit).sum())}
         if first is not None:
             truth = (inj["dimension"], inj["segment"], inj["cause"])
             r["days_to_detect"] = scoring.days_to_detect(first, inj)
-            rule = detector.rule_context(dfi, "orders", first)
-            r["rule"] = [rule["dimension"], rule["segment"], rule["cause"]]
+            rule = detector.rule_context(dfi, sc[sc.day == first], al[al.day == first])
             r["rule_ok"] = scoring.context_ok(rule, truth)
+            r["rule"] = rule
             ctx = llm.context(detector.alert_text(dfi, al[al.day == first], first))
             if ctx is not None:
                 r["llm"] = ctx
@@ -41,7 +43,8 @@ def run_split(df, name, sp):
     false_days = []
     for d in sorted(clean.day.unique()):
         ctx = llm.context(detector.alert_text(df, clean[clean.day == d], d))
-        false_days.append({"day": str(d.date()), "llm": ctx})
+        rule = detector.rule_context(df, clean_sc[clean_sc.day == d], clean[clean.day == d])
+        false_days.append({"day": str(d.date()), "rule": rule, "llm": ctx})
     return {"split": name, "days": days, "injections": rows, "clean_false_days": false_days}
 
 
@@ -65,6 +68,9 @@ def report(s):
     print(f"context, detected anomalies: segment and cause both right")
     print(f"  rules           {pct(sum(r['rule_ok']['both'] for r in found), len(found))}"
           f"   segment {sum(r['rule_ok']['segment'] for r in found)}, cause {sum(r['rule_ok']['cause'] for r in found)}")
+    rule_dis = sum(f["rule"]["real_issue"] is False for f in s["clean_false_days"])
+    rule_kept = sum(r["rule_ok"]["kept"] for r in found)
+    print(f"rules triage      keeps {pct(rule_kept, len(found))} of real incidents, dismisses {pct(rule_dis, n_false)} false alarm days")
     with_llm = [r for r in found if "llm" in r]
     if not with_llm:
         print(f"  LLM             not run ({llm.MODEL} replies not cached; LIVE=1 to call the API)")

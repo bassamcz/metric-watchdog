@@ -35,7 +35,8 @@ def scores(s, rate=1.0):
     ref7 = s.shift(7).rolling(WINDOW)  # the 28 days before the last 7
     med7, week_med = ref7.median() * rate ** 18.5, s.rolling(7).median()  # median: one huge order must not move it
     return pd.DataFrame({"z_day": (s - med) / mad, "z_week": (week_med - med7) / (ref7.apply(_mad, raw=True) * 1.2533 / np.sqrt(7)),
-                         "change_day": s / med - 1, "change_week": week_med / med7 - 1})
+                         "change_day": s / med - 1, "change_week": week_med / med7 - 1,
+                         "move_day": s - med, "move_week": week_med - med7})
 
 
 def series(df):
@@ -73,25 +74,28 @@ def breakdown(df, metric, day, dim):
     return s.iloc[-1], base, s.iloc[-10:]
 
 
-def rule_context(df, metric, day, dims=("traffic_source", "country")):
-    """Deterministic drill-down: the segment with the largest move, and a cause from simple rules."""
-    best = None
-    for dim in dims:
-        today, base, recent = breakdown(df, metric, day, dim)
-        for seg in today.index:
-            move = today[seg] - base[seg]
-            if best is None or abs(move) > abs(best[2]):
-                best = (dim, seg, move, today[seg], base[seg], recent[seg])
-    dim, seg, move, now, base, recent = best
-    if now == 0 and base > 0:
-        cause = "broken_data"
-    elif move > 0:
-        cause = "spike"
-    elif (recent.iloc[-8:-3] / base).mean() < 0.9:  # already sliding days ago: a drift, not a sudden drop
-        cause = "drift"
-    else:
-        cause = "drop"
-    return {"dimension": dim, "segment": seg, "cause": cause}
+def rule_context(df, sc_day, flagged):
+    """Deterministic drill-down, the baseline the LLM must beat. Same inputs as the LLM prompt.
+
+    sc_day: every series' scores on the alert day; flagged: the rows that crossed a threshold.
+    Segment: the flagged segment with the largest absolute move in orders (revenue if no orders series
+    fired; all segments if only a total fired). Absolute, so a tiny segment at zero cannot outrank a big
+    one, and a country drop outranks the traffic sources it shows up in.
+    Cause: zero today -> broken_data; up -> spike; only the week check fired -> drift; else drop.
+    Noise: revenue moved but the same segment's orders did not (a few big baskets, not a change)."""
+    segs = flagged[flagged.dimension != "total"]
+    pool = segs if len(segs) else sc_day[sc_day.dimension != "total"]
+    pool = pool[pool.metric == "orders"] if (pool.metric == "orders").any() else pool
+    move = pool[["move_day", "move_week"]].abs().max(axis=1)
+    top = pool.loc[move.idxmax()]
+    dim, seg, metric, day = top.dimension, top.segment, top.metric, top.day
+    if not ((segs.dimension == dim) & (segs.segment == seg) & (segs.metric == "orders")).any() and len(segs):
+        return {"dimension": dim, "segment": seg, "cause": "noise", "real_issue": False}
+    today = df[(df.day == day) & (df[dim] == seg)]["orders"].sum()
+    day_fired = abs(top.z_day) > Z_DAY
+    change = top.change_day if day_fired else top.change_week
+    cause = "broken_data" if today == 0 else "spike" if change > 0 else "drop" if day_fired else "drift"
+    return {"dimension": dim, "segment": seg, "cause": cause, "real_issue": True}
 
 
 def alert_text(df, flagged, day):

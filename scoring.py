@@ -28,4 +28,4 @@ def context_ok(ctx, truth):
     dim, seg, cause = truth
     s = ctx.get("dimension") == dim and str(ctx.get("segment", "")).lower() == seg.lower()
     c = ctx.get("cause") == cause
-    return {"segment": s, "cause": c, "both": s and c}
+    return {"segment": s, "cause": c, "both": s and c, "kept": ctx.get("real_issue") is not False}

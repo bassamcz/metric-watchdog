@@ -11,112 +11,85 @@
      "segment": "Search",
      "found": true,
      "tp_days": 6,
-     "fp_days": 38,
+     "fp_days": 7,
      "days_to_detect": 2,
-     "rule": [
-      "traffic_source",
-      "Search",
-      "drop"
-     ],
      "rule_ok": {
       "segment": true,
-      "cause": true,
-      "both": true
+      "cause": false,
+      "both": false,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Search",
+      "cause": "drift",
+      "real_issue": true
      }
     },
     {
      "id": "tune-01",
      "cause": "drop",
      "segment": "Organic",
-     "found": true,
-     "tp_days": 2,
-     "fp_days": 38,
-     "days_to_detect": 0,
-     "rule": [
-      "traffic_source",
-      "Search",
-      "drop"
-     ],
-     "rule_ok": {
-      "segment": false,
-      "cause": true,
-      "both": false
-     }
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 8
     },
     {
      "id": "tune-02",
      "cause": "drop",
      "segment": "Brasil",
-     "found": true,
-     "tp_days": 1,
-     "fp_days": 41,
-     "days_to_detect": 4,
-     "rule": [
-      "country",
-      "United States",
-      "spike"
-     ],
-     "rule_ok": {
-      "segment": false,
-      "cause": false,
-      "both": false
-     }
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 9
     },
     {
      "id": "tune-03",
      "cause": "drop",
      "segment": "Search",
      "found": true,
-     "tp_days": 12,
-     "fp_days": 33,
-     "days_to_detect": 1,
-     "rule": [
-      "traffic_source",
-      "Search",
-      "drop"
-     ],
+     "tp_days": 8,
+     "fp_days": 10,
+     "days_to_detect": 2,
      "rule_ok": {
-      "segment": true,
-      "cause": true,
-      "both": true
+      "segment": false,
+      "cause": false,
+      "both": false,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "country",
+      "segment": "Other",
+      "cause": "drift",
+      "real_issue": true
      }
     },
     {
      "id": "tune-04",
      "cause": "drop",
      "segment": "United States",
-     "found": true,
-     "tp_days": 7,
-     "fp_days": 37,
-     "days_to_detect": 1,
-     "rule": [
-      "country",
-      "United States",
-      "drop"
-     ],
-     "rule_ok": {
-      "segment": true,
-      "cause": true,
-      "both": true
-     }
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 10
     },
     {
      "id": "tune-05",
      "cause": "drop",
      "segment": "Organic",
      "found": true,
-     "tp_days": 13,
-     "fp_days": 35,
-     "days_to_detect": 0,
-     "rule": [
-      "traffic_source",
-      "Organic",
-      "drop"
-     ],
+     "tp_days": 6,
+     "fp_days": 10,
+     "days_to_detect": 2,
      "rule_ok": {
-      "segment": true,
-      "cause": true,
-      "both": true
+      "segment": false,
+      "cause": false,
+      "both": false,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "country",
+      "segment": "South Korea",
+      "cause": "drift",
+      "real_issue": true
      }
     },
     {
@@ -125,17 +98,19 @@
      "segment": "Facebook",
      "found": true,
      "tp_days": 1,
-     "fp_days": 41,
+     "fp_days": 9,
      "days_to_detect": 0,
-     "rule": [
-      "traffic_source",
-      "Facebook",
-      "spike"
-     ],
      "rule_ok": {
       "segment": true,
       "cause": true,
-      "both": true
+      "both": true,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Facebook",
+      "cause": "spike",
+      "real_issue": true
      }
     },
     {
@@ -144,17 +119,19 @@
      "segment": "Brasil",
      "found": true,
      "tp_days": 1,
-     "fp_days": 42,
+     "fp_days": 9,
      "days_to_detect": 0,
-     "rule": [
-      "traffic_source",
-      "Search",
-      "spike"
-     ],
      "rule_ok": {
-      "segment": false,
-      "cause": true,
-      "both": false
+      "segment": true,
+      "cause": false,
+      "both": false,
+      "kept": false
+     },
+     "rule": {
+      "dimension": "country",
+      "segment": "Brasil",
+      "cause": "noise",
+      "real_issue": false
      }
     },
     {
@@ -163,56 +140,36 @@
      "segment": "United States",
      "found": true,
      "tp_days": 1,
-     "fp_days": 42,
+     "fp_days": 10,
      "days_to_detect": 0,
-     "rule": [
-      "country",
-      "United States",
-      "spike"
-     ],
      "rule_ok": {
       "segment": true,
       "cause": true,
-      "both": true
+      "both": true,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "country",
+      "segment": "United States",
+      "cause": "spike",
+      "real_issue": true
      }
     },
     {
      "id": "tune-09",
      "cause": "spike",
      "segment": "Email",
-     "found": true,
-     "tp_days": 1,
-     "fp_days": 41,
-     "days_to_detect": 1,
-     "rule": [
-      "traffic_source",
-      "Search",
-      "spike"
-     ],
-     "rule_ok": {
-      "segment": false,
-      "cause": true,
-      "both": false
-     }
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 9
     },
     {
      "id": "tune-10",
      "cause": "spike",
      "segment": "United Kingdom",
-     "found": true,
-     "tp_days": 1,
-     "fp_days": 40,
-     "days_to_detect": 0,
-     "rule": [
-      "country",
-      "United Kingdom",
-      "spike"
-     ],
-     "rule_ok": {
-      "segment": true,
-      "cause": true,
-      "both": true
-     }
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 9
     },
     {
      "id": "tune-11",
@@ -220,131 +177,80 @@
      "segment": "Organic",
      "found": true,
      "tp_days": 1,
-     "fp_days": 40,
+     "fp_days": 9,
      "days_to_detect": 0,
-     "rule": [
-      "traffic_source",
-      "Organic",
-      "spike"
-     ],
      "rule_ok": {
       "segment": true,
       "cause": true,
-      "both": true
+      "both": true,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Organic",
+      "cause": "spike",
+      "real_issue": true
      }
     },
     {
      "id": "tune-12",
      "cause": "drift",
      "segment": "Brasil",
-     "found": true,
-     "tp_days": 8,
-     "fp_days": 34,
-     "days_to_detect": 7,
-     "rule": [
-      "country",
-      "Brasil",
-      "drop"
-     ],
-     "rule_ok": {
-      "segment": true,
-      "cause": false,
-      "both": false
-     }
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 9
     },
     {
      "id": "tune-13",
      "cause": "drift",
      "segment": "Brasil",
-     "found": true,
-     "tp_days": 10,
-     "fp_days": 33,
-     "days_to_detect": 3,
-     "rule": [
-      "country",
-      "United States",
-      "drop"
-     ],
-     "rule_ok": {
-      "segment": false,
-      "cause": false,
-      "both": false
-     }
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 9
     },
     {
      "id": "tune-14",
      "cause": "drift",
      "segment": "United States",
-     "found": true,
-     "tp_days": 7,
-     "fp_days": 36,
-     "days_to_detect": 0,
-     "rule": [
-      "country",
-      "China",
-      "drop"
-     ],
-     "rule_ok": {
-      "segment": false,
-      "cause": false,
-      "both": false
-     }
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 9
     },
     {
      "id": "tune-15",
      "cause": "drift",
      "segment": "United States",
-     "found": true,
-     "tp_days": 9,
-     "fp_days": 31,
-     "days_to_detect": 3,
-     "rule": [
-      "traffic_source",
-      "Search",
-      "drop"
-     ],
-     "rule_ok": {
-      "segment": false,
-      "cause": false,
-      "both": false
-     }
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 9
     },
     {
      "id": "tune-16",
      "cause": "drift",
      "segment": "Search",
-     "found": true,
-     "tp_days": 11,
-     "fp_days": 44,
-     "days_to_detect": 1,
-     "rule": [
-      "country",
-      "China",
-      "spike"
-     ],
-     "rule_ok": {
-      "segment": false,
-      "cause": false,
-      "both": false
-     }
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 16
     },
     {
      "id": "tune-17",
      "cause": "drift",
      "segment": "Search",
      "found": true,
-     "tp_days": 20,
-     "fp_days": 32,
-     "days_to_detect": 1,
-     "rule": [
-      "traffic_source",
-      "Organic",
-      "drop"
-     ],
+     "tp_days": 5,
+     "fp_days": 16,
+     "days_to_detect": 9,
      "rule_ok": {
       "segment": false,
-      "cause": false,
-      "both": false
+      "cause": true,
+      "both": false,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "country",
+      "segment": "China",
+      "cause": "drift",
+      "real_issue": true
      }
     },
     {
@@ -353,17 +259,19 @@
      "segment": "Search",
      "found": true,
      "tp_days": 1,
-     "fp_days": 37,
+     "fp_days": 9,
      "days_to_detect": 0,
-     "rule": [
-      "traffic_source",
-      "Search",
-      "broken_data"
-     ],
      "rule_ok": {
       "segment": true,
       "cause": true,
-      "both": true
+      "both": true,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Search",
+      "cause": "broken_data",
+      "real_issue": true
      }
     },
     {
@@ -372,7 +280,7 @@
      "segment": "Brasil",
      "found": false,
      "tp_days": 0,
-     "fp_days": 42
+     "fp_days": 10
     },
     {
      "id": "tune-20",
@@ -380,17 +288,19 @@
      "segment": "United States",
      "found": true,
      "tp_days": 1,
-     "fp_days": 42,
+     "fp_days": 9,
      "days_to_detect": 0,
-     "rule": [
-      "country",
-      "United States",
-      "broken_data"
-     ],
      "rule_ok": {
       "segment": true,
       "cause": true,
-      "both": true
+      "both": true,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "country",
+      "segment": "United States",
+      "cause": "broken_data",
+      "real_issue": true
      }
     },
     {
@@ -398,18 +308,20 @@
      "cause": "broken_data",
      "segment": "China",
      "found": true,
-     "tp_days": 3,
-     "fp_days": 37,
-     "days_to_detect": 0,
-     "rule": [
-      "country",
-      "China",
-      "broken_data"
-     ],
+     "tp_days": 2,
+     "fp_days": 7,
+     "days_to_detect": 1,
      "rule_ok": {
       "segment": true,
       "cause": true,
-      "both": true
+      "both": true,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "country",
+      "segment": "China",
+      "cause": "broken_data",
+      "real_issue": true
      }
     },
     {
@@ -418,206 +330,119 @@
      "segment": "Brasil",
      "found": true,
      "tp_days": 1,
-     "fp_days": 42,
+     "fp_days": 9,
      "days_to_detect": 2,
-     "rule": [
-      "traffic_source",
-      "Search",
-      "drop"
-     ],
      "rule_ok": {
       "segment": false,
       "cause": false,
-      "both": false
+      "both": false,
+      "kept": true
+     },
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Organic",
+      "cause": "drift",
+      "real_issue": true
      }
     },
     {
      "id": "tune-23",
      "cause": "broken_data",
      "segment": "Brasil",
-     "found": true,
-     "tp_days": 2,
-     "fp_days": 40,
-     "days_to_detect": 0,
-     "rule": [
-      "country",
-      "Brasil",
-      "broken_data"
-     ],
-     "rule_ok": {
-      "segment": true,
-      "cause": true,
-      "both": true
-     }
+     "found": false,
+     "tp_days": 0,
+     "fp_days": 9
     }
    ],
    "clean_false_days": [
     {
-     "day": "2026-01-19",
-     "llm": null
-    },
-    {
-     "day": "2026-01-23",
-     "llm": null
-    },
-    {
-     "day": "2026-01-31",
-     "llm": null
-    },
-    {
-     "day": "2026-02-02",
-     "llm": null
-    },
-    {
-     "day": "2026-02-03",
-     "llm": null
-    },
-    {
-     "day": "2026-02-04",
-     "llm": null
-    },
-    {
-     "day": "2026-02-05",
-     "llm": null
-    },
-    {
      "day": "2026-02-06",
-     "llm": null
-    },
-    {
-     "day": "2026-02-07",
-     "llm": null
-    },
-    {
-     "day": "2026-02-10",
-     "llm": null
-    },
-    {
-     "day": "2026-02-12",
+     "rule": {
+      "dimension": "country",
+      "segment": "South Korea",
+      "cause": "noise",
+      "real_issue": false
+     },
      "llm": null
     },
     {
      "day": "2026-02-13",
-     "llm": null
-    },
-    {
-     "day": "2026-02-14",
-     "llm": null
-    },
-    {
-     "day": "2026-02-15",
-     "llm": null
-    },
-    {
-     "day": "2026-02-16",
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Search",
+      "cause": "spike",
+      "real_issue": true
+     },
      "llm": null
     },
     {
      "day": "2026-02-22",
+     "rule": {
+      "dimension": "country",
+      "segment": "United Kingdom",
+      "cause": "spike",
+      "real_issue": true
+     },
      "llm": null
     },
     {
      "day": "2026-02-25",
-     "llm": null
-    },
-    {
-     "day": "2026-02-28",
-     "llm": null
-    },
-    {
-     "day": "2026-03-02",
-     "llm": null
-    },
-    {
-     "day": "2026-03-12",
-     "llm": null
-    },
-    {
-     "day": "2026-03-14",
-     "llm": null
-    },
-    {
-     "day": "2026-03-15",
-     "llm": null
-    },
-    {
-     "day": "2026-03-16",
-     "llm": null
-    },
-    {
-     "day": "2026-03-19",
+     "rule": {
+      "dimension": "country",
+      "segment": "United Kingdom",
+      "cause": "noise",
+      "real_issue": false
+     },
      "llm": null
     },
     {
      "day": "2026-03-20",
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Facebook",
+      "cause": "spike",
+      "real_issue": true
+     },
      "llm": null
     },
     {
      "day": "2026-03-21",
-     "llm": null
-    },
-    {
-     "day": "2026-03-23",
-     "llm": null
-    },
-    {
-     "day": "2026-03-29",
-     "llm": null
-    },
-    {
-     "day": "2026-04-01",
-     "llm": null
-    },
-    {
-     "day": "2026-04-02",
-     "llm": null
-    },
-    {
-     "day": "2026-04-03",
-     "llm": null
-    },
-    {
-     "day": "2026-04-04",
-     "llm": null
-    },
-    {
-     "day": "2026-04-11",
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Facebook",
+      "cause": "spike",
+      "real_issue": true
+     },
      "llm": null
     },
     {
      "day": "2026-04-12",
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Facebook",
+      "cause": "spike",
+      "real_issue": true
+     },
      "llm": null
     },
     {
      "day": "2026-04-13",
-     "llm": null
-    },
-    {
-     "day": "2026-04-15",
-     "llm": null
-    },
-    {
-     "day": "2026-04-20",
-     "llm": null
-    },
-    {
-     "day": "2026-05-01",
-     "llm": null
-    },
-    {
-     "day": "2026-05-02",
-     "llm": null
-    },
-    {
-     "day": "2026-05-06",
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Facebook",
+      "cause": "spike",
+      "real_issue": true
+     },
      "llm": null
     },
     {
      "day": "2026-05-16",
-     "llm": null
-    },
-    {
-     "day": "2026-05-22",
+     "rule": {
+      "dimension": "traffic_source",
+      "segment": "Display",
+      "cause": "noise",
+      "real_issue": false
+     },
      "llm": null
     }
    ]
