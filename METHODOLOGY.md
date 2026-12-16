@@ -32,7 +32,8 @@ Every series (each metric in total and per segment) is compared with the 28 days
 The baseline is moved forward by the total's own growth rate, measured from past days only.
 An alert day is any day where some series crosses a threshold. The growth correction was checked by
 the median z on the clean series over all months, holdout months included (no anomalies in it):
-before, totals sat at +0.9 week z (+2 by November); after, about 0.
+before, totals sat at +0.9 week z (+2 by November); after, about 0. That is a look at the holdout
+months during development, on clean data only; it fixed a bias, it did not pick a threshold.
 
 ## Scoring
 
@@ -51,6 +52,10 @@ before, totals sat at +0.9 week z (+2 by November); after, about 0.
 | + catch must be new vs clean data | 5, 4 | 18 | 9.2 | 5 earlier "catches" were chance alarms inside the window |
 | + baseline moved forward by growth | 5, 4 | 18 | 8.8 | A growing shop had read as a constant small spike |
 | Picked by the rule below | 6, 5 | 12 | 2.0 | Trades recall for about one false card every two weeks |
+
+Only the last row is reproducible from git: the rows above it come from intermediate code that was
+changed in place and not committed. The rule and its output were committed together, so "written
+before it ran" rests on this account, not on git.
 
 Selection rule, written in `tune.py` before it ran: the highest tune recall with at most 4 false alarm
 days per 30 clean days, ties to fewer false alarms. Picked: day check 6, week check 5. The full grid
@@ -78,8 +83,8 @@ The prompt was written once and not changed after seeing results.
 | DeepSeek V4 Flash | 23 | 22 | 19 | 21 | 11 |
 | Claude Sonnet 5.5 | 23 | 21 | 21 | 19 | 16 |
 
-On tune (12 caught), both LLMs got 9 right against 6 for the rules. Sonnet's wrong causes are mostly
-"noise" for a real incident (4 of 6); DeepSeek's mostly swap drop and drift (4 of 5).
+On tune (12 caught), both LLMs got 9 right against 6 for the rules. On holdout, Sonnet's wrong causes
+are mostly "noise" for a real incident (4 of 6); DeepSeek's mostly swap drop and drift (4 of 5).
 
 ## Limits of the method
 
