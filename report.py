@@ -68,22 +68,22 @@ def results_svg(summaries):
         if o:
             ctx.append((f"LLM, {NAMES.get(other['model'], other['model'])}", sum(r["llm_ok"]["both"] for r in o) / len(o)))
     out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="-apple-system,system-ui,sans-serif" font-size="13">',
-           '<rect width="720" height="300" fill="#f6f4ee"/>',
-           '<text x="20" y="28" font-size="15" font-weight="600" fill="#1f2733">Detected, by kind of anomaly (holdout)</text>',
-           '<text x="380" y="28" font-size="15" font-weight="600" fill="#1f2733">Context right: segment and cause</text>']
+           '<rect width="720" height="300" rx="18" fill="#FFFFFF" stroke="rgba(20,33,22,.10)"/>',
+           '<text x="20" y="28" font-size="15" font-weight="600" fill="#15201A">Detected, by kind of anomaly (holdout)</text>',
+           '<text x="380" y="28" font-size="15" font-weight="600" fill="#15201A">Context right: segment and cause</text>']
     bars.sort(key=lambda b: -b[1])  # biggest on top
     ctx.sort(key=lambda b: -b[1])
     for i, (name, v) in enumerate(bars):
         y = 50 + i * 52
-        out += [f'<text x="20" y="{y + 16}" fill="#1f2733">{name.replace("_", " ")}</text>',
-                f'<rect x="120" y="{y}" width="200" height="24" fill="#e3e0d6"/><rect x="120" y="{y}" width="{200 * v:.0f}" height="24" fill="#1f3a5f"/>',
-                f'<text x="{126 + 200 * v:.0f}" y="{y + 17}" fill="#1f2733">{100 * v:.0f}%</text>']
+        out += [f'<text x="20" y="{y + 16}" fill="#15201A">{name.replace("_", " ")}</text>',
+                f'<rect x="120" y="{y}" width="200" height="24" fill="#E9F5DD"/><rect x="120" y="{y}" width="{200 * v:.0f}" height="24" fill="#5DB021"/>',
+                f'<text x="{126 + 200 * v:.0f}" y="{y + 17}" fill="#15201A">{100 * v:.0f}%</text>']
     for i, (name, v) in enumerate(ctx):
         y = 50 + i * 52
-        out += [f'<text x="380" y="{y + 16}" fill="#1f2733">{html.escape(name)}</text>',
-                f'<rect x="380" y="{y + 22}" width="300" height="24" fill="#e3e0d6"/><rect x="380" y="{y + 22}" width="{300 * v:.0f}" height="24" fill="{"#7d8797" if name.startswith("rules") else "#d4a017"}"/>',
-                f'<text x="{386 + 300 * v:.0f}" y="{y + 39}" fill="#1f2733">{100 * v:.0f}%</text>']
-    out.append(f'<text x="20" y="290" fill="#6b7585">{len(rows)} injected anomalies, {len(found)} detected; context scored on the detected ones by exact match.</text></svg>')
+        out += [f'<text x="380" y="{y + 16}" fill="#15201A">{html.escape(name)}</text>',
+                f'<rect x="380" y="{y + 22}" width="300" height="24" fill="#E9F5DD"/><rect x="380" y="{y + 22}" width="{300 * v:.0f}" height="24" fill="{"#9AA39A" if name.startswith("rules") else "#3C7712"}"/>',
+                f'<text x="{386 + 300 * v:.0f}" y="{y + 39}" fill="#15201A">{100 * v:.0f}%</text>']
+    out.append(f'<text x="20" y="290" fill="#717C70">{len(rows)} injected anomalies, {len(found)} detected; context scored on the detected ones by exact match.</text></svg>')
     open(os.path.join(HERE, "docs", "results.svg"), "w").write("\n".join(out))
 
 

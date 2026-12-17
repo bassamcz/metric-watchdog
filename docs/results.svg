@@ -1,26 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="-apple-system,system-ui,sans-serif" font-size="13">
-<rect width="720" height="300" fill="#f6f4ee"/>
-<text x="20" y="28" font-size="15" font-weight="600" fill="#1f2733">Detected, by kind of anomaly (holdout)</text>
-<text x="380" y="28" font-size="15" font-weight="600" fill="#1f2733">Context right: segment and cause</text>
-<text x="20" y="66" fill="#1f2733">drop</text>
-<rect x="120" y="50" width="200" height="24" fill="#e3e0d6"/><rect x="120" y="50" width="160" height="24" fill="#1f3a5f"/>
-<text x="286" y="67" fill="#1f2733">80%</text>
-<text x="20" y="118" fill="#1f2733">drift</text>
-<rect x="120" y="102" width="200" height="24" fill="#e3e0d6"/><rect x="120" y="102" width="140" height="24" fill="#1f3a5f"/>
-<text x="266" y="119" fill="#1f2733">70%</text>
-<text x="20" y="170" fill="#1f2733">broken data</text>
-<rect x="120" y="154" width="200" height="24" fill="#e3e0d6"/><rect x="120" y="154" width="140" height="24" fill="#1f3a5f"/>
-<text x="266" y="171" fill="#1f2733">70%</text>
-<text x="20" y="222" fill="#1f2733">spike</text>
-<rect x="120" y="206" width="200" height="24" fill="#e3e0d6"/><rect x="120" y="206" width="100" height="24" fill="#1f3a5f"/>
-<text x="226" y="223" fill="#1f2733">50%</text>
-<text x="380" y="66" fill="#1f2733">LLM, Claude Sonnet 5.5</text>
-<rect x="380" y="72" width="300" height="24" fill="#e3e0d6"/><rect x="380" y="72" width="233" height="24" fill="#d4a017"/>
-<text x="619" y="89" fill="#1f2733">78%</text>
-<text x="380" y="118" fill="#1f2733">LLM, DeepSeek V4 Flash</text>
-<rect x="380" y="124" width="300" height="24" fill="#e3e0d6"/><rect x="380" y="124" width="211" height="24" fill="#d4a017"/>
-<text x="597" y="141" fill="#1f2733">70%</text>
-<text x="380" y="170" fill="#1f2733">rules (no LLM)</text>
-<rect x="380" y="176" width="300" height="24" fill="#e3e0d6"/><rect x="380" y="176" width="156" height="24" fill="#7d8797"/>
-<text x="542" y="193" fill="#1f2733">52%</text>
-<text x="20" y="290" fill="#6b7585">40 injected anomalies, 27 detected; context scored on the detected ones by exact match.</text></svg>
+<rect width="720" height="300" rx="18" fill="#FFFFFF" stroke="rgba(20,33,22,.10)"/>
+<text x="20" y="28" font-size="15" font-weight="600" fill="#15201A">Detected, by kind of anomaly (holdout)</text>
+<text x="380" y="28" font-size="15" font-weight="600" fill="#15201A">Context right: segment and cause</text>
+<text x="20" y="66" fill="#15201A">drop</text>
+<rect x="120" y="50" width="200" height="24" fill="#E9F5DD"/><rect x="120" y="50" width="160" height="24" fill="#5DB021"/>
+<text x="286" y="67" fill="#15201A">80%</text>
+<text x="20" y="118" fill="#15201A">drift</text>
+<rect x="120" y="102" width="200" height="24" fill="#E9F5DD"/><rect x="120" y="102" width="140" height="24" fill="#5DB021"/>
+<text x="266" y="119" fill="#15201A">70%</text>
+<text x="20" y="170" fill="#15201A">broken data</text>
+<rect x="120" y="154" width="200" height="24" fill="#E9F5DD"/><rect x="120" y="154" width="140" height="24" fill="#5DB021"/>
+<text x="266" y="171" fill="#15201A">70%</text>
+<text x="20" y="222" fill="#15201A">spike</text>
+<rect x="120" y="206" width="200" height="24" fill="#E9F5DD"/><rect x="120" y="206" width="100" height="24" fill="#5DB021"/>
+<text x="226" y="223" fill="#15201A">50%</text>
+<text x="380" y="66" fill="#15201A">LLM, Claude Sonnet 5.5</text>
+<rect x="380" y="72" width="300" height="24" fill="#E9F5DD"/><rect x="380" y="72" width="233" height="24" fill="#3C7712"/>
+<text x="619" y="89" fill="#15201A">78%</text>
+<text x="380" y="118" fill="#15201A">LLM, DeepSeek V4 Flash</text>
+<rect x="380" y="124" width="300" height="24" fill="#E9F5DD"/><rect x="380" y="124" width="211" height="24" fill="#3C7712"/>
+<text x="597" y="141" fill="#15201A">70%</text>
+<text x="380" y="170" fill="#15201A">rules (no LLM)</text>
+<rect x="380" y="176" width="300" height="24" fill="#E9F5DD"/><rect x="380" y="176" width="156" height="24" fill="#9AA39A"/>
+<text x="542" y="193" fill="#15201A">52%</text>
+<text x="20" y="290" fill="#717C70">40 injected anomalies, 27 detected; context scored on the detected ones by exact match.</text></svg>
