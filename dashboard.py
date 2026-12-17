@@ -179,19 +179,34 @@ def send(cfg, text):
 
 # ---------- the page ----------
 
-def spark(s, usual, spread, status):
-    v, lo, hi = list(s), list(usual - detector.Z_DAY * spread), list(usual + detector.Z_DAY * spread)
-    top = max(max(v), max(x for x in hi if pd.notna(x)))
-    bot = max(0.0, min(min(v), min(x for x in lo if pd.notna(x))))
-    y = lambda x: 40 - 36 * (x - bot) / ((top - bot) or 1)
-    xs = [200 * i / (len(v) - 1) for i in range(len(v))]
-    band = [(x, y(min(top, a)), y(max(bot, b))) for x, a, b in zip(xs, hi, lo) if pd.notna(a)]
-    poly = " ".join(f"{x:.1f},{a:.1f}" for x, a, _ in band) + " " + " ".join(f"{x:.1f},{b:.1f}" for x, _, b in reversed(band))
-    line = " ".join(f"{'M' if i == 0 else 'L'}{x:.1f} {y(a):.1f}" for i, (x, a) in enumerate(zip(xs, v)))
+def spark(s, usual, spread, status, unit, weeks=8):
+    """The metric's last 8 weeks inside its normal band, with axis, dates, the usual line and the last 7 days shaded."""
+    s, usual, spread = s.tail(7 * weeks), usual.tail(7 * weeks), spread.tail(7 * weeks)
+    v, mid = list(s), list(usual)
+    lo, hi = [max(0, u - detector.Z_DAY * d) for u, d in zip(usual, spread)], [u + detector.Z_DAY * d for u, d in zip(usual, spread)]
+    W, H, L, R, T, B = 560, 182, 52, 14, 26, 24
+    top = max(v + [x for x in hi if pd.notna(x)]) * 1.05
+    x = lambda i: L + (W - L - R) * i / (len(v) - 1)
+    y = lambda val: T + (H - T - B) * (1 - val / (top or 1))
     col = {"ok": "#5DB021", "watch": "#E2A017", "alert": "#E3622A"}[status]
-    return (f'<svg class="spark" viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true">'
-            f'<polygon points="{poly}" fill="#E9F5DD"/><path d="{line}" fill="none" stroke="{col}" stroke-width="2" '
-            f'stroke-linecap="round" stroke-linejoin="round"/><circle cx="200" cy="{y(v[-1]):.1f}" r="2.6" fill="{col}"/></svg>')
+    idx = [i for i in range(len(v)) if pd.notna(hi[i])]
+    band = " ".join(f"{x(i):.1f},{y(min(top, hi[i])):.1f}" for i in idx) + " " + " ".join(f"{x(i):.1f},{y(lo[i]):.1f}" for i in reversed(idx))
+    line = " ".join(f"{'M' if i == 0 else 'L'}{x(i):.1f} {y(a):.1f}" for i, a in enumerate(v))
+    usual_line = " ".join(f"{'M' if k == 0 else 'L'}{x(i):.1f} {y(mid[i]):.1f}" for k, i in enumerate(idx))
+    grid = "".join(f'<line x1="{L}" y1="{y(g):.1f}" x2="{W - R}" y2="{y(g):.1f}" stroke="rgba(20,33,22,.07)"/>'
+                   f'<text x="{L - 8}" y="{y(g) + 4:.1f}" text-anchor="end">{fmt(g, unit)}</text>' for g in (0, top / 2, top * .95))
+    d = lambda i: s.index[i].strftime("%b %-d")
+    dates = (f'<text x="{x(0):.1f}" y="{H - 6}">{d(0)}</text><text x="{x(len(v) // 2):.1f}" y="{H - 6}" text-anchor="middle">{d(len(v) // 2)}</text>'
+             f'<text x="{x(len(v) - 1):.1f}" y="{H - 6}" text-anchor="end">{d(len(v) - 1)}</text>')
+    wk = x(len(v) - 7)
+    return (f'<svg class="spark" viewBox="0 0 {W} {H}" role="img" aria-label="Last {weeks} weeks against the normal band">'
+            f'{grid}<polygon points="{band}" fill="#E9F5DD"/>'
+            f'<rect x="{wk:.1f}" y="{T}" width="{x(len(v) - 1) - wk:.1f}" height="{H - T - B}" fill="#FCECDF" opacity=".55"/>'
+            f'<text x="{(wk + x(len(v) - 1)) / 2:.1f}" y="{T - 8}" text-anchor="middle" fill="#B4481C">last 7 days</text><text x="{x(idx[0]) + 4:.1f}" y="{y(min(top, hi[idx[0]])) - 5:.1f}" fill="#3C7712">normal band</text>'
+            f'<path d="{usual_line}" fill="none" stroke="#3C7712" stroke-dasharray="4 4" opacity=".55"/>'
+            f'<text x="{x(1):.1f}" y="{y(min(lo[idx[0]:idx[0] + 6])) + 14:.1f}" fill="#3C7712">usual {fmt(mid[-1], unit)}, dashed</text>'
+            f'<path d="{line}" fill="none" stroke="{col}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<circle cx="{x(len(v) - 1):.1f}" cy="{y(v[-1]):.1f}" r="4.5" fill="{col}" stroke="#fff" stroke-width="2"/>{dates}</svg>')
 
 
 def chip(status, word=None):
@@ -213,7 +228,7 @@ def tiles(cfg, sc, flagged, day):
 <div class="tmeta">{esc(m["definition"])} &middot; owner <b>{esc(m["owner"]["name"])}</b></div></div>{chip(status)}</div>
 <div class="tval">{fmt(r.value, m["unit"])}<span class="u">yesterday</span></div>
 <div class="tvs"><span class="chg {cls}">{pct(r.change_day)}</span> vs usual {fmt(r.usual, m["unit"])}</div>
-{spark(t.value, t.usual, t.spread, status)}
+{spark(t.value.loc[:day], t.usual.loc[:day], t.spread.loc[:day], status, m["unit"])}
 <div class="tfoot"><span class="hchip"><span class="d"></span>normal band {fmt(lo, m["unit"])} to {fmt(hi, m["unit"])}</span>
 <span class="hchip"><span class="d{' warn' if len(today) else ''}"></span>{len(today)} flagged</span></div></div>''')
     return "\n".join(out)
@@ -276,9 +291,9 @@ def alert_panels(alerts):
 <div class="sec-h"><span class="t">What happened</span><span class="ln"></span></div>{summary}
 <div class="tablewrap"><table><thead><tr><th>Number</th><th>yesterday</th><th>usual</th><th>day</th><th>last 7 days</th></tr></thead><tbody>{rows}</tbody></table></div>
 <div class="sec-h"><span class="t">Copy for your AI</span><span class="ln"></span></div>
-<p class="cs">The issue, the numbers and where to look, ready to paste into your own AI to find the fix.</p>
-<pre class="box" id="prompt-{a["id"]}">{esc(a["prompt"])}</pre>
-<button class="pill" type="button" data-copy="prompt-{a["id"]}">Copy for your AI</button>
+<div class="copyrow"><button class="pill" type="button" data-copy="prompt-{a["id"]}">Copy for your AI</button>
+<span class="cs">The issue, the numbers and where to look, ready to paste into your own AI.</span></div>
+<details class="peek"><summary>See what gets copied</summary><pre class="box" id="prompt-{a["id"]}">{esc(a["prompt"])}</pre></details>
 <div class="sec-h"><span class="t">Message for the team chat</span><span class="ln"></span></div>
 <pre class="box chat" id="chat-{a["id"]}">{esc(a["chat"])}</pre>
 <button class="pill ghost" type="button" data-copy="chat-{a["id"]}">Copy message</button>
@@ -304,7 +319,9 @@ td{padding:7px 7px;border-bottom:1px solid var(--line2);white-space:nowrap}.mute
   cursor:pointer;text-decoration:none;margin-bottom:14px;transition:transform .4s var(--ease)}.pill:hover{transform:translateY(-2px)}
 .pill:focus-visible{outline:2px solid var(--green);outline-offset:3px}.pill.ghost{background:var(--green-wash);color:var(--green-ink)}
 .digest{font-size:15px;line-height:1.75;white-space:pre-wrap;margin:0}.tabs{display:flex;gap:8px;margin-top:18px}
-.demo{display:inline-block;margin-left:8px;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--amber-ink);background:var(--amber-wash);border-radius:100px;padding:5px 12px}
+.spark{height:auto;margin:16px 0 8px}.spark text{font:11px var(--mono);fill:#717C70;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}.arow .tfoot{border-top:0;padding-top:4px}.bdgrid{align-items:flex-start}
+.copyrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.copyrow .pill{margin:0}.copyrow .cs{margin:0}
+.peek{margin:12px 0 14px}.peek summary{cursor:pointer;font-size:12.5px;color:var(--green-ink);font-weight:600}.peek .box{margin-top:10px}
 .arow:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 footer{margin-top:44px;color:var(--soft2);font-size:12.5px;max-width:80ch}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.rise{opacity:1!important;transform:none!important}}
@@ -320,7 +337,7 @@ window.addEventListener('hashchange',show);show();
 document.querySelectorAll('[data-alert]').forEach(t=>{const go=()=>location.hash='alert='+t.dataset.alert;
   t.addEventListener('click',go);t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});});
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
-  const text=document.getElementById(b.dataset.copy).innerText;
+  const text=document.getElementById(b.dataset.copy).textContent;
   try{await navigator.clipboard.writeText(text);}catch(e){const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();}
   const was=b.textContent;b.textContent='Copied';setTimeout(()=>b.textContent=was,1500);}));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target,all=document.querySelectorAll('.rise');
@@ -346,11 +363,10 @@ def page(cfg, sc, flagged, alerts, day, demo, tabs=TABS):
     n_total = len(sc[sc.day == day])
     n_flag = len(today)
     worst = headline(today) if n_flag else "Nothing outside its band"
-    demo_tag = f'<span class="demo">Demo: planted anomaly {esc(demo)} from the test set</span>' if demo else ""
     dg = digest(cfg, sc, day)
     ok_w = 100 * (n_total - n_flag) / n_total
     return f'''{head_html()}
-<div class="head"><div><span class="eyebrow">Metric Watchdog</span>{demo_tag}<h1>Morning of {(day + pd.Timedelta(days=1)).date()}</h1>
+<div class="head"><div><span class="eyebrow">Metric Watchdog</span><h1>Morning of {(day + pd.Timedelta(days=1)).date()}</h1>
 <div class="sub">Yesterday ({day.date()}) against each number's normal band. Red means outside the band yesterday, or off over the last 7 days; the rest stays quiet.</div>
 <div class="tabs">{tabs}</div></div>
 <div class="asof">source <b>{esc(cfg["source"]["type"])}</b><br>yesterday <b>{day.date()}</b><br>numbers watched <b>{n_total}</b></div></div>
@@ -367,7 +383,7 @@ def page(cfg, sc, flagged, alerts, day, demo, tabs=TABS):
 <div class="sec"><div class="sec-h"><span class="t">Alerts, last {LOOKBACK} days</span><span class="ln"></span></div>
 <div class="alist">{alert_list(alerts)}</div></div>
 <div class="sec"><div class="sec-h"><span class="t">Breakdowns, yesterday</span><span class="ln"></span></div>
-<div class="grid">{breakdowns(cfg, sc, flagged, day)}</div></div>
+<div class="grid bdgrid">{breakdowns(cfg, sc, flagged, day)}</div></div>
 </div>
 {alert_panels(alerts)}
 <div id="digest" hidden><div class="shell"><div class="summary col"><div class="ptop"><div><span class="eyebrow">Morning digest</span>

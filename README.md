@@ -20,7 +20,7 @@
 <p align="center"><b>The morning summary.</b> How many numbers are normal, how many need a look, and the one to read first.<br><sub>For your AI: <code>GET /api/digest</code> returns the same summary as text.</sub></p>
 
 <p align="center"><img src="docs/app/board-metrics.png" alt="Orders and revenue cards: yesterday against the green normal band, with the owner" width="100%"></p>
-<p align="center"><b>Each metric against its normal band.</b> Yesterday's number, the usual, and the green band it should sit in. A card with a flagged segment turns amber.<br><sub>For your AI: the band is the 28-day median, growth-corrected, plus or minus 6 robust spreads (<code>detector.py</code>).</sub></p>
+<p align="center"><b>Each metric against its normal band.</b> The last 8 weeks against the green band, with the usual as a dashed line. A card with a flagged segment turns amber.<br><sub>For your AI: the band is the 28-day median, growth-corrected, plus or minus 6 robust spreads (<code>detector.py</code>).</sub></p>
 
 <p align="center"><img src="docs/app/board-alerts.png" alt="The alerts of the last 14 days, each with its owner and the AI's guess at the cause" width="100%"></p>
 <p align="center"><b>Alerts, last 14 days.</b> Every alert with its owner and the AI's guess at the cause.<br><sub>For your AI: <code>GET /api/issues</code> returns each one as JSON: owners, <code>cause_guess</code>, <code>ai_summary</code>, the numbers.</sub></p>
@@ -29,7 +29,7 @@
 <p align="center"><b>Where it moved.</b> Every traffic source and country, yesterday against usual. Here only the United States is off.<br><sub>For your AI: every segment is scored by the same detector, plus a 7-day check that catches slow drift.</sub></p>
 
 <p align="center"><img src="docs/app/alert-open.png" alt="An opened alert: the AI summary, the flagged number, and a prompt to copy into your own AI" width="100%"></p>
-<p align="center"><b>An alert, opened.</b> What happened in plain words, the number that broke, and a button to copy everything for your AI.<br><sub>For your AI: the prompt holds the last 10 days of every segment against its usual (<code>GET /api/issues/&lt;day&gt;</code>).</sub></p>
+<p align="center"><b>An alert, opened.</b> What happened in plain words, the number that broke, and one button that copies everything for your AI.<br><sub>For your AI: the prompt holds the last 10 days of every segment against its usual (<code>GET /api/issues/&lt;day&gt;</code>).</sub></p>
 
 <p align="center"><img src="docs/app/alert-pushed.png" alt="The message pushed to the team chat, tagging the owner of the metric" width="100%"></p>
 <p align="center"><b>The team chat message.</b> Tags the owner as soon as a check finds yesterday's numbers outside their band. Sent once per issue.<br><sub>For your AI: Slack and Google Chat get <code>{"text": ...}</code>, Teams gets an Adaptive Card.</sub></p>
