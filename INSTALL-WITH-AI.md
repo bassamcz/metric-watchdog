@@ -5,6 +5,7 @@ person you are working with. At the end they have a local app that checks their 
 and messages the owner in their team chat when a number leaves its normal band.
 
 How to work:
+
 - Ask one short question at a time. Offer a sensible default so they can just say yes.
 - Do the technical work yourself. Never ask them to edit a file.
 - Webhook URLs and passwords are secrets: write them only to `watchdog.local.yaml` (git ignores it),

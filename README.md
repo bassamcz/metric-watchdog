@@ -56,6 +56,7 @@ names the right segment and cause. The board's red is exactly the detector's fla
 | Context right, LLM: Claude Sonnet 5.5 | 21 of 27 (78%) |
 
 What the numbers say:
+
 - When a sudden change is caught, it is caught on day one. A slow drift takes about ten days, because no single day looks wrong.
 - On holdout, plain rules find the segment as well as the LLMs (23 of 27 for all three). The LLM gain is in the cause: rules 14, DeepSeek 22, Sonnet 21. Eight of the rules' 13 wrong causes swap a drop and a drift.
 - Paired, incident by incident: Sonnet is right where the rules are wrong 7 times and never the reverse; DeepSeek 6 times, and once the reverse. The tune split, scored separately, points the same way (both LLMs 9 of 12, rules 6).
