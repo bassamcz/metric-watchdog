@@ -67,8 +67,8 @@ def results_svg(summaries):
         o = [r for r in next(x for x in other["splits"] if x["split"] == "holdout")["injections"] if "llm" in r]
         if o:
             ctx.append((f"LLM, {NAMES.get(other['model'], other['model'])}", sum(r["llm_ok"]["both"] for r in o) / len(o)))
-    out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="-apple-system,system-ui,sans-serif" font-size="13">',
-           '<rect width="720" height="300" rx="18" fill="#FFFFFF" stroke="rgba(20,33,22,.10)"/>',
+    out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 300" font-family="-apple-system,system-ui,sans-serif" font-size="13">',
+           '<rect width="1100" height="300" rx="18" fill="#FFFFFF" stroke="rgba(20,33,22,.10)"/>',
            '<text x="20" y="28" font-size="15" font-weight="600" fill="#15201A">Detected, by kind of anomaly (holdout)</text>',
            '<text x="380" y="28" font-size="15" font-weight="600" fill="#15201A">Context right: segment and cause</text>']
     bars.sort(key=lambda b: -b[1])  # biggest on top
@@ -83,6 +83,17 @@ def results_svg(summaries):
         out += [f'<text x="380" y="{y + 16}" fill="#15201A">{html.escape(name)}</text>',
                 f'<rect x="380" y="{y + 22}" width="300" height="24" fill="#E9F5DD"/><rect x="380" y="{y + 22}" width="{300 * v:.0f}" height="24" fill="{"#9AA39A" if name.startswith("rules") else "#3C7712"}"/>',
                 f'<text x="{386 + 300 * v:.0f}" y="{y + 39}" fill="#15201A">{100 * v:.0f}%</text>']
+    med = lambda c: pd.Series([r["days_to_detect"] for r in found if r["cause"] == c]).median()
+    nums = [("Caught", f"{len(found)} of {len(rows)}"),
+            ("Days to catch, median", ", ".join(f"{c.replace('_', ' ')} {med(c):.0f}" for c in ("spike", "broken_data", "drop", "drift"))),
+            ("False alarm days", f"{30 * len(s['clean_false_days']) / s['days']:.1f} per 30 days"),
+            ("Holdout", f"{len(rows)} anomalies, {s['days']} days")]
+    out += ['<line x1="740" y1="20" x2="740" y2="250" stroke="rgba(20,33,22,.10)"/>',
+            '<text x="770" y="28" font-size="15" font-weight="600" fill="#15201A">The numbers</text>']
+    for i, (k, v) in enumerate(nums):
+        y = 66 + i * 50
+        out += [f'<text x="770" y="{y}" fill="#717C70" font-size="12">{k}</text>',
+                f'<text x="770" y="{y + 22}" fill="#15201A" font-size="{15 if len(v) > 20 else 19}" font-weight="700">{v}</text>']
     out.append(f'<text x="20" y="290" fill="#717C70">{len(rows)} injected anomalies, {len(found)} detected; context scored on the detected ones by exact match.</text></svg>')
     open(os.path.join(HERE, "docs", "results.svg"), "w").write("\n".join(out))
 

@@ -16,6 +16,8 @@
 
 <h2 align="center">What it does</h2>
 
+<p align="center"><i>Example: the United States drop below is a planted test anomaly on real shop data. This is what an error looks like when it happens.</i></p>
+
 <p align="center"><img src="docs/app/board-top.png" alt="The board header: 25 numbers normal, 1 needs a look, and the alert that needs attention" width="100%"></p>
 <p align="center"><b>The morning summary.</b> How many numbers are normal, how many need a look, and the one to read first.<br><sub>For your AI: <code>GET /api/digest</code> returns the same summary as text.</sub></p>
 
@@ -51,20 +53,7 @@ Set up Metric Watchdog for my data: https://github.com/bassamcz/metric-watchdog 
 
 <p align="center">We planted 64 anomalies in Google's public <code>thelook_ecommerce</code> shop data, froze them before tuning, and scored the detector on a held-out half it never saw: what it caught, how fast, how many false alarms, and whether the summary named the right segment and cause.</p>
 
-<p align="center"><img src="docs/results.svg" alt="Share of planted anomalies caught by kind, and share of summaries with the right segment and cause, for rules and two LLMs" width="100%"></p>
-
-<div align="center" markdown="1">
-
-| Holdout: 40 anomalies, 183 days | |
-|---|---|
-| Caught | 27 of 40 (68%) |
-| Days to catch (median) | spike 0, broken data 0, drop 3, slow drift 10 |
-| False alarm days | 2.6 per 30 days |
-| Right segment and cause: rules | 14 of 27 |
-| Right segment and cause: DeepSeek V4 Flash | 19 of 27 |
-| Right segment and cause: Claude Sonnet 5.5 | 21 of 27 |
-
-</div>
+<p align="center"><img src="docs/results.svg" alt="Share of planted anomalies caught by kind, share of summaries with the right segment and cause, and the key numbers: 27 of 40 caught, 2.6 false alarm days per 30" width="100%"></p>
 
 <p align="center">Sudden changes are caught on day one. A slow drift takes about ten days, because no single day looks wrong.<br>
 The LLM gain is in the cause, not the segment: rules and both LLMs find the segment 23 of 27 times.<br>

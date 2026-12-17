@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="-apple-system,system-ui,sans-serif" font-size="13">
-<rect width="720" height="300" rx="18" fill="#FFFFFF" stroke="rgba(20,33,22,.10)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 300" font-family="-apple-system,system-ui,sans-serif" font-size="13">
+<rect width="1100" height="300" rx="18" fill="#FFFFFF" stroke="rgba(20,33,22,.10)"/>
 <text x="20" y="28" font-size="15" font-weight="600" fill="#15201A">Detected, by kind of anomaly (holdout)</text>
 <text x="380" y="28" font-size="15" font-weight="600" fill="#15201A">Context right: segment and cause</text>
 <text x="20" y="66" fill="#15201A">drop</text>
@@ -23,4 +23,14 @@
 <text x="380" y="170" fill="#15201A">rules (no LLM)</text>
 <rect x="380" y="176" width="300" height="24" fill="#E9F5DD"/><rect x="380" y="176" width="156" height="24" fill="#9AA39A"/>
 <text x="542" y="193" fill="#15201A">52%</text>
+<line x1="740" y1="20" x2="740" y2="250" stroke="rgba(20,33,22,.10)"/>
+<text x="770" y="28" font-size="15" font-weight="600" fill="#15201A">The numbers</text>
+<text x="770" y="66" fill="#717C70" font-size="12">Caught</text>
+<text x="770" y="88" fill="#15201A" font-size="19" font-weight="700">27 of 40</text>
+<text x="770" y="116" fill="#717C70" font-size="12">Days to catch, median</text>
+<text x="770" y="138" fill="#15201A" font-size="15" font-weight="700">spike 0, broken data 0, drop 3, drift 10</text>
+<text x="770" y="166" fill="#717C70" font-size="12">False alarm days</text>
+<text x="770" y="188" fill="#15201A" font-size="19" font-weight="700">2.6 per 30 days</text>
+<text x="770" y="216" fill="#717C70" font-size="12">Holdout</text>
+<text x="770" y="238" fill="#15201A" font-size="15" font-weight="700">40 anomalies, 183 days</text>
 <text x="20" y="290" fill="#717C70">40 injected anomalies, 27 detected; context scored on the detected ones by exact match.</text></svg>
