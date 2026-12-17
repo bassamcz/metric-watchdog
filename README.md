@@ -1,108 +1,79 @@
-# Metric Watchdog
+<p align="center">
+  <img src="docs/banner.svg" alt="Metric Watchdog: a metric line inside its normal band, then a drop outside it, and the chat message that tags the owner" width="100%">
+</p>
 
-**It watches your business metrics every hour and messages the owner in your team chat the moment a number breaks.**
+<p align="center">
+  <b>It checks your business metrics every hour and messages the owner as soon as yesterday's numbers look wrong.</b><br>
+  Connect your data once. Numbers inside their normal band stay quiet.
+</p>
 
-Connect your data once. Metric Watchdog learns each number's normal band, keeps quiet while things are
-normal, and when something leaves the band it posts to Slack, Microsoft Teams or Google Chat, tagging
-the owner, with an AI-written summary of what moved and where. Your own AI agent can pick the issue up
-from a local endpoint and dig in.
+<p align="center">
+  <img alt="Python" src="https://img.shields.io/badge/python-3.12-1f3a5f">
+  <img alt="Alerts to Slack, Microsoft Teams and Google Chat" src="https://img.shields.io/badge/alerts-Slack%20%7C%20Teams%20%7C%20Google%20Chat-5DB021">
+  <img alt="AI summary tested on Claude Sonnet 5.5 and DeepSeek V4 Flash" src="https://img.shields.io/badge/AI%20summary-Claude%20Sonnet%205.5%20%7C%20DeepSeek%20V4%20Flash-d4a017">
+  <img alt="Eval: 64 planted anomalies, frozen before tuning" src="https://img.shields.io/badge/eval-64%20planted%20anomalies-2e7d32">
+</p>
 
-<p align="center"><img src="docs/app/board.png" alt="The board: each metric yesterday against its normal band, the alerts of the last two weeks, and breakdowns by country and traffic source" width="100%"></p>
+## What it does
 
-<p align="center"><img src="docs/app/alert-pushed.png" alt="An alert pushed to Slack the moment it was found, tagging the owner, with the AI summary" width="100%"></p>
+<p align="center"><img src="docs/app/board.png" alt="The board: each metric yesterday against its normal band, the alerts of the last two weeks, and breakdowns" width="100%"></p>
+<p align="center"><i>The board: every metric yesterday against its normal band, with the alerts of the last two weeks.</i></p>
+
+<p align="center"><img src="docs/app/alert-open.png" alt="An opened alert: the AI summary of what moved and where, the numbers, and a prompt to copy into your own AI" width="100%"></p>
+<p align="center"><i>An alert: an AI summary of what moved and where, the numbers, and a prompt to copy into your own AI.</i></p>
+
+<p align="center"><img src="docs/app/alert-pushed.png" alt="The message pushed to the team chat, tagging the owner of the metric" width="100%"></p>
+<p align="center"><i>The team chat message: it tags the owner as soon as a check finds yesterday's numbers outside their band.</i></p>
+
+<p align="center"><img src="docs/app/your-ai.png" alt="The agent hand-off: a local JSON endpoint with every open issue, its numbers and a ready prompt" width="100%"></p>
+<p align="center"><i>Your AI: any agent reads open issues, their numbers and a ready prompt from a local endpoint.</i></p>
 
 ## Install it with your AI
 
-Clone this repo, open it in Claude Code, Cursor or Gemini, and paste:
+Paste this into Claude Code, Cursor, Gemini or any coding agent:
 
 ```text
-Set up Metric Watchdog for my data using INSTALL-WITH-AI.md
+Set up Metric Watchdog for my data: https://github.com/bassamcz/metric-watchdog (follow INSTALL-WITH-AI.md)
 ```
 
-The agent asks a few short questions (where your data lives, which numbers, who owns each, where to
-reach you), writes the config, tests the connection, runs the first check and shows you the board.
-[INSTALL-WITH-AI.md](INSTALL-WITH-AI.md) is the file it follows. Alerts use incoming webhooks you create
-in your own workspace in a minute; nothing runs in anyone's cloud. Works with a CSV, DuckDB or Postgres
-out of the box, and the agent adds BigQuery, Snowflake or another source in a few lines.
-
-To just see the demo (one planted drop in United States orders on a public dataset):
-
-```bash
-./run.sh && .venv/bin/python app.py     # then open http://127.0.0.1:8765
-```
-
-How fast: it checks every hour, but it judges whole days, which is what the eval below measured. An
-issue goes out on the first check after a day's data is complete. Untested so far: a real Slack, Teams
-or Google Chat workspace (pushes were tested against a local stand-in), Postgres, and the macOS notification.
+It asks where your data lives, which numbers matter, who owns each one and where to reach them, then
+writes the config, tests the connection and shows you the board. Works with CSV, DuckDB and Postgres;
+the agent adds BigQuery or Snowflake in a few lines. Alerts go through webhooks you create in your own
+workspace.
 
 ## How we know the alerts are right
 
-A dashboard that cries wolf gets ignored, so the detector under it was measured before the board was
-built. We planted 64 known anomalies in a real public dataset (Google's `thelook_ecommerce`) and scored
-every step against them: what was caught, how fast, how many false alarms, and whether the explanation
-names the right segment and cause. The board's red is exactly the detector's flag; a test checks it.
+We planted 64 anomalies in Google's public `thelook_ecommerce` shop data, froze them before tuning, and
+scored the detector on a held-out half it never saw: what it caught, how fast, how many false alarms,
+and whether the summary named the right segment and cause.
 
-<p align="center"><img src="docs/results.svg" alt="Detection rate by kind of anomaly, and context accuracy for rules and LLM, on the holdout split" width="100%"></p>
+<p align="center"><img src="docs/results.svg" alt="Share of planted anomalies caught by kind, and share of summaries with the right segment and cause, for rules and two LLMs" width="100%"></p>
 
-### Results (holdout: 40 anomalies, 183 days)
-
-| | |
+| Holdout: 40 anomalies, 183 days | |
 |---|---|
-| Anomalies caught | 27 of 40 (68%) |
-| Median days to catch | spike 0, broken data 0, drop 3, slow drift 10 |
-| False alarm days on clean data | 2.6 per 30 days |
-| Context right (segment and cause), rules | 14 of 27 (52%) |
-| Context right, LLM: DeepSeek V4 Flash | 19 of 27 (70%) |
-| Context right, LLM: Claude Sonnet 5.5 | 21 of 27 (78%) |
+| Caught | 27 of 40 (68%) |
+| Days to catch (median) | spike 0, broken data 0, drop 3, slow drift 10 |
+| False alarm days | 2.6 per 30 days |
+| Right segment and cause: rules | 14 of 27 |
+| Right segment and cause: DeepSeek V4 Flash | 19 of 27 |
+| Right segment and cause: Claude Sonnet 5.5 | 21 of 27 |
 
-What the numbers say:
+- Sudden changes are caught on day one. A slow drift takes about ten days, because no single day looks wrong.
+- The LLM gain is in the cause, not the segment: rules and both LLMs find the segment 23 of 27 times.
+- The LLM explains alerts; it should not filter them. Asked "is this real?", Sonnet dismissed all 16 false alarms but also 8 of 27 real incidents.
+- 13 misses, all in small segments (about 5 to 35 orders a day). That is the price of two or three false alarms a month.
 
-- When a sudden change is caught, it is caught on day one. A slow drift takes about ten days, because no single day looks wrong.
-- On holdout, plain rules find the segment as well as the LLMs (23 of 27 for all three). The LLM gain is in the cause: rules 14, DeepSeek 22, Sonnet 21. Eight of the rules' 13 wrong causes swap a drop and a drift.
-- Paired, incident by incident: Sonnet is right where the rules are wrong 7 times and never the reverse; DeepSeek 6 times, and once the reverse. The tune split, scored separately, points the same way (both LLMs 9 of 12, rules 6).
-- Sonnet vs DeepSeek (21 vs 19) is one run each, within noise. This does not rank the two models.
-- Do not let the LLM silence alerts. Asked "is this a real issue?", Sonnet dismissed all 16 false alarms, but also 8 of 27 real incidents (DeepSeek: 11 of 16 and 6 of 27). The LLM explains alerts well; it should not filter them.
-- Cost: 64 LLM calls per model. $0.25 on Sonnet 5.5 (about 0.4 cents an alert, at list price). DeepSeek at most $0.09 for the cached replies ($0.13 counting two discarded test calls), figured at an assumed upper-bound price, not its checked list price.
-- 13 of 40 were missed, all in segments with about 5 to 35 orders a day. There even a day at zero (3 missed missing loads) stays under the day threshold. That is the price of keeping false alarms to two or three a month; the tune grid in `results/tune-grid.txt` shows the other end of the trade.
+How it was built, scored and what it cannot do: [METHODOLOGY.md](METHODOLOGY.md).
 
-### How the eval works
+## Run it
 
-```mermaid
-flowchart LR
-    D[("thelook daily series<br/>orders, revenue<br/>by traffic source and country")] --> I["inject one known anomaly"]
-    I --> W["watchdog<br/>day check + week check<br/>on totals and segments"]
-    W --> A["alert day"]
-    A --> R["rule context"]
-    A --> L["LLM context<br/>strict JSON"]
-    R --> S{"score against<br/>what was injected"}
-    L --> S
-    classDef gold fill:#f3e7c4,stroke:#a8862f,color:#3b2f1a
-    classDef plain fill:#eef1f5,stroke:#7d8797,color:#1f2733
-    class I,S gold
-    class D,W,A,R,L plain
+You need [uv](https://docs.astral.sh/uv/). No API key: AI summaries are cached in the repo.
+
+```bash
+git clone https://github.com/bassamcz/metric-watchdog.git
+cd metric-watchdog
+./run.sh                    # tests and the eval, prints every number above
+.venv/bin/python app.py     # the demo app on http://127.0.0.1:8765
 ```
 
-Each alert day of the eval is one card in `docs/triage.html`: the segment named by the rules and by the
-LLM, marked right or wrong against what was planted. `./run.sh` prints every number above; `LIVE=1 ./run.sh`
-calls the API for replies not in the cache (`PROVIDER=deepseek` or `PROVIDER=anthropic MODEL=claude-sonnet-5-5`).
-
-### Why you can trust the numbers
-
-- The 64 anomalies were written down and committed before any detector code existed (`git log`).
-- Thresholds were picked on a separate tune split by a rule written down first, and committed before the holdout split was run once.
-- A catch only counts if that day has a flag the clean data does not. A random alarm landing in the window is not a catch.
-- Context is scored by exact match on segment and cause. No LLM grades another LLM.
-
-How it was built and what was tried: [METHODOLOGY.md](METHODOLOGY.md).
-
-## Limitations
-
-- One synthetic shop (Google's `thelook_ecommerce`), one year, two metrics, two dimensions.
-- Anomalies are planted, so they are cleaner than real incidents: one cause, one segment, both metrics move together.
-- The LLM prompt lists the same causes the anomalies were planted with, so it is told what to look for. A real incident can fit none of them.
-- The tune split covers January to May, when the shop had about 90 orders a day; the holdout covers June to November, rising from about 115 to 195 a day on monthly average. Detection is easier later in the year.
-
-## Later
-
-- Let the AI propose the fix itself (run the checks, open the ticket). Not built: today it explains and a person decides.
-- An MCP server over `/api/issues`, email as a built-in channel.
+Built by [Bassam](https://bassam.cz). MIT licensed, see [LICENSE](LICENSE).

@@ -12,6 +12,7 @@ import inject
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MODELS = ["deepseek-flash", "claude-sonnet-5-5"]
+NAMES = {"deepseek-flash": "DeepSeek V4 Flash", "claude-sonnet-5-5": "Claude Sonnet 5.5"}
 CSS = """:root{--bg:#f6f4ee;--card:#fff;--ink:#1f2733;--muted:#6b7585;--line:#e3e0d6;--navy:#1f3a5f;--gold:#d4a017;--bad:#b3412f;--ok:#2e7d32}
 @media (prefers-color-scheme:dark){:root{--bg:#12161d;--card:#1a2029;--ink:#e8ebf0;--muted:#97a1b0;--line:#2a313c;--navy:#8fb0d8;--gold:#e0b43a;--bad:#e0705c;--ok:#6cbf70}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,system-ui,sans-serif}
@@ -65,11 +66,13 @@ def results_svg(summaries):
     for other in summaries:
         o = [r for r in next(x for x in other["splits"] if x["split"] == "holdout")["injections"] if "llm" in r]
         if o:
-            ctx.append((f"LLM, {other['model']}", sum(r["llm_ok"]["both"] for r in o) / len(o)))
+            ctx.append((f"LLM, {NAMES.get(other['model'], other['model'])}", sum(r["llm_ok"]["both"] for r in o) / len(o)))
     out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="-apple-system,system-ui,sans-serif" font-size="13">',
            '<rect width="720" height="300" fill="#f6f4ee"/>',
            '<text x="20" y="28" font-size="15" font-weight="600" fill="#1f2733">Detected, by kind of anomaly (holdout)</text>',
            '<text x="380" y="28" font-size="15" font-weight="600" fill="#1f2733">Context right: segment and cause</text>']
+    bars.sort(key=lambda b: -b[1])  # biggest on top
+    ctx.sort(key=lambda b: -b[1])
     for i, (name, v) in enumerate(bars):
         y = 50 + i * 52
         out += [f'<text x="20" y="{y + 16}" fill="#1f2733">{name.replace("_", " ")}</text>',
@@ -78,7 +81,7 @@ def results_svg(summaries):
     for i, (name, v) in enumerate(ctx):
         y = 50 + i * 52
         out += [f'<text x="380" y="{y + 16}" fill="#1f2733">{html.escape(name)}</text>',
-                f'<rect x="380" y="{y + 22}" width="300" height="24" fill="#e3e0d6"/><rect x="380" y="{y + 22}" width="{300 * v:.0f}" height="24" fill="{"#d4a017" if i else "#7d8797"}"/>',
+                f'<rect x="380" y="{y + 22}" width="300" height="24" fill="#e3e0d6"/><rect x="380" y="{y + 22}" width="{300 * v:.0f}" height="24" fill="{"#7d8797" if name.startswith("rules") else "#d4a017"}"/>',
                 f'<text x="{386 + 300 * v:.0f}" y="{y + 39}" fill="#1f2733">{100 * v:.0f}%</text>']
     out.append(f'<text x="20" y="290" fill="#6b7585">{len(rows)} injected anomalies, {len(found)} detected; context scored on the detected ones by exact match.</text></svg>')
     open(os.path.join(HERE, "docs", "results.svg"), "w").write("\n".join(out))

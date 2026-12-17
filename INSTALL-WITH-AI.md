@@ -14,6 +14,12 @@ How to work:
 
 ## 1. Install
 
+If you were given only the link, clone it first (ask where they keep projects):
+
+```bash
+git clone https://github.com/bassamcz/metric-watchdog.git && cd metric-watchdog
+```
+
 ```bash
 ./run.sh
 ```
