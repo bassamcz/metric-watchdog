@@ -4,7 +4,7 @@
   python dashboard.py --date 2026-09-25    board as of that morning ("yesterday" = that day)
   python dashboard.py --demo holdout-03    plant one anomaly from the frozen test set and show its first caught day
   python dashboard.py digest               print the morning digest (for a daily cron job)
-  python dashboard.py --send               also post the chat messages, only if chat.slack_webhook is set
+  python dashboard.py --send               also post the chat messages to every chat webhook that is set
 
 A tile, segment or alert is red exactly when detector.flag fires: the same rule the eval scores.
 AI summaries are read from results/llm_cache.json; this script never calls an AI API.
@@ -155,13 +155,26 @@ def digest(cfg, sc, day):
     return "\n".join(lines)
 
 
+CHANNELS = {"slack_webhook": "Slack", "teams_webhook": "Teams", "google_chat_webhook": "Google Chat"}
+
+
+def payload(channel, text):
+    if channel == "teams_webhook":  # Teams Workflows webhooks post Adaptive Cards from an attachments list
+        card = {"type": "AdaptiveCard", "version": "1.4", "body": [{"type": "TextBlock", "text": text, "wrap": True}]}
+        return {"type": "message", "attachments": [{"contentType": "application/vnd.microsoft.card.adaptive", "content": card}]}
+    return {"text": text}  # Slack and Google Chat incoming webhooks
+
+
 def send(cfg, text):
-    """Post to every chat webhook that is set (Slack and Teams incoming webhooks both take {"text": ...})."""
-    urls = [cfg["chat"].get(k) or "" for k in ("slack_webhook", "teams_webhook")]
-    for url in filter(None, urls):
-        req = urllib.request.Request(url, json.dumps({"text": text}).encode(), {"Content-Type": "application/json"})
-        urllib.request.urlopen(req, timeout=10)
-    return any(urls)
+    """Post to every chat webhook that is set. Returns whether any was set."""
+    sent = False
+    for name in CHANNELS:
+        url = cfg["chat"].get(name) or ""
+        if url:
+            req = urllib.request.Request(url, json.dumps(payload(name, text)).encode(), {"Content-Type": "application/json"})
+            urllib.request.urlopen(req, timeout=10)
+            sent = True
+    return sent
 
 
 # ---------- the page ----------
@@ -378,6 +391,8 @@ def main():
     cfg = load_config()
     df = load_source(cfg)
     day = pd.Timestamp(a.date) if a.date else df.day.max()
+    if not a.date and not a.demo:  # a half-loaded today would look like a crash: score complete days only
+        day = min(day, pd.Timestamp.today().normalize() - pd.Timedelta(days=1))
     if a.demo:
         inj = {i["id"]: i for s in inject.splits().values() for i in s["injections"]}[a.demo]
         df = inject.apply(df, inj)
@@ -393,7 +408,7 @@ def main():
     if a.send:
         today = [x for x in alerts if x["day"] == day]
         for x in today:
-            print("sent" if send(cfg, x["chat"]) else "not sent: chat.slack_webhook is empty")
+            print("sent" if send(cfg, x["chat"]) else "not sent: no chat webhook is set")
 
 
 if __name__ == "__main__":

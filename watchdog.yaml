@@ -34,7 +34,8 @@ ai:
 
 chat:
   slack_webhook: ""              # empty: messages are written and shown, never sent
-  teams_webhook: ""
+  teams_webhook: ""              # Teams Workflows webhook, gets an Adaptive Card
+  google_chat_webhook: ""        # Google Chat space webhook (Google Workspace)
   desktop: false                 # app only: also show a macOS notification
 
 app:

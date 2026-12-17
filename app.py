@@ -3,13 +3,13 @@
   .venv/bin/python app.py            then open http://127.0.0.1:8765
   PORT=9000 .venv/bin/python app.py
 
-Pages:  /setup (connect a source, metrics, owners, where to reach you)  /  (the board)
-        /outbox (every message it pushed or would push)  /agents (hand-off to your own AI)
+Setup is done by your AI agent with INSTALL-WITH-AI.md: it writes watchdog.local.yaml.
+Pages:  /  (the board)  /outbox (every message it pushed or would push)  /agents (hand-off to your own AI)
 For agents (plain JSON, no SDK needed):
         GET /api/issues   open issues with the numbers behind them and a ready prompt
         GET /api/issues/<day>   one issue      GET /api/digest   the morning summary as text
         POST /api/check   check now (the app also checks every app.check_every_minutes)
-Nothing leaves this machine until you add a webhook (or turn on desktop) in /setup.
+Nothing leaves this machine until a webhook (or desktop) is set in watchdog.local.yaml.
 """
 import datetime as dt
 import html
@@ -22,7 +22,6 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pandas as pd
-import yaml
 
 import dashboard
 import detector
@@ -56,9 +55,8 @@ def stamp():
 def reach_out(cfg, kind, title, text):
     """Push one message to every channel that is switched on; record what happened either way."""
     channels = []
-    for name in ("slack_webhook", "teams_webhook"):
+    for name, label in dashboard.CHANNELS.items():
         url = cfg["chat"].get(name) or ""
-        label = name.split("_")[0].capitalize()
         if not url:
             channels.append({"channel": label, "status": "off", "note": "no webhook set"})
             continue
@@ -108,7 +106,7 @@ def check():
 
 
 def scheduler():
-    """Tick every 15 s and check when the interval has passed, so a new interval from Setup applies at once."""
+    """Tick every 15 s and check when the interval has passed."""
     while True:
         time.sleep(15)
         minutes = (NOW.get("cfg") or dashboard.load_config()).get("app", {}).get("check_every_minutes", 60)
@@ -130,15 +128,9 @@ def issue_json(a):
 
 TABS = ('<a class="pill ghost" href="/">Board</a><a class="pill ghost" href="/#digest">Morning digest</a>'
         '<a class="pill ghost" href="/outbox">Reach-outs</a><a class="pill ghost" href="/agents">Your AI</a>'
-        '<a class="pill ghost" href="/setup">Setup</a>')
+)
 
 APP_CSS = """<style>
-.form{display:grid;grid-template-columns:180px 1fr;gap:12px 18px;align-items:center;margin:8px 0 18px;max-width:860px}
-.form label{font-size:13px;color:var(--soft)}
-input,select,textarea{font:14px var(--body);color:var(--ink);background:#FAFCF8;border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%;box-sizing:border-box}
-textarea{font-family:var(--mono);font-size:12.5px;min-height:64px}
-input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--green);outline-offset:1px}
-.mrow{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-bottom:10px;max-width:860px}
 .note{font-size:13px;margin:4px 0 14px;padding:10px 14px;border-radius:10px;background:var(--green-wash);color:var(--green-ink)}
 .note.bad{background:var(--coral-wash);color:var(--coral-ink)}
 .summary.col .eyebrow{align-self:flex-start}.ob{margin-bottom:14px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
@@ -160,45 +152,13 @@ def sec(title, inner):
     return f'<div class="sec"><div class="sec-h"><span class="t">{esc(title)}</span><span class="ln"></span></div>{inner}</div>'
 
 
-def setup_page():
-    cfg = dashboard.load_config()
-    src, chat, app = cfg["source"], cfg["chat"], cfg.get("app", {})
-    opts = "".join(f'<option{" selected" if src["type"] == t else ""}>{t}</option>' for t in ("csv", "duckdb", "postgres"))
-    rows = "".join(f'<div class="mrow m"><input value="{esc(m["column"])}" aria-label="column"><input value="{esc(m["label"])}" aria-label="label">'
-                   f'<input value="{esc(m["owner"]["name"])}" aria-label="owner name"><input value="{esc(m["owner"]["handle"])}" aria-label="owner handle"></div>'
-                   for m in cfg["metrics"] + [{"column": "", "label": "", "owner": {"name": "", "handle": ""}}])
-    body = f'''<div class="shell"><div class="summary col">
-<span class="eyebrow">Step 1</span><h2>Connect your data</h2>
-<p class="cs">Once. The app reads it on every check. One row per day and segment, with a day column and one column per metric.</p>
-<div class="form"><label for="t">Source type</label><select id="t">{opts}</select>
-<label for="p">File or connection</label><input id="p" value="{esc(src.get("path", ""))}" placeholder="data/daily.csv, a .duckdb file, or postgresql://user@host/db">
-<label for="q">SQL (duckdb, postgres)</label><textarea id="q" placeholder="SELECT day, country, orders FROM pg.public.daily">{esc(src.get("sql", ""))}</textarea>
-<label for="dc">Day column</label><input id="dc" value="{esc(src.get("day_column", "day"))}">
-<label for="dims">Breakdowns</label><input id="dims" value="{esc(", ".join(cfg["dimensions"]))}"></div>
-<button class="pill ghost" type="button" id="test">Test connection</button><div id="tres"></div>
-<span class="eyebrow">Step 2</span><h2>Metrics and owners</h2>
-<p class="cs">Column, label, owner name, owner handle (tagged in the chat message). Leave the last row empty or add one.</p>{rows}
-<span class="eyebrow">Step 3</span><h2>How it reaches you</h2>
-<p class="cs">It checks on its own and pushes a message the moment something leaves its band. Every channel is off until you fill it in.</p>
-<div class="form"><label for="ev">Check every (minutes)</label><input id="ev" type="number" min="1" value="{app.get("check_every_minutes", 60)}">
-<label for="dh">Morning summary after</label><input id="dh" type="number" min="0" max="23" value="{app.get("digest_hour", 7)}">
-<label for="sw">Slack webhook</label><input id="sw" value="{esc(chat.get("slack_webhook", ""))}" placeholder="https://hooks.slack.com/services/...">
-<label for="tw">Teams webhook</label><input id="tw" value="{esc(chat.get("teams_webhook", ""))}" placeholder="https://...webhook.office.com/...">
-<label for="dk">Desktop notification</label><select id="dk"><option value="0">off</option><option value="1"{" selected" if chat.get("desktop") else ""}>on (macOS)</option></select>
-<label for="dm">Demo anomaly</label><input id="dm" value="{esc(app.get("demo_anomaly", ""))}" placeholder="empty for real data"></div>
-<button class="pill" type="button" id="save">Save and start watching</button><div id="sres"></div>
-<p class="cs">Saved to watchdog.local.yaml on this machine (git-ignored). Postgres reads through DuckDB's postgres extension and has not been tested yet.</p>
-</div></div>'''
-    return frame("Setup", "Connect your data once. Then it watches for you.", body)
-
-
 def board_page():
     if NOW.get("error"):
-        return frame("Board", "", f'<div class="note bad">Last check failed: {esc(NOW["error"])}. Fix it in <a href="/setup">Setup</a>.</div>')
+        return frame("Board", "", f'<div class="note bad">Last check failed: {esc(NOW["error"])}. Ask your AI to fix watchdog.local.yaml (INSTALL-WITH-AI.md).</div>')
     html_ = dashboard.page(NOW["cfg"], NOW["sc"], NOW["flagged"], NOW["alerts"], NOW["day"], NOW["demo"], TABS)
     live = f'<div class="asof"><span class="live"><i></i>Watching. Last check {esc(NOW["checked"])}</span><br>source'
     foot = ("<footer><b>How this works.</b> The app re-reads your source on its schedule, scores every number with the detector "
-            "measured in this repo's eval, and pushes new alerts to the channels set in Setup. AI summaries come from cached replies. "
+            "measured in this repo's eval, and pushes new alerts to the channels set in watchdog.local.yaml. AI summaries come from cached replies. "
             "Display font: Bricolage Grotesque, SIL Open Font License (assets/OFL-Bricolage-Grotesque.txt).</footer>")
     html_ = re.sub(r"<footer>.*?</footer>", foot, html_, count=1, flags=re.S).replace("</head>", APP_CSS + "</head>", 1)
     return html_.replace('<div class="asof">source', live, 1).replace("</body>", f"<script>{APP_JS}</script></body>")
@@ -246,42 +206,8 @@ Do not change data or code without asking.</pre>
 APP_JS = """
 const post=(u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})}).then(r=>r.json());
 const $=id=>document.getElementById(id);
-function form(){return{source:{type:$('t').value,path:$('p').value,sql:$('q').value,day_column:$('dc').value},
-  dimensions:$('dims').value,metrics:[...document.querySelectorAll('.m')].map(r=>[...r.querySelectorAll('input')].map(i=>i.value)),
-  every:$('ev').value,digest_hour:$('dh').value,slack:$('sw').value,teams:$('tw').value,desktop:$('dk').value==='1',demo:$('dm').value}}
-const say=(el,r)=>{el.innerHTML='';const d=document.createElement('div');d.className='note'+(r.ok?'':' bad');d.textContent=r.message;el.appendChild(d)};
-if($('test'))$('test').onclick=()=>post('/api/test',form()).then(r=>say($('tres'),r));
-if($('save'))$('save').onclick=()=>post('/api/setup',form()).then(r=>{say($('sres'),r);if(r.ok)setTimeout(()=>location='/',900)});
 if($('checknow'))$('checknow').onclick=e=>{e.target.textContent='Checking...';post('/api/check').then(()=>location.reload())};
 """
-
-
-# ---------- setup ----------
-
-def form_to_cfg(f):
-    """Turn the setup form into config sections; raise ValueError with a plain message on bad input."""
-    known = {m["column"]: m for m in dashboard.load_config()["metrics"]}
-    metrics = [known.get(c.strip(), {"unit": c.strip(), "definition": (l or c).strip()})
-               | {"column": c.strip(), "label": (l or c).strip(), "owner": {"name": n.strip(), "handle": h.strip()}}
-               for c, l, n, h in f["metrics"] if c.strip()]
-    if not metrics:
-        raise ValueError("Add at least one metric column.")
-    dims = [d.strip() for d in f["dimensions"].split(",") if d.strip()]
-    src = {k: v for k, v in f["source"].items() if v}
-    src["description"] = f"{src['type']} source {src.get('path', '')}"
-    return {"source": src, "dimensions": {d: d.replace("_", " ").capitalize() for d in dims}, "metrics": metrics,
-            "chat": {"slack_webhook": f["slack"].strip(), "teams_webhook": f["teams"].strip(), "desktop": bool(f["desktop"])},
-            "app": {"check_every_minutes": int(f["every"]), "digest_hour": int(f["digest_hour"]), "demo_anomaly": f["demo"].strip()}}
-
-
-def try_source(part):
-    cfg = dashboard.load_config() | part
-    detector.METRICS = [m["column"] for m in cfg["metrics"]]
-    try:
-        df = dashboard.load_source(cfg)
-    finally:
-        dashboard.load_config()  # put the detector back on the saved config
-    return f"Connected: {len(df):,} rows, {df.day.min().date()} to {df.day.max().date()}, columns {', '.join(df.columns)}."
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -317,26 +243,16 @@ class Handler(BaseHTTPRequestHandler):
             return self.json(hit[0]) if hit else self.json({"error": "no such issue"}, 404)
         if path == "/api/digest":
             return self.reply(dashboard.digest(NOW["cfg"], NOW["sc"], NOW["day"]), "text/plain; charset=utf-8")
-        pages = {"/": board_page, "/setup": setup_page, "/outbox": outbox_page, "/agents": agents_page}
+        pages = {"/": board_page, "/outbox": outbox_page, "/agents": agents_page}
         return self.reply(pages[path]()) if path in pages else self.reply("not found", "text/plain", 404)
 
     def do_POST(self):
         if self.refused(post=True):
             return
-        body = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
-        if self.path == "/api/check":
-            check()
-            return self.json({"ok": not NOW.get("error"), "message": NOW.get("error") or f"Checked {NOW['checked']}"})
-        try:
-            part = form_to_cfg(body)
-            msg = try_source(part)
-        except Exception as e:  # shown to the user on the setup screen
-            return self.json({"ok": False, "message": str(e)})
-        if self.path == "/api/setup":
-            yaml.safe_dump(part, open(dashboard.LOCAL, "w"), sort_keys=False)
-            check()
-            msg = "Saved. Watching now." if not NOW.get("error") else NOW["error"]
-        return self.json({"ok": True, "message": msg})
+        if self.path != "/api/check":
+            return self.json({"error": "not found"}, 404)
+        check()
+        return self.json({"ok": not NOW.get("error"), "message": NOW.get("error") or f"Checked {NOW['checked']}"})
 
     def log_message(self, *a):
         pass

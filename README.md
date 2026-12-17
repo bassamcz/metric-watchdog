@@ -1,55 +1,39 @@
 # Metric Watchdog
 
-**Connect your data once. It watches your metrics on its own and tells you the moment something breaks.**
+**It watches your business metrics every hour and messages the owner in your team chat the moment a number breaks.**
 
-A small local app. You point it at a data source, name the metrics and who owns each one, and say
-where to reach you. From then on it checks on a schedule (hourly by default). When a number leaves
-its normal band it pushes a message to Slack or Teams tagging the owner, with an AI-written summary,
-and hands the issue to your own AI agent over a plain JSON endpoint. A morning summary goes out once a day.
-Everything inside the band stays quiet.
+Connect your data once. Metric Watchdog learns each number's normal band, keeps quiet while things are
+normal, and when something leaves the band it posts to Slack, Microsoft Teams or Google Chat, tagging
+the owner, with an AI-written summary of what moved and where. Your own AI agent can pick the issue up
+from a local endpoint and dig in.
 
-| 1. Connect once | 2. The board |
-|---|---|
-| <img src="docs/app/1-setup.png" alt="Setup: data source, metrics and owners, and where to reach you" width="100%"> | <img src="docs/app/2-board.png" alt="The board: metric tiles against the normal band, alerts and breakdowns" width="100%"> |
-| **3. It reaches out first** | **4. Your AI picks it up** |
-| <img src="docs/app/3-alert-pushed.png" alt="Reach-outs: the alert pushed to the chat webhook, tagging the owner, and the morning digest" width="100%"> | <img src="docs/app/4-your-ai.png" alt="Agent hand-off: the JSON endpoint, an instruction for your agent and the live answer" width="100%"> |
+<p align="center"><img src="docs/app/board.png" alt="The board: each metric yesterday against its normal band, the alerts of the last two weeks, and breakdowns by country and traffic source" width="100%"></p>
 
-## Run it
+<p align="center"><img src="docs/app/alert-pushed.png" alt="An alert pushed to Slack the moment it was found, tagging the owner, with the AI summary" width="100%"></p>
 
-```bash
-./run.sh                    # once: environment, tests, the eval below
-.venv/bin/python app.py     # then open http://127.0.0.1:8765
+## Install it with your AI
+
+Clone this repo, open it in Claude Code, Cursor or Gemini, and paste:
+
+```text
+Set up Metric Watchdog for my data using INSTALL-WITH-AI.md
 ```
 
-Needs [uv](https://docs.astral.sh/uv/). No API key and no BigQuery. It ships in demo mode: the thelook
-data with one planted drop in United States orders from the frozen test set, so there is something to
-report. Set "Demo anomaly" to empty in Setup to watch the real data, which is all normal on its last day.
+The agent asks a few short questions (where your data lives, which numbers, who owns each, where to
+reach you), writes the config, tests the connection, runs the first check and shows you the board.
+[INSTALL-WITH-AI.md](INSTALL-WITH-AI.md) is the file it follows. Alerts use incoming webhooks you create
+in your own workspace in a minute; nothing runs in anyone's cloud. Works with a CSV, DuckDB or Postgres
+out of the box, and the agent adds BigQuery, Snowflake or another source in a few lines.
 
-## What each part does
+To just see the demo (one planted drop in United States orders on a public dataset):
 
-- **Setup**: a CSV, a DuckDB file, or Postgres (a connection string plus SQL), tested before it is saved. Metrics with owner name and chat handle. How often to check. Saved to `watchdog.local.yaml`, which git ignores.
-- **Board**: each metric yesterday against its usual level and normal band, breakdowns by traffic source and country, and every alert of the last two weeks. Open an alert for the AI summary, the numbers, a **Copy for your AI** prompt and the chat message.
-- **Reach-outs**: every message it pushed, or would have pushed, and to which channel. Slack and Teams incoming webhooks and a macOS notification are all off until you turn them on. An issue is pushed once, not on every check.
-- **Your AI**: `GET /api/issues` returns the open issues with the numbers behind them, the owners and a ready prompt. `GET /api/digest` returns the morning summary, `POST /api/check` checks now. Any agent that can make a web request can use it, so no SDK or MCP server is needed. An MCP wrapper over the same endpoint is a later step.
-- **Morning digest**: "all normal", or one line per number that needs a look, pushed once a day after the hour you set.
+```bash
+./run.sh && .venv/bin/python app.py     # then open http://127.0.0.1:8765
+```
 
-The app never calls an AI on its own: summaries come from `results/llm_cache.json`. An issue with no
-cached reply shows the rules' guess and the prompt for your own AI.
-
-How fast: it checks every hour, but the detector scores whole days, and that is what the eval measured.
-An issue is pushed on the first check after a day's data is complete, not halfway through the day. A
-half-loaded today is skipped so it cannot look like a crash. Same-hour alerts would need hourly data
-and a detector measured on it.
-
-The server only answers pages on this machine (`127.0.0.1` or `localhost`) and only JSON posts, so another
-website open in your browser cannot change its settings.
-
-Checked: the push was tested against a local webhook receiver standing in for Slack, the schedule was
-seen to run on its own, and DuckDB gives the same board as the CSV. Not tested: a real Slack or Teams
-workspace, Postgres, and the macOS notification.
-
-Without the app, `dashboard.py` writes the same board as one static file (`docs/dashboard.html`) and
-`dashboard.py digest` prints the summary, for a cron job.
+How fast: it checks every hour, but it judges whole days, which is what the eval below measured. An
+issue goes out on the first check after a day's data is complete. Untested so far: a real Slack, Teams
+or Google Chat workspace (pushes were tested against a local stand-in), Postgres, and the macOS notification.
 
 ## How we know the alerts are right
 
@@ -120,4 +104,4 @@ How it was built and what was tried: [METHODOLOGY.md](METHODOLOGY.md).
 ## Later
 
 - Let the AI propose the fix itself (run the checks, open the ticket). Not built: today it explains and a person decides.
-- An MCP server over `/api/issues`, email as a channel, a hosted version.
+- An MCP server over `/api/issues`, email as a built-in channel.
