@@ -77,12 +77,12 @@ def results_svg(summaries):
         y = 50 + i * 52
         out += [f'<text x="20" y="{y + 16}" fill="#15201A">{name.replace("_", " ")}</text>',
                 f'<rect x="120" y="{y}" width="200" height="24" fill="#E9F5DD"/><rect x="120" y="{y}" width="{200 * v:.0f}" height="24" fill="#5DB021"/>',
-                f'<text x="{126 + 200 * v:.0f}" y="{y + 17}" fill="#15201A">{100 * v:.0f}%</text>']
+                f'<text x="328" y="{y + 17}" fill="#15201A">{100 * v:.0f}%</text>']
     for i, (name, v) in enumerate(ctx):
         y = 50 + i * 52
         out += [f'<text x="380" y="{y + 16}" fill="#15201A">{html.escape(name)}</text>',
                 f'<rect x="380" y="{y + 22}" width="300" height="24" fill="#E9F5DD"/><rect x="380" y="{y + 22}" width="{300 * v:.0f}" height="24" fill="{"#9AA39A" if name.startswith("rules") else "#3C7712"}"/>',
-                f'<text x="{386 + 300 * v:.0f}" y="{y + 39}" fill="#15201A">{100 * v:.0f}%</text>']
+                f'<text x="688" y="{y + 39}" fill="#15201A">{100 * v:.0f}%</text>']
     med = lambda c: pd.Series([r["days_to_detect"] for r in found if r["cause"] == c]).median()
     nums = [("Caught", f"{len(found)} of {len(rows)}"),
             ("Days to catch, median", ", ".join(f"{c.replace('_', ' ')} {med(c):.0f}" for c in ("spike", "broken_data", "drop", "drift"))),
